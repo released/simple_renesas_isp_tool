@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {rl78ExperimentTables} from './experiment_measurements.mjs';
+import {readerTasks} from './guide_reader_content.mjs';
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export const interfaces=[['CAN','can-update','can-device'],['CAN FD','can-fd','can-fd-device'],['I2C','i2c','i2c-device'],['UART','uart','uart-device'],['Xmodem','xmodem','xmodem-device']];
 export function marked(source,name){
@@ -17,7 +19,7 @@ export function timingBody(workshop){
   const end=workshop.indexOf('<!-- DEVICE_WORKSHOP_END -->',start);
   assert.ok(start>=0&&end>start,'canonical RL78 measured region');return workshop.slice(start,end).trim();
 }
-export async function topicBodies(tool,platform,bodies){
+export async function topicBodies(tool,platform,bodies,web,output){
   const rh=platform==='RH850';
   const workshop=await read(join(tool,'docs/DEVICE_METADATA_VECTOR_WORKSHOP_zh-TW.md'));
   const can=await read(join(tool,'docs/RH850_CAN_DEVICE_GUIDE_zh-TW.md'));
@@ -39,36 +41,49 @@ export async function topicBodies(tool,platform,bodies){
     '| 介面 | MCU／資料 | 直接入口 |','| --- | --- | --- |'];
   if(rh){
     index.push('| CAN | RH850；按報告條件分列 | [映像大小與報告](#rh850-can-update-measurements) |',
-      '| CAN FD | RH850；FD+BRS | [映像大小與報告](#rh850-can-fd-update-measurements) |',
-      '| I2C／UART／Xmodem | 工程說明可查；本指南尚未列實板更新紀錄 | [各介面工程](index.html#boot-interfaces) |');
+      '| CAN FD | RH850；FD+BRS | [映像大小與報告](#rh850-can-fd-update-measurements) |');
+    if(bodies.experiments.includes('id="rh850-i2c-update-measurements"')){
+      index.push('| I2C | RH850；Transfer 與 App 更新 | [實板量測](#rh850-i2c-update-measurements) |',
+        bodies.experiments.includes('id="rh850-xmodem-update-measurements"')
+          ? (bodies.experiments.includes('id="rh850-uart-update-measurements"')
+            ? '| UART | RH850；Transfer 與 App 更新 | [實板量測](#rh850-uart-update-measurements) |\n| Xmodem | RH850；App 更新 | [實板量測](#rh850-xmodem-update-measurements) |'
+            : '| Xmodem | RH850；App 更新 | [實板量測](#rh850-xmodem-update-measurements) |\n| UART | 共用協定參考 | [介面索引](index.html#boot-interfaces) |')
+          : '| UART／Xmodem | 共用協定參考 | [介面索引](index.html#boot-interfaces) |');
+    }else{
+      index.push('| I2C／UART／Xmodem | 共用協定參考 | [介面索引](index.html#boot-interfaces) |');
+    }
   }else{
-    index.push('| CAN／CAN FD | F13／F24，按模式與 MCU 分列 | [映像大小與報告](#device-update-timing) |');
-    for(const [bus,models] of [['i2c',['f13','f24','g16']],['uart',['f13','f24','g16']],['xmodem',['f13','f24','g16']]])
+    index.push('| CAN | [F13](#rl78-f13-can-update-measurements)、[F24](#rl78-f24-can-update-measurements) | [量測條件](#device-update-timing) |',
+      '| CAN FD | [F24](#rl78-f24-can-fd-update-measurements) | [工程與條件](can-fd-device.html) |');
+    for(const [bus,models] of [['i2c',['f13','f24','g16','g22']],['uart',['f13','f24','g16','g22']],['xmodem',['f13','f24','g16','g22']]])
       index.push(`| ${bus==='i2c'?'I2C':bus==='uart'?'UART':'Xmodem'} | ${models.map(model=>`[${model.toUpperCase()}](#${model}-${bus}-update-measurements)`).join('／')} | [工程與機制](${bus}-device.html) |`);
     index.push('| 其他工程組合 | 本指南未列實板更新紀錄 | [依介面選擇工程](index.html#boot-interfaces) |');
   }
-  // Use the caller's fresh timing projection, not its still-pending disk version.
-  const rhTiming=bodies.experiments;
-  bodies.experiments=index.join('\n')+'\n\n'+(rh?rhTiming:timingBody(workshop)+'\n\n'+measures.replace(/^# [^\n]+\n[^]*?(?=<a id=)/,'').replace(/^#### /gm,'### '));
+  const tables=rh?bodies.experiments:await rl78ExperimentTables(tool,web,output,timingBody(workshop),
+    measures.replace(/^# [^\n]+\n[^]*?(?=<a id=)/,'').replace(/^#### /gm,'### '));
+  bodies.experiments=index.join('\n')+'\n\n'+
+    '各表以毫秒顯示 Tool 寫入階段、App 確認及總耗時。「—」表示原有記錄缺少該欄數值。量測摘要列出有據可查的分階段資料，來源報告連至可公開的 JSON 欄位摘錄。\n\n'+tables;
   return bodies;
 }
 export function bootOverview(platform,config,rhProjection){
   const peer=platform==='RL78'?'RH850':'RL78';
   const rows=['<!-- GUIDE_OVERVIEW -->',`[知識庫首頁](https://released.github.io/) · [${peer} Bootloader](../slide_boot_loader_for_${peer}/)`,'','<a id="article_top"></a>','',
     '# '+config.pages.index.title,'','本指南說明 Device Boot／App 的架構、通訊機制、映像與移植。使用 Tool 更新 App 見 [ISP Tool 操作](../slide_simple_renesas_isp_tool/)。','',
-    '<a id="boot-interfaces"></a>','','## 依介面進入主題','','各介面頁頂端提供 MCU 工程與實驗索引；可直接前往指定 MCU 的配置及對應紀錄。','',
+    '**接線速查：** '+(platform==='RH850'
+      ?'[UART／Xmodem](serial-device.html#rh850-uart-wiring) · [I2C](serial-device.html#rh850-i2c-wiring) · [UART0 Log](serial-device.html#rh850-uart0-wiring) · [CAN／CAN FD](can-device.html#rh850-evm-can-ports)'
+      :'[RL78：F13／F24／G16／G22](../slide_simple_renesas_isp_tool/serial-isp.html#serial-rl78-wiring) · [RH850](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)'), '',
+    readerTasks(platform),'<a id="boot-interfaces"></a>','','## 依介面進入主題','','各介面頁頂端提供 MCU 工程與實驗索引；可直接前往指定 MCU 的配置及對應紀錄。','',
     '<!-- '+(platform==='RL78'?'DEVICE_MODE_NAV':'RH850_MODE_NAV')+'_BEGIN -->',
     '| 介面 | Bootloader、MCU 與實驗入口 | Tool 操作 |','| --- | --- | --- |'];
   for(const [label,operation,page] of interfaces){
     const bus=page.replace('-device','');
-    const extra=['i2c','uart','xmodem'].includes(bus)?`／[流程](${page}.html#${bus}-boot-flow)／[格式](${page}.html#${bus}-protocol)`:'';
+    const flow=bus==='can-fd'?(platform==='RL78'?'can-fd-device.html#guide-can-device-8':'can-device.html#guide-can-device-4'):page+'.html#'+(bus==='can'?(platform==='RL78'?'f13-boot-decision':'guide-can-device-4'):bus+'-boot-flow');
+    const format=bus==='can'?'reference.html#guide-reference-10':bus==='can-fd'?'../slide_boot_loader_for_RL78/can-fd-device.html#can-fd-wire-format':page+'.html#'+bus+'-protocol';
+    const extra=`／[流程](${flow})／[格式](${format})`;
     rows.push(`| ${label} | [機制與 MCU 索引](${page}.html)${extra} | [操作步驟](../slide_simple_renesas_isp_tool/${operation}.html) |`);
   }
-  rows.push('<!-- '+(platform==='RL78'?'DEVICE_MODE_NAV':'RH850_MODE_NAV')+'_END -->','','## 依開發目的查閱','','| 目的 | 直接入口 |','| --- | --- |',
-    '| 理解整體規劃與 Boot／App 交接 | [整體架構與流程圖](architecture.html) |',
+  rows.push('<!-- '+(platform==='RL78'?'DEVICE_MODE_NAV':'RH850_MODE_NAV')+'_END -->','','## 延伸主題','','| 目的 | 直接入口 |','| --- | --- |',
     '| 編輯映像資訊或增加 IRQ | [Metadata 與 IRQ](app-development.html) |',
-    '| 解讀 Metadata bytes／封包欄位 | [逐 byte 格式與範例](reference.html)／[串列共用契約](serial-device.html) |',
-    '| 移植到其他板子、修改 Flash backend | [Boot／App 移植與 Flash](porting.html) |',
     '| 查看實驗條件、耗時與報告 | [各介面實驗資料](experiments.html) |',
     '| 使用 Tool、安裝映像或確認結果 | [Tool 操作入口](tool-guides.html) |');
   if(platform==='RL78')rows.push('','[Basic UART／I2C 獨立參考工程](basic_uart_i2c/)。');
@@ -99,7 +114,8 @@ export async function toolTopicPages(tool,web,output,layout){
   const home=['<!-- GUIDE_OVERVIEW -->','[知識庫首頁](https://released.github.io/) · [RL78 Bootloader](../slide_boot_loader_for_RL78/) · [RH850 Bootloader](../slide_boot_loader_for_RH850/)','','<a id="article_top"></a>','','# Simple Renesas ISP Tool 操作指南','',
     '透過 MCU bridge 使用 CAN、CAN FD、I2C、UART 或 Xmodem 更新 Device App，並執行各介面的通訊測試。','',
     '[第一次使用：下載](downloads.html) → [連接並識別 Host](operation.html#tool-operation) → 選擇下列介面。','',
-    '<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
+    '**接線速查：** [RL78：F13／F24／G16／G22](serial-isp.html#serial-rl78-wiring) · [RH850：UART／Xmodem、I2C 與 Log](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)','',
+    readerTasks('Tool'),'<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
   for(const [label,page,device] of interfaces)home.push(`| ${label} | [設定、更新與通訊測試](${page}.html) | [RL78](../slide_boot_loader_for_RL78/${device}.html)／[RH850](../slide_boot_loader_for_RH850/${device}.html) |`);
   home.push('<!-- ISP_MODE_NAV_END -->','','## 共用功能','','| 主題 | 直接入口 |','| --- | --- |',
     '| BIN／live 欄位、完成與錯誤判讀 | [欄位與報告](status-and-reports.html) |',

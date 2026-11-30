@@ -58,6 +58,124 @@ bool WorkerSession::ProcessIspTransferTest(std::uint8_t contract,std::wstring* e
         protocol+L" final live INFO refresh failed after the data checks passed: "+*error);
     return refreshed;
 }
+bool WorkerSession::RestoreIspBridge(std::wstring* error) {
+    // Reconciliation already owns a validated, selected bus. Cleanup clears
+    // the PC client's configuration, so restore it before any new INFO.
+    const bool i2c=state_.isp_contract==2U;
+    bool acknowledged;
+    {
+        ScopedFlag cleanup(cleanup_in_progress_);
+        acknowledged=i2c?i2c_client_.Abort(error):uart_client_.Abort(error);
+        RecordBusCleanup(!i2c,acknowledged,*error);
+    }
+    if(!acknowledged||state_.SerialCleanupUnconfirmed()) {
+        if(error->empty())*error=L"Device bus cleanup is not confirmed. Close COM, then Open + Probe Host.";
+        return false;
+    }
+    if(IsCancelRequested()) {
+        *error=L"ISP bridge restoration canceled.";
+        return false;
+    }
+    if(i2c) {
+        i2c_host::Configuration configuration;
+        configuration.port=state_.uart_configuration.port;
+        configuration.speed=state_.uart_configuration.baud==400000U?1U:0U;
+        return i2c_client_.Configure(configuration,state_.i2c_ports,error);
+    }
+    return uart_client_.Configure({state_.uart_configuration.port,state_.uart_configuration.baud},
+        state_.uart_ports,error);
+}
+bool WorkerSession::ProcessIspEnterBoot(std::wstring* error) {
+    if(!ReadUartTarget(error)||state_.uart_target.mode!=ISP_MODE_APP)return false;
+    const auto expected=state_.uart_target;
+    state_.uart_valid=false;
+    std::vector<std::uint8_t> reply;
+    isp::RequestOutcome outcome;
+    const bool acknowledged=isp_client_.Request(ISP_CMD_ENTER,{},&reply,error,1000U,&outcome);
+    if((acknowledged&&!reply.empty())||(!acknowledged&&outcome!=isp::RequestOutcome::Unconfirmed)) {
+        if(acknowledged)*error=L"Unexpected ISP ENTER acknowledgement payload.";
+        return false;
+    }
+    const std::wstring enter_error=acknowledged?std::wstring():*error;
+    if(!acknowledged) {
+        PostLog(L"ISP ENTER acknowledgement unconfirmed: "+enter_error);
+        PostLog(L"Checking live Boot state with read-only INFO. ENTER was sent once.");
+        // Release only the bridge transaction. Never repeat the device ENTER.
+        std::wstring restore_error;
+        if(!RestoreIspBridge(&restore_error)) {
+            *error=enter_error+L"\n"+restore_error;
+            return false;
+        }
+    }
+    evidence::AppConfirmationTiming timing(evidence::DeviceRestartQuietMs(expected.size,0U,true));
+    const auto start=std::chrono::steady_clock::now();
+    PostActivity(L"Enter "+std::wstring(isp::ProtocolName(state_.isp_contract))+L" Boot / confirm live state");
+    std::wstring probe_error;
+    for(;;) {
+        const auto action=evidence::AwaitAppProbe(timing,[&](){return Elapsed(start);},
+            [this](){return IsCancelRequested();},[](std::uint32_t n){Sleep(n);});
+        if(action!=evidence::AppConfirmationTiming::Action::Probe)break;
+        probe_error.clear();
+        // Reuse discovery's complete installed-metadata validation before
+        // accepting a transition. No state-changing probe is needed.
+        if(ReadUartTarget(&probe_error)) {
+            const auto& target=state_.uart_target;
+            if(target.target!=expected.target||target.part!=expected.part||target.family!=expected.family||
+                target.contract!=expected.contract||target.transport!=expected.transport||
+                target.baud!=expected.baud||target.address!=expected.address||target.start!=expected.start||
+                target.capacity!=expected.capacity||target.flash!=expected.flash||target.boot!=expected.boot||
+                target.erase!=expected.erase||target.irq_abi!=expected.irq_abi) {
+                probe_error=L"Live device identity or bus/image contract changed during ENTER.";
+                break;
+            }
+            if(target.mode==ISP_MODE_BOOT&&!target.active&&target.valid==expected.valid&&
+                target.version==expected.version&&target.build==expected.build&&target.size==expected.size&&
+                target.version_control==expected.version_control) {
+                if(IsCancelRequested())break;
+                error->clear();
+                PostLog(acknowledged?L"ISP Boot confirmed. Start Device Update before the valid-App inactivity window expires.":
+                    L"ISP Boot confirmed by live INFO and installed metadata. ENTER acknowledgement remains unconfirmed; original error retained in Log.");
+                return true;
+            } else probe_error=L"Expected Boot mode with the unchanged installed App has not been confirmed.";
+        } else if(!IsCancelRequested()) {
+            // A failed INFO/FETCH can leave the bridge staging reserved.
+            // Release it before the next read-only probe.
+            std::wstring restore_error;
+            if(!RestoreIspBridge(&restore_error)) {
+                probe_error+=L"\n"+restore_error;
+                break;
+            }
+        }
+        state_.uart_valid=false;
+        timing.ProbeFinished(Elapsed(start));
+    }
+    state_.uart_valid=false;
+    *error=enter_error;
+    if(!error->empty())*error+=L"\n";
+    *error+=IsCancelRequested()?L"ISP Boot confirmation canceled; ENTER was not repeated.":
+        L"ISP Boot state remains unconfirmed; ENTER was not repeated.";
+    if(!probe_error.empty())*error+=L"\nLast live check: "+probe_error;
+    return false;
+}
+void WorkerSession::PostUartPhaseStats(const wchar_t* phase,const std::vector<std::uint32_t>& before) {
+    if(IsCancelRequested())return;
+    std::vector<std::uint32_t> current;
+    std::wstring error,details;
+    // One read-only Host query, bounded below the device's stream timeout.
+    // Optional diagnostics never consume the device UART or authorize a retry.
+    if(uart_client_.ReadStats(&current,&error,100U)&&before.size()==6U) {
+        const auto delta=[&](std::size_t index) {
+            if(current[index]==0xFFFFFFFFU||before[index]==0xFFFFFFFFU||current[index]<before[index])
+                return std::wstring(L"unavailable (reset/saturated)");
+            return std::to_wstring(current[index]-before[index]);
+        };
+        details=L"RX errors="+delta(2U)+L"; RX drops="+delta(3U)+
+            L"; RX bytes="+delta(0U)+L"; TX bytes="+delta(1U);
+    } else details=L"unavailable"+(error.empty()?std::wstring():L"; "+error);
+    const std::wstring observation=L"Bridge UART1 phase ["+std::wstring(phase)+L"]: "+details;
+    PostLog(observation);
+    update_details_+=(update_details_.empty()?L"":L"\n")+observation;
+}
 bool WorkerSession::ProcessUart(const Command& command,std::wstring* error) {
     const bool discover=command.type==CommandType::UartDiscover;
     const bool program=command.type==CommandType::UartProgram;
@@ -119,23 +237,24 @@ bool WorkerSession::ProcessUart(const Command& command,std::wstring* error) {
                 L", CRC32="+evidence::Hex(image_policy::Read32(bytes.data()+4)));
         }
     } else if(command.type==CommandType::UartEnter) {
-        std::vector<std::uint8_t> reply;
-        success=ReadUartTarget(error)&&state_.uart_target.mode==ISP_MODE_APP&&
-            isp_client_.Request(ISP_CMD_ENTER,{},&reply,error)&&reply.empty();
-        if(success) {
-            const auto quiet=evidence::DeviceRestartQuietMs(state_.uart_target.size,0U,true);
-            PostActivity(L"Enter "+protocol+L" Boot / restart");
-            const auto start=std::chrono::steady_clock::now();
-            while(Elapsed(start)<quiet&&!IsCancelRequested())Sleep(20U);
-            success=!IsCancelRequested()&&ReadUartTarget(error)&&state_.uart_target.mode==ISP_MODE_BOOT;
-            if(success)PostLog(L"ISP Boot confirmed. Start Device Update before the valid-App inactivity window expires.");
-        }
+        success=ProcessIspEnterBoot(error);
     } else if(program) {
         firmware_update::ImageInfo image;
         std::wstring phase;auto phase_started=operation;unsigned last_percent=101U;
+        bool write_observed=false,end_observed=false;
         success=firmware_update::ValidateImage(profile,command.image,&image,error);
         if(success)success=isp_client_.Program(command.image,command.force_old_version,command.approved_installed_version,
             [&](unsigned percent,const wchar_t* name) {
+                if(!i2c&&!write_observed&&isp_program_state_.last_confirmed==isp::ProgramStage::Write&&
+                    isp_program_state_.accepted_bytes==command.image.size()) {
+                    write_observed=true;
+                    PostUartPhaseStats(L"all image bytes ACKed / before END-EOT",counters_before);
+                }
+                if(!i2c&&!end_observed&&isp_program_state_.last_confirmed==isp::ProgramStage::End&&
+                    isp_program_state_.end==isp::RequestOutcome::Acknowledged) {
+                    end_observed=true;
+                    PostUartPhaseStats(L"END-EOT ACKed / before App confirmation",counters_before);
+                }
                 if(phase!=name) {
                     if(!phase.empty())update_timings_.push_back({phase,Elapsed(phase_started)});
                     phase=name;phase_started=std::chrono::steady_clock::now();
@@ -171,9 +290,10 @@ bool WorkerSession::ProcessUart(const Command& command,std::wstring* error) {
             else {
                 isp_program_state_.last_confirmed=isp::ProgramStage::App;
                 update_result_=feedback::Result::UartAppConfirmed;
-                update_details_=std::wstring(firmware_update::DisplayName(profile))+L"; input="+std::to_wstring(image.image_size)+L"; CRC32="+
+                const auto completion=std::wstring(firmware_update::DisplayName(profile))+L"; input="+std::to_wstring(image.image_size)+L"; CRC32="+
                     evidence::Hex(image.stored_crc32)+L"; END acknowledged; APP_READY and all256 installed metadata bytes match.";
-                PostLog(update_details_);PostProgress(100,protocol+L" device update complete");
+                update_details_+=(update_details_.empty()?L"":L"\n")+completion;
+                PostLog(completion);PostProgress(100,protocol+L" device update complete");
             }
         }
         if(!phase.empty())update_timings_.push_back({phase,Elapsed(phase_started)});

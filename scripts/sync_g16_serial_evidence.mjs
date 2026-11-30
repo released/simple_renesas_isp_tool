@@ -1,3 +1,4 @@
+import {formatGuideCopy} from './guide_copy_format.mjs';
 // Explicit reviewed G16 UART/Xmodem evidence; raw captures remain local.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -8,6 +9,7 @@ export async function syncG16SerialEvidence(tool,web,check=false){
   const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function output(path,text){
+    if(path.endsWith('.md'))text=formatGuideCopy(text);
     if(check)assert.equal(await read(path),text,'G16 serial projection '+path);
     else{await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
   }

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "keys": [
+    "f13-can",
+    "f13-i2c",
+    "f13-uart",
+    "f13-xmodem",
+    "f24-can",
+    "f24-can-fd",
+    "f24-uart",
+    "f24-i2c",
+    "f24-xmodem",
+    "g16-i2c",
+    "g16-uart",
+    "g16-xmodem",
+    "g22-uart",
+    "g22-i2c",
+    "g22-xmodem",
+    "rh850-can",
+    "rh850-can-fd",
+    "rh850-uart",
+    "rh850-i2c",
+    "rh850-xmodem"
+  ]
+}

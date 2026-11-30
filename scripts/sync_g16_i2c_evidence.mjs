@@ -1,3 +1,4 @@
+import {formatGuideCopy} from './guide_copy_format.mjs';
 // Explicitly reviewed G16 I2C summaries; never discover reports from runtime folders.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -8,6 +9,7 @@ export async function syncG16I2cEvidence(tool,web,check=false) {
   const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function output(path,text) {
+    if(path.endsWith('.md'))text=formatGuideCopy(text);
     if(check)assert.equal(await read(path),text.replace(/\r\n?/g,'\n'),'G16 I2C evidence projection '+path);
     else {await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
   }

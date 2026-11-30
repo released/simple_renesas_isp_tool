@@ -263,6 +263,9 @@ private:
     void AbortUartBestEffort();
     bool ProcessUart(const Command& command,std::wstring* error);
     bool ReadUartTarget(std::wstring* error);
+    bool RestoreIspBridge(std::wstring* error);
+    bool ProcessIspEnterBoot(std::wstring* error);
+    void PostUartPhaseStats(const wchar_t* phase,const std::vector<std::uint32_t>& before);
     bool ProcessIspTransferTest(std::uint8_t contract,std::wstring* error);
     bool ConfigureF13Can(std::uint32_t response_id,
                          std::uint32_t response_mask,

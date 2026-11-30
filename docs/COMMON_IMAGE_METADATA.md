@@ -86,8 +86,10 @@ Tool 將這些欄位與目前選定的 port、live device 資訊一併核對。
 | MCU、版本、分區、CRC | 載入 BIN 的離線資訊 |
 | LIVE INFO | 目前連線裝置回報的資訊 |
 
-選定介面與映像政策不同時，Tool 保留 BIN 原有資訊並顯示 BLOCKED。
-UI、worker 與 device Boot 分別執行對應驗證；改變 port／address／rate 後會重新探索。
+- 選定介面與映像政策不同時，Tool 保留 BIN 原有資訊並顯示 BLOCKED。
+- UI、worker 與 device Boot 分別執行對應驗證。
+- 改變 port／address／rate 後會重新探索。
+
 
 Metadata 位址與欄位格式見 [Device 映像對照](https://released.github.io/slide_boot_loader_for_RL78/#flash-metadata-can-reference)。
 
@@ -97,19 +99,22 @@ Metadata 位址與欄位格式見 [Device 映像對照](https://released.github.
 
 | 路徑 | 設定來源 | 範例與調整方式 |
 | --- | --- | --- |
-| PC ↔ MCU host 的 Host Link | Tool Host Baud 與 host live 能力 | 上電115200，可協商460800／921600；與 device bus 速度獨立 |
-| Host ↔ CAN device | Device Boot／App driver、metadata 與 Tool CAN Mode／rate | Classical 500K；FD nominal500K／data2M、BRS；選項需符合 live 能力與映像 |
-| Host ↔ UART／Xmodem device | Boot／App UART 分頻、metadata、Tool Device baud | 範例115200、8-N-1；可選或輸入 baud，仍須符合實際時脈分頻與 host 能力 |
-| Host ↔ I2C device | Slave address、Boot／App timing、metadata 與 Tool I2C 設定 | 範例7-bit0x20／100kHz；address不左移，速度依 host 宣告能力選擇 |
+| PC ↔ MCU host 的 Host Link | Tool Host Baud 與 host live 能力 | 上電115200，可協商460800／921600<br>與 device bus 速度獨立 |
+| Host ↔ CAN device | Device Boot／App driver、metadata 與 Tool CAN Mode／rate | Classical 500K<br>FD nominal500K／data2M、BRS<br>選項需符合 live 能力與映像 |
+| Host ↔ UART／Xmodem device | Boot／App UART 分頻、metadata、Tool Device baud | 範例115200、8-N-1<br>可選或輸入 baud，仍須符合實際時脈分頻與 host 能力 |
+| Host ↔ I2C device | Slave address、Boot／App timing、metadata 與 Tool I2C 設定 | 範例7-bit0x20／100kHz<br>address不左移，速度依 host 宣告能力選擇 |
 | PC ↔ host Boot 的自身 App 更新 | Host Boot 描述器 | Misc／UART115200 |
 
 Device 串列配置的必要一致項目見 [通訊設定與更新必要條件](https://released.github.io/slide_simple_renesas_isp_tool/serial-isp.html#serial-update-requirements)。
 
-Host Link 換速完成後會重新確認 host 身分。
-尚未確認時，host 在2秒內回到115200；已確認後維持該次連線速度。
+- Host Link 換速完成後會重新確認 host 身分。
+- 尚未確認時，host 在2秒內回到115200。
+- 已確認後維持該次連線速度。
 
-Device 改為 250K／1M 時，依 [Device CAN 速率配置](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate)
-同步修改 driver timing、Boot／App 的速率契約並重建安裝；Tool 下拉選單只設定 host，不改變 device。
+
+- Device 改為 250K／1M 時，依 [Device CAN 速率配置](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate) 同步修改 driver timing、Boot／App 的速率契約並重建安裝。
+- Tool 下拉選單只設定 host，不改變 device。
+
 
 ```mermaid
 sequenceDiagram

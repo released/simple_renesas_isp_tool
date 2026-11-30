@@ -1,4 +1,4 @@
-# RH850 CAN／CAN FD App 更新時間
+# RH850 App 更新量測
 
 <!-- RH850_TIMING_BEGIN -->
 <a id="rh850-update-timing"></a>
@@ -7,102 +7,159 @@
 
 ### App BIN 更新耗時參考
 
-下表採用 Firmware update report 的實際紀錄，作為估算更新時間的參考。
-映像大小使用 `input_bytes`；總耗時使用 `elapsed_ms`，包含 Metadata、START、傳送、END CRC、App 啟動確認與 Tool 流程開銷。
-同大小及相同映像／通訊條件採首次完成 CRC／App 確認的紀錄；其餘測次保留在來源摘要。
-App BIN 包含 entry、Metadata、IRQ table、程式、填充與 CRC；64 KiB Boot 不在更新 BIN 內，此 EVM 的 App 容量為960 KiB。
-Classical CAN 與 CAN FD 依 Host Baud／bus 條件分組，各自保留量測日期、Tool 與來源報告。
-分階段表以報告日期／時間作為連結標籤；完整來源檔名與 SHA256 保留於量測摘要。
+- 下表採用 Firmware update report 的實際紀錄，作為估算更新時間的參考。
+- 映像大小使用 `input_bytes`。
+- 總耗時使用 `elapsed_ms`，包含 Metadata、START、傳送、END CRC、App 啟動確認與 Tool 流程開銷。
+- 同大小及相同映像／通訊條件採首次完成 CRC／App 確認的紀錄。
+- 其餘測次保留在來源摘要。
+- App BIN 包含 entry、Metadata、IRQ table、程式、填充與 CRC。
+- 64 KiB Boot 不在更新 BIN 內，此 EVM 的 App 容量為960 KiB。
+- Classical CAN 與 CAN FD 依 Host Baud／bus 條件分組，各自保留量測日期、Tool 與來源報告。
+- 各筆量測提供 HTML 摘要與公開 JSON 欄位摘錄，包含來源檔名、SHA-256 及各階段數值。
 
-Classical CAN 量測條件為 R7F701684 EVM、X1 16 MHz／CPU 120 MHz／CAN 40 MHz、500 kbit/s，Host Link 115200 baud。
-Host firmware 1.8.1／build 20261023；Device Boot 1.0.0／build 20261022、App 1.0.0／build 20261021。
-原始 App 為35,768 bytes；填充測試 BIN 為64／192／448／960 KiB。
-五次均通過 END CRC、App 啟動／映像比對及 CAN_STOP；UART timer 持續遞增，重試與已記錄的 Host 錯誤差值均為 0。
 
-CAN FD的完成紀錄另包含35,768 bytes原始App、64／192／448 KiB與944／956／959／960 KiB填充映像。
-944／956／959／960 KiB的報告依序確認前一個已安裝映像及更新後live INFO；四次均完成END CRC、
-App啟動確認及CAN_STOP，記錄的Host錯誤差值與重試為0。這些結果涵蓋最後32 KiB Flash block，
-其中960 KiB包含完整尾端；不代表每種電源、debugger連線或故障條件皆已驗證。
+- Classical CAN 量測條件為 R7F701684 EVM、X1 16 MHz／CPU 120 MHz／CAN 40 MHz、500 kbit/s，Host Link 115200 baud。
+- Host firmware 1.8.1／build 20261023。
+- Device Boot 1.0.0／build 20261022、App 1.0.0／build 20261021。
+- 原始 App 為35,768 bytes。
+- 填充測試 BIN 為64／192／448／960 KiB。
+- 五次均通過 END CRC、App 啟動／映像比對及 CAN_STOP。
+- UART timer 持續遞增，重試與已記錄的 Host 錯誤差值均為 0。
 
-相同960 KiB映像亦曾發生END CRC通過、App未確認的結果；失敗紀錄與成功測次分別保留，
-原因尚未確定。960 KiB映像另經使用者實板操作確認，冷啟動可正常動作；
-這項人工觀察結果與下表報告中的更新後App確認分別記錄，未另附冷啟動UART紀錄。Flash／Work RAM範圍見
-[Boot安裝與尾端配置](https://released.github.io/slide_boot_loader_for_RH850/porting.html#guide-porting-4)。
+
+- CAN FD的完成紀錄另包含35,768 bytes原始App、64／192／448 KiB與944／956／959／960 KiB填充映像。
+- 944／956／959／960 KiB的報告依序確認前一個已安裝映像及更新後live INFO。
+- 四次均完成END CRC、 App啟動確認及CAN_STOP，記錄的Host錯誤差值與重試為0。
+- 這些結果涵蓋最後32 KiB Flash block， 其中960 KiB包含完整尾端。
+- 不代表每種電源、debugger連線或故障條件皆已驗證。
+
+
+- 相同960 KiB映像亦曾發生END CRC通過、App未確認的結果。
+- 失敗紀錄與成功測次分別保留， 原因尚未確定。
+- 960 KiB映像另經使用者實板操作確認，冷啟動可正常動作。
+- 這項人工觀察結果與下表報告中的更新後App確認分別記錄，未另附冷啟動UART紀錄。
+- Flash／Work RAM範圍見 [Boot安裝與尾端配置](https://released.github.io/slide_boot_loader_for_RH850/porting.html#guide-porting-4)。
+
 
 <!-- RH850_TIMING_DATA_BEGIN -->
 <a id="rh850-can-update-measurements"></a>
 
 #### Classical CAN／Host 115200 baud
 
-量測日期：2026-11-02；Tool：0.1.0.0114。
-Host Baud：115200 bit/s；報告記錄的 bus 條件：Classical CAN 500K, standard data RX filter 0x00000701 / 0x000007FF。
+- 量測日期：2026-11-02。
+- Tool：0.1.0.0114。
+- Host Baud：115200 bit/s。
+- 報告記錄的 bus 條件：Classical CAN 500K, standard data RX filter 0x00000701 / 0x000007FF。
 
-| App BIN | bytes | 寫入相關階段 | App 確認 | 總耗時 | 報告 |
-| --- | --- | --- | --- | --- | --- |
-| 34.93 KiB | 35,768 | 19.3 s | 1.5 s | 21.3 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104340_302_63508_432104234_17.html) |
-| 64.00 KiB | 65,536 | 34.2 s | 1.5 s | 36.2 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104440_865_63508_432164796_18.html) |
-| 192.00 KiB | 196,608 | 100.5 s | 2.5 s | 103.5 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104640_859_63508_432284781_19.html) |
-| 448.00 KiB | 458,752 | 232.9 s | 4.6 s | 238.0 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105059_529_63508_432543421_20.html) |
-| 960.00 KiB | 983,040 | 499.0 s | 6.5 s | 506.1 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105946_691_63508_433070515_21.html) |
 
-##### Classical CAN／Host 115200 baud：分階段原始數值
-
-| 來源報告 | Metadata | START | transfer | END CRC | App 確認 | elapsed_ms |
-| --- | --- | --- | --- | --- | --- | --- |
-| [20261102_104340](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104340_302_63508_432104234_17.html) | 1056 ms | 15 ms | 18168 ms | 48 ms | 1489 ms | 21291 ms |
-| [20261102_104440](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104440_865_63508_432164796_18.html) | 1055 ms | 48 ms | 33046 ms | 63 ms | 1506 ms | 36234 ms |
-| [20261102_104640](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104640_859_63508_432284781_19.html) | 1063 ms | 63 ms | 99187 ms | 160 ms | 2515 ms | 103513 ms |
-| [20261102_105059](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105059_529_63508_432543421_20.html) | 1060 ms | 159 ms | 231390 ms | 336 ms | 4565 ms | 238036 ms |
-| [20261102_105946](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105946_691_63508_433070515_21.html) | 1062 ms | 336 ms | 496944 ms | 688 ms | 6488 ms | 506058 ms |
+| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| 34.93 KiB | 35,768 | 0xAD7DD399 | 18,168 | 1,489 | 21,291 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104340_302_63508_432104234_17.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104340_302_63508_432104234_17.json) |
+| 64 KiB | 65,536 | 0x2D01230A | 33,046 | 1,506 | 36,234 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104440_865_63508_432164796_18.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104440_865_63508_432164796_18.json) |
+| 192 KiB | 196,608 | 0x434C2F85 | 99,187 | 2,515 | 103,513 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104640_859_63508_432284781_19.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_104640_859_63508_432284781_19.json) |
+| 448 KiB | 458,752 | 0x7ADB00FA | 231,390 | 4,565 | 238,036 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105059_529_63508_432543421_20.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105059_529_63508_432543421_20.json) |
+| 960 KiB | 983,040 | 0x54AE5981 | 496,944 | 6,488 | 506,058 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105946_691_63508_433070515_21.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261102_105946_691_63508_433070515_21.json) |
 
 <a id="rh850-can-fd-update-measurements"></a>
 
 #### CAN FD／Host 115200 baud
 
-量測日期：2026-10-27、2026-11-05；Tool：0.1.0.0109、0.1.0.0115。
-Host Baud：115200 bit/s；報告記錄的 bus 條件：CAN FD 500K/2M, standard data RX filter 0x00000701 / 0x000007FF。
+- 量測日期：2026-10-27、2026-11-05。
+- Tool：0.1.0.0109、0.1.0.0115。
+- Host Baud：115200 bit/s。
+- 報告記錄的 bus 條件：CAN FD 500K/2M, standard data RX filter 0x00000701 / 0x000007FF。
 
-| App BIN | bytes | 寫入相關階段 | App 確認 | 總耗時 | 報告 |
-| --- | --- | --- | --- | --- | --- |
-| 29.18 KiB | 29,876 | 16.2 s | 10.1 s | 26.8 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070530_320_31112_4626953_1.html) |
-| 64.00 KiB | 65,536 | 34.3 s | 9.8 s | 44.6 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070726_000_31112_4742640_2.html) |
-| 192.00 KiB | 196,608 | 100.4 s | 10.4 s | 111.4 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070952_777_31112_4889406_3.html) |
-| 448.00 KiB | 458,752 | 233.9 s | 10.3 s | 244.7 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_071505_750_31112_5202390_4.html) |
-| 960.00 KiB | 983,040 | 499.5 s | 11.8 s | 511.8 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_072426_940_31112_5763562_5.html) |
-| 34.93 KiB | 35,768 | 19.2 s | 1.5 s | 21.2 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023439_091_16348_73046265_1.html) |
-| 64.00 KiB | 65,536 | 34.2 s | 1.5 s | 36.2 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023543_273_16348_73110453_2.html) |
-| 192.00 KiB | 196,608 | 101.3 s | 2.6 s | 104.5 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023742_825_16348_73230000_3.html) |
-| 448.00 KiB | 458,752 | 234.3 s | 4.6 s | 239.4 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_024204_512_16348_73491671_4.html) |
-| 944.00 KiB | 966,656 | 490.0 s | 6.5 s | 497.0 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_110744_756_15320_103831187_1.html) |
-| 956.00 KiB | 978,944 | 495.9 s | 6.5 s | 503.0 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112021_170_15320_104587578_2.html) |
-| 959.00 KiB | 982,016 | 497.5 s | 6.5 s | 504.5 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112941_593_15320_105148000_3.html) |
-| 960.00 KiB | 983,040 | 498.7 s | 6.5 s | 505.7 s | [量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_114227_919_15320_105914296_4.html) |
 
-##### CAN FD／Host 115200 baud：分階段原始數值
-
-| 來源報告 | Metadata | START | transfer | END CRC | App 確認 | elapsed_ms |
-| --- | --- | --- | --- | --- | --- | --- |
-| [20261027_070530](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070530_320_31112_4626953_1.html) | 1055 ms | 15 ms | 15077 ms | 32 ms | 10099 ms | 26795 ms |
-| [20261027_070726](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070726_000_31112_4742640_2.html) | 1055 ms | 32 ms | 33151 ms | 64 ms | 9761 ms | 44578 ms |
-| [20261027_070952](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070952_777_31112_4889406_3.html) | 1067 ms | 64 ms | 99113 ms | 160 ms | 10441 ms | 111366 ms |
-| [20261027_071505](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_071505_750_31112_5202390_4.html) | 1059 ms | 160 ms | 232331 ms | 336 ms | 10305 ms | 244718 ms |
-| [20261027_072426](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_072426_940_31112_5763562_5.html) | 1086 ms | 336 ms | 497394 ms | 689 ms | 11751 ms | 511840 ms |
-| [20261105_023439](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023439_091_16348_73046265_1.html) | 1054 ms | 16 ms | 18118 ms | 47 ms | 1473 ms | 21226 ms |
-| [20261105_023543](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023543_273_16348_73110453_2.html) | 1055 ms | 48 ms | 32998 ms | 64 ms | 1489 ms | 36169 ms |
-| [20261105_023742](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023742_825_16348_73230000_3.html) | 1067 ms | 64 ms | 100053 ms | 160 ms | 2643 ms | 104513 ms |
-| [20261105_024204](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_024204_512_16348_73491671_4.html) | 1073 ms | 160 ms | 232770 ms | 336 ms | 4565 ms | 239435 ms |
-| [20261105_110744](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_110744_756_15320_103831187_1.html) | 1060 ms | 703 ms | 487526 ms | 688 ms | 6472 ms | 496995 ms |
-| [20261105_112021](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112021_170_15320_104587578_2.html) | 1077 ms | 688 ms | 493488 ms | 689 ms | 6472 ms | 502954 ms |
-| [20261105_112941](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112941_593_15320_105148000_3.html) | 1072 ms | 700 ms | 495009 ms | 688 ms | 6488 ms | 504505 ms |
-| [20261105_114227](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_114227_919_15320_105914296_4.html) | 1075 ms | 701 ms | 496234 ms | 689 ms | 6471 ms | 505715 ms |
+| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| 29.18 KiB | 29,876 | 0x124A14E6 | 15,077 | 10,099 | 26,795 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070530_320_31112_4626953_1.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070530_320_31112_4626953_1.json) |
+| 64 KiB | 65,536 | 0x3949BA50 | 33,151 | 9,761 | 44,578 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070726_000_31112_4742640_2.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070726_000_31112_4742640_2.json) |
+| 192 KiB | 196,608 | 0xAB3FB559 | 99,113 | 10,441 | 111,366 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070952_777_31112_4889406_3.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_070952_777_31112_4889406_3.json) |
+| 448 KiB | 458,752 | 0xAD67DD2E | 232,331 | 10,305 | 244,718 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_071505_750_31112_5202390_4.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_071505_750_31112_5202390_4.json) |
+| 960 KiB | 983,040 | 0x49986C9A | 497,394 | 11,751 | 511,840 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_072426_940_31112_5763562_5.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261027_072426_940_31112_5763562_5.json) |
+| 34.93 KiB | 35,768 | 0x47BDE4F7 | 18,118 | 1,473 | 21,226 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023439_091_16348_73046265_1.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023439_091_16348_73046265_1.json) |
+| 64 KiB | 65,536 | 0x73BA9049 | 32,998 | 1,489 | 36,169 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023543_273_16348_73110453_2.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023543_273_16348_73110453_2.json) |
+| 192 KiB | 196,608 | 0x79DEACDA | 100,053 | 2,643 | 104,513 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023742_825_16348_73230000_3.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_023742_825_16348_73230000_3.json) |
+| 448 KiB | 458,752 | 0x6B88CB4D | 232,770 | 4,565 | 239,435 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_024204_512_16348_73491671_4.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_024204_512_16348_73491671_4.json) |
+| 944 KiB | 966,656 | 0x52277288 | 487,526 | 6,472 | 496,995 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_110744_756_15320_103831187_1.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_110744_756_15320_103831187_1.json) |
+| 956 KiB | 978,944 | 0x75C04946 | 493,488 | 6,472 | 502,954 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112021_170_15320_104587578_2.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112021_170_15320_104587578_2.json) |
+| 959 KiB | 982,016 | 0x7632E406 | 495,009 | 6,488 | 504,505 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112941_593_15320_105148000_3.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_112941_593_15320_105148000_3.json) |
+| 960 KiB | 983,040 | 0xF54CD5D8 | 496,234 | 6,471 | 505,715 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_114227_919_15320_105914296_4.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/update_20261105_114227_919_15320_105914296_4.json) |
 
 <!-- RH850_TIMING_DATA_END -->
 
-寫入相關階段為 Metadata＋START＋transfer＋END CRC；總耗時另外包含 App 確認及未單獨分階段的 Tool 開銷。
-Classical CAN 使用 500 kbit/s；CAN FD 使用 nominal 500 kbit/s／data 2 Mbit/s，對應範例的資料幀使用 BRS。
-PC 到 MCU host 的 Host Baud 與 CAN bus 速率分別記錄，不將 data rate 當成實際有效寫入速率。
-耗時供相同 Host Baud／CAN 設定下的量級參考。
+- 寫入欄為 Tool 的 transfer 階段。
+- 總耗時包含 Metadata、START、寫入、END CRC、App 確認及流程開銷。
+- Classical CAN 使用 500 kbit/s。
+- CAN FD 使用 nominal 500 kbit/s／data 2 Mbit/s，對應範例的資料幀使用 BRS。
+- PC 到 MCU host 的 Host Baud 與 CAN bus 速率分別記錄，不將 data rate 當成實際有效寫入速率。
+- 耗時供相同 Host Baud／CAN 設定下的量級參考。
+
 
 容量與 Boot 分區見 [Flash mapping](https://released.github.io/slide_boot_loader_for_RH850/porting.html#rh850-flash-layout)，封包與 page 累積見 [格式參考](https://released.github.io/slide_boot_loader_for_RH850/reference.html#rh850-can-frames)，App IRQ／交接見 [App 開發](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
 操作後的實際結果以 [Firmware update report](https://released.github.io/slide_simple_renesas_isp_tool/status-and-reports.html#update-confirmation) 為準。
 <!-- RH850_TIMING_END -->
+
+<!-- RH850_I2C_MEASURED_BEGIN -->
+<a id="rh850-i2c-update-measurements"></a>
+
+### I2C ISP 實板量測
+
+R7F701684、F24 Bridge、I2C 100 kHz、7-bit 位址 `0x20`，Host Link 115200。接線、配對映像及流程見 [RH850 × I2C 工程設定](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)。
+
+| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| 正式 App | 26,380 | 0x1E2D1D94 | 45,242 | 1,996 | 48,401 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_26380b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_26380b.json) |
+| 64 KiB | 65,536 | 0x052022B6 | 112,564 | 2,007 | 115,796 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_65536b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_65536b.json) |
+| 192 KiB | 196,608 | 0xD7C171E5 | 337,683 | 3,033 | 342,004 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_196608b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_196608b.json) |
+| 448 KiB | 458,752 | 0xD14E042C | 790,122 | 5,069 | 796,665 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_458752b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_458752b.json) |
+| 960 KiB | 983,040 | 0x153845EB | 1,695,078 | 6,993 | 1,703,928 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_983040b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_i2c_983040b.json) |
+
+- 五筆更新均確認 START、END、APP_READY 和全部 256 bytes 的已安裝 Metadata。每筆都觀察到 App 進入 Boot，更新後 UART0 印出 App 啟動標記及完成訊息。
+- 獨立 Transfer 完成三輪 PING、ECHO、計數器及最終 INFO。UART0 紀錄中的三對 96-byte ECHO 內容相符，全程無 Flash 指令。
+- Host Link retry 為 0，Host 錯誤計數差值無法比較。測試範圍為正常更新與 warm ENTER。獨立冷啟動、UART0 z/Z 和更新中斷復原另需驗證。
+<!-- RH850_I2C_MEASURED_END -->
+
+<!-- RH850_XMODEM_MEASURED_BEGIN -->
+<a id="rh850-xmodem-update-measurements"></a>
+
+### Xmodem ISP 實板量測
+
+R7F701684、F24 Bridge、Host Link 與 Device UART 各為 115200／8-N-1，XMODEM-CRC128。工程與接線見 [RH850 × Xmodem 工程設定](https://released.github.io/slide_boot_loader_for_RH850/xmodem-device.html#upgrade-rh850-xmodem)。
+
+| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| 正式 App | 26,108 | 0x9B31BF9D | 21,221 | 1,946 | 25,304 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_26108b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_26108b.json) |
+| 64 KiB | 65,536 | 0x4B316275 | 53,591 | 1,964 | 57,725 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_65536b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_65536b.json) |
+| 192 KiB | 196,608 | 0x7A06BCF1 | 160,987 | 2,989 | 166,241 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_196608b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_196608b.json) |
+| 448 KiB | 458,752 | 0xCBC3A972 | 377,163 | 5,038 | 384,626 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_458752b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_458752b.json) |
+| 960 KiB | 983,040 | 0xF72A285D | 808,758 | 6,927 | 818,449 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_983040b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_xmodem_983040b.json) |
+
+- 五筆更新均確認 START、EOT、APP_READY 及全部 256 bytes 的已安裝 Metadata。UART0 記錄五次更新完成及 App 啟動<br>五次 warm ENTER 均正常確認 Boot。
+- 測試時移除 J21 3–4、5–6 短路帽<br>完整切換與接線條件由 [RH850 接線速查](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring)維護。
+- EOT 前、EOT ACK 後及更新結束的 Bridge UART RX error／drop 均為 0<br>Device UART error／drop／TX timeout 亦為 0。Host Link retry 為 0<br>backend abort 計數為 1，與 RX error 分開記錄。
+- Host 通用錯誤計數比較仍為 UNAVAILABLE，不代表已取得所有 bus counter 的乾淨比較。獨立冷啟動、UART0 z/Z、更新中斷及完整故障復原不在這五筆更新的確認範圍。
+- Standalone Xmodem Transfer 的歷史紀錄包含三輪 PING／ECHO／counter、CRC128 RAM streaming 及最終 INFO，未執行 Flash 指令<br>該紀錄早於目前 UART backend 修改，不能代替目前 Transfer HEX 的實板確認。
+<!-- RH850_XMODEM_MEASURED_END -->
+
+<!-- RH850_UART_MEASURED_BEGIN -->
+<a id="rh850-uart-update-measurements"></a>
+
+### UART ISP 實板量測
+
+R7F701684、F24 Bridge、Host Link 與 Device UART 各為 115200／8-N-1，framed UART ISP。工程與接線見 [RH850 × UART 工程設定](https://released.github.io/slide_boot_loader_for_RH850/uart-device.html#upgrade-rh850-uart)。
+
+| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| 正式 App | 24,936 | 0x0381E090 | 37,438 | 1,962 | 40,529 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_24936b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_24936b.json) |
+| 64 KiB | 65,536 | 0xA2917A98 | 98,779 | 1,962 | 101,902 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_65536b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_65536b.json) |
+| 192 KiB | 196,608 | 0xDD67D0B1 | 295,662 | 2,987 | 299,908 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_196608b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_196608b.json) |
+| 448 KiB | 458,752 | 0x6CB00CE7 | 690,280 | 5,038 | 696,749 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_458752b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_458752b.json) |
+| 960 KiB | 983,040 | 0xC49C53D4 | 1,479,786 | 6,960 | 1,488,516 | [摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_983040b.html) | [JSON](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_983040b.json) |
+
+- 五筆更新均確認 START、END、APP_READY 及全部 256 bytes 的已安裝 Metadata<br>UART0 有五次更新完成與 App 啟動。首筆從 Boot 開始，後續四次 warm ENTER 均正常確認 Boot。
+- 接線採 [RH850 接線速查](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring)的獨立 RLIN31 資料與 RLIN30 Log 路徑，J21 3–4、5–6 保持移除。
+- END 前、END ACK 後與更新結束的 Bridge RX error／drop 均為 0<br>Device UART error／drop／TX timeout 與 Host Link retry 亦為 0。backend abort 為 1，Host 通用計數比較為 UNAVAILABLE，保留各自範圍。
+- Standalone UART Transfer 完成六輪 PING／ECHO／counter 及最終 INFO，全程無 Flash 指令。UART0 錄製範圍涵蓋後五組 96-byte ECHO，RX／TX 內容相符，每列八個 bytes<br>第一輪早於 UART0 錄製起點。[量測摘要](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_transfer.html)／[來源 JSON 摘錄](https://released.github.io/slide_boot_loader_for_RH850/data/rh850_uart_transfer.json)。
+- Transfer 紀錄開頭另有 Host Link 開啟逾時<br>後續六輪 Device 通訊結果分開記錄。獨立冷啟動、UART0 z/Z、更新中斷與完整故障復原不在上述正常更新的確認範圍。
+<!-- RH850_UART_MEASURED_END -->

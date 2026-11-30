@@ -91,12 +91,16 @@ bool Client::Abort(std::wstring* error) {
     return link_->RequestWithPolicy(host_link::Command::UartTransaction, {4U}, 500U, 1U,
         &response, error) && (response.payload.empty() || Fail(error, L"Invalid UART ABORT response."));
 }
-bool Client::ReadStats(std::vector<std::uint32_t>* counts, std::wstring* error) {
+bool Client::ReadStats(std::vector<std::uint32_t>* counts, std::wstring* error,
+                       std::uint32_t timeout_ms) {
     if (!link_ || !link_->IsHostValidated() || !counts)
         return Fail(error, L"Probe the bridge before reading UART counters.");
     counts->clear();
     host_link::Response response;
-    if (!link_->Request(host_link::Command::GetUartStats, {}, &response, error)) return false;
+    const bool received = timeout_ms ?
+        link_->RequestWithPolicy(host_link::Command::GetUartStats, {}, timeout_ms, 1U, &response, error) :
+        link_->Request(host_link::Command::GetUartStats, {}, &response, error);
+    if (!received) return false;
     if (response.payload.size() != 24U) return Fail(error, L"Invalid UART counter response.");
     for (std::size_t at = 0U; at < 24U; at += 4U) counts->push_back(
         static_cast<std::uint32_t>(Le16(response.payload.data() + at)) |

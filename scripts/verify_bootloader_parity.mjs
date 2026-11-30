@@ -4,10 +4,23 @@ import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {verifyDeviceUpgradePaths} from './verify_device_upgrade_paths.mjs';
+import {verifyReaderJourneys} from './verify_guide_reader_journeys.mjs';
+import {verifyGuideCopy} from './verify_guide_copy.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replaceAll('\r\n','\n'));
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+export function withoutCanonicalWiring(text,source){
+  const pattern=/<!-- RH850_SERIAL_WIRING_BEGIN -->([^]*?)<!-- RH850_SERIAL_WIRING_END -->/g;
+  const canonical=[...source.matchAll(pattern)],published=[...text.matchAll(pattern)];
+  assert.equal(canonical.length,1,'one canonical board wiring block');
+  assert.equal(published.length,1,'one public board wiring block');
+  assert.equal(published[0][1].trim(),canonical[0][1].trim(),'public wiring matches board reference source');
+  assert.ok(!/```|Sample_Project_|0x[0-9A-Fa-f]{4,}|Device_RequestReset|IspBus|FCL|INTBP|EBASE/.test(canonical[0][1]),'wiring block excludes firmware implementation/configuration');
+  return text.replace(pattern,'');
+}
 export async function verifyBootloaderParity(web){
+  await verifyGuideCopy(web);
+  await verifyReaderJourneys(web);
   await verifyDeviceUpgradePaths(web);
   const contract=JSON.parse(await read(join(tool,'scripts/bootloader_guide_contract.json')));
   const layout=JSON.parse(await read(join(tool,'scripts/web_guide_layout.json')));
@@ -44,7 +57,26 @@ export async function verifyBootloaderParity(web){
   const rhPort=await read(join(web,sites[1],'porting.md'));
   for(const value of ['0xFEDF4800','0xFEDF8000','R_FCL_CopySections','R_FCL_CMD_PREPARE_ENV','960','Device_Crc32Update'])assert.ok(rhPort.includes(value),'RH850 Flash/RAM spec '+value);
   const rhSerial=(await Promise.all(['serial','uart','i2c','xmodem'].map(page=>read(join(web,sites[1],page+'-device.md'))))).join('\n');
-  for(const value of ['RLIN31','RIIC1','10174','0xFFFFFFFF'])assert.ok(rhSerial.includes(value),'RH850 serial spec '+value);
+  const profiles=JSON.parse(await read(join(tool,'docs/data/device_upgrade_paths.json')));
+  const rhSerialBuses=profiles.filter(profile=>profile.platform==='RH850'&&['UART','I2C','Xmodem'].includes(profile.bus));
+  if(rhSerialBuses.length===3){
+    for(const value of ['RLIN31','RIIC1','10174','0xFFFFFFFF'])assert.ok(rhSerial.includes(value),'RH850 serial spec '+value);
+  }else{
+    assert.ok(rhSerial.includes('公開範圍與串列協定參考'),'public-only serial reference');
+    const implementation=withoutCanonicalWiring(rhSerial,await read(join(tool,'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md')));
+    assert.ok(!implementation.includes('10174'),'withhold mixed serial runtime details');
+    for(const bus of ['UART','I2C','Xmodem']){
+      const published=rhSerialBuses.some(profile=>profile.bus===bus);
+      assert.equal(implementation.includes('Sample_Project_RH850_S1_ISP_Boot_loader_'+bus),published,
+        'exact accepted RH850 serial configuration '+bus);
+      assert.equal(rhSerial.includes('id="upgrade-rh850-'+bus.toLowerCase()+'"'),published,
+        'exact accepted RH850 serial anchor '+bus);
+    }
+    const i2cPublished=rhSerialBuses.some(profile=>profile.bus==='I2C');
+    assert.equal(rhSerial.includes('id="upgrade-rh850-i2c"'),i2cPublished);
+    assert.equal(rhSerial.includes('RIIC1'),i2cPublished);
+    if(i2cPublished)for(const pin of ['P8_1','P8_0','P0_2','P0_3','J14']) assert.ok(rhSerial.includes(pin),'RH850 I2C wiring '+pin);
+  }
   assert.ok(rhSerial.includes('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5'),'shared wire owner');
   console.log(`PASS Bootloader parity:${Object.keys(contract).length} equal chapters /${topics/2} paired topics /${topics} real body anchors /same theme /direct timing and protocol shortcuts and platform specs`);
 }

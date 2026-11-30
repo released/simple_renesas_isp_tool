@@ -6,6 +6,7 @@ import {existsSync} from 'node:fs';
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
 import {resolve,join,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {readerJourneys,readerSupportJourneys} from './guide_reader_journeys.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const candidate=resolve(process.argv[2]||'');
 const web=existsSync(join(candidate,'released.github.io/web-site.json'))?join(candidate,'released.github.io'):candidate;
@@ -86,12 +87,18 @@ try{
       const title=/<title>([^]*?)<\/title>/.exec(html)?.[1];
       if(title)await wait(()=>evaluate('document.title==='+JSON.stringify(title)),'new document commit '+path);
     }
-    if(/\/data\/(?:update_[A-Za-z0-9_]+|(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer))\.html$/.test(path)){
+    const experimentSummary=/\/data\/(?:rh850_(?:uart|i2c|xmodem)|rl78_f(?:13|24)_can(?:_fd)?|g22_(?:i2c|uart|xmodem))_\d+b\.html$/.test(path);
+    if(experimentSummary||/\/data\/(?:rh850_uart_transfer|update_[A-Za-z0-9_]+|(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer))\.html$/.test(path)){
       await wait(()=>evaluate("!!document.querySelector('h1') && !!document.querySelector('table')"),'report summary '+path);
       const report=await evaluate("({title:document.title,pathname:location.pathname,width:innerWidth,scroll:document.documentElement.scrollWidth,rows:document.querySelectorAll('tr').length,text:document.body.innerText})");
       const serialSummary=/\/(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer)\.html$/.test(path);
-      assert.ok(report.rows>10&&report.text.includes(path.includes('_transfer.html')?'trace_rx_tx_pairs':serialSummary?'accepted_bytes':'input_bytes')&&
-        report.text.includes(path.includes('_transfer.html')?'source_tool_log_sha256':serialSummary?'source_report_sha256':'source_sha256'),'portable report fields');
+      if(experimentSummary){
+        assert.ok(report.rows>10&&report.text.includes('App BIN')&&report.text.includes('SHA-256'),'portable measurement fields');
+        assert.ok(await evaluate("!!document.querySelector('a[href^=\"../experiments.html#\"]') && !!document.querySelector('a[href$=\".json\"]')"),'experiment and JSON links');
+      }else{
+        assert.ok(report.rows>10&&report.text.includes(path.includes('_transfer.html')?'trace_rx_tx_pairs':serialSummary?'accepted_bytes':'input_bytes')&&
+          report.text.includes(path.includes('_transfer.html')?'source_tool_log_sha256':serialSummary?'source_report_sha256':'source_sha256'),'portable report fields');
+      }
       assert.ok(!/(?<![A-Za-z])[A-Za-z]:[\\/]|_Avery|SourceCode/.test(report.text),'no private report paths');
       assert.ok(report.scroll<=report.width+1,'report desktop width');
       const reportName=expected.pathname.split('/').at(-1).replace(/\.html$/,'');
@@ -204,13 +211,105 @@ try{
       navigation.push({kind:'keyboard-interface-entry',from:path,to:target.pathname});
     }
   }
+  if(process.env.FIRMWARE_BROWSER_WIRING==='1'){
+    const entries=[
+      ['slide_simple_renesas_isp_tool/','rh850-serial-wiring'],
+      ['slide_boot_loader_for_RL78/','rh850-serial-wiring'],
+      ['slide_boot_loader_for_RH850/','rh850-uart-wiring'],
+      ['slide_simple_renesas_isp_tool/serial-isp.html','rh850-serial-wiring'],
+      ...['i2c','uart','xmodem'].flatMap(bus=>[
+        ['slide_simple_renesas_isp_tool/'+bus+'.html','rh850-'+(bus==='i2c'?'i2c':'uart')+'-wiring'],
+        ['slide_boot_loader_for_RH850/'+bus+'-device.html','rh850-'+(bus==='i2c'?'i2c':'uart')+'-wiring']])];
+    for(const width of [1366,390]){
+      await call('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:900,deviceScaleFactor:1,mobile:width===390});
+      for(const [entry,anchor] of entries){
+        const md=entry.endsWith('/')?entry+'index.md':entry.replace(/\.html$/,'.md');
+        const heading=/^# (.+)$/m.exec(await readFile(join(web,md),'utf8'))[1];
+        await call('Page.navigate',{url:base+'/'+entry});
+        await wait(()=>evaluate('location.pathname==='+JSON.stringify('/'+entry)+' && document.querySelector("#content h1")?.textContent==='+JSON.stringify(heading)),'fresh wiring entry '+entry);
+        await evaluate('document.fonts.ready.then(()=>true)');
+        const selector='#content a[href$="serial-device.html#'+anchor+'"]';
+        const link=await evaluate(`(()=>{const a=document.querySelector(${JSON.stringify(selector)});if(!a)return null;const r=a.getBoundingClientRect();return {href:a.getAttribute('href'),text:a.textContent,top:r.top,bottom:r.bottom,viewport:innerHeight};})()`);
+        assert.ok(link&&link.top>=0&&link.bottom<=link.viewport,'visible first-visit wiring link '+entry+' '+width+' '+JSON.stringify(link));
+        if(entry==='slide_simple_renesas_isp_tool/'||entry==='slide_boot_loader_for_RH850/')await capture('wiring_entry_'+entry.split('/')[0]+'_'+width);
+        const target=new URL(link.href,base+'/'+entry);
+        // Keep canonical absolute links inside this private loopback fixture.
+        await evaluate(`(()=>{const a=document.querySelector(${JSON.stringify(selector)});a.href=${JSON.stringify(base+target.pathname+target.hash)};a.focus();})()`);
+        assert.ok(await evaluate('document.activeElement===document.querySelector('+JSON.stringify(selector)+')'),'wiring link keyboard focus');
+        await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+        await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+        await wait(()=>evaluate('location.pathname==='+JSON.stringify(target.pathname)+' && location.hash==='+JSON.stringify(target.hash)+' && !!document.getElementById('+JSON.stringify(anchor)+')'),'RH850 wiring keyboard destination');
+        const content=await evaluate('document.querySelector("#content").textContent');
+        assert.ok(content.includes('P74')&&content.includes('P0_4')&&content.includes('P8_1')&&content.includes('J14'),'actual platform wiring tables');
+        const position=await evaluate('document.getElementById('+JSON.stringify(anchor)+').getBoundingClientRect().top');
+        assert.ok(position>=-1&&position<innerViewport(width),'destination anchor near viewport top '+position);
+        if(entry==='slide_simple_renesas_isp_tool/')await capture('rh850_wiring_destination_'+width);
+        navigation.push({kind:'keyboard-wiring-entry',from:entry,width,link,target:target.pathname+target.hash,anchorTop:position});
+      }
+    }
+  }
+  if(process.env.FIRMWARE_BROWSER_JOURNEYS==='1'){
+    const profiles=JSON.parse(await readFile(join(tool,'docs/data/device_upgrade_paths.json'),'utf8'));
+    let journeys=[...readerJourneys(profiles),...readerSupportJourneys()];
+    if(process.env.FIRMWARE_BROWSER_READER_CASES){
+      const selected=process.env.FIRMWARE_BROWSER_READER_CASES.split(',');
+      assert.equal(new Set(selected).size,selected.length,'unique selected reader cases');
+      assert.ok(selected.every(id=>journeys.some(item=>item.id===id)),'all selected reader cases exist');
+      journeys=journeys.filter(item=>selected.includes(item.id));
+    }
+    await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.__readerReady=false;addEventListener("guide:content-ready",()=>{window.__readerReady=true;});'});
+    for(const width of [1366,390]){
+      await call('Emulation.setDeviceMetricsOverride',{width,height:innerViewport(width),deviceScaleFactor:1,mobile:width===390});
+      for(const item of journeys){
+        await call('Page.navigate',{url:base+item.steps[0]});
+        await wait(()=>evaluate('window.__readerReady===true && location.pathname==='+JSON.stringify(item.steps[0])),'fresh reader entry '+item.id);
+        const clicks=[];
+        for(const step of item.steps.slice(1)){
+          const target=new URL(step,base);
+          const link=await evaluate(`(()=>{const target=new URL(${JSON.stringify(target.href)});const a=[...document.querySelectorAll('#content a')].find(a=>a.pathname===target.pathname&&a.hash===target.hash&&a.checkVisibility());if(!a)return null;a.href=${JSON.stringify(target.href)};a.focus();a.scrollIntoView({block:'center',inline:'center'});const r=a.getBoundingClientRect();return {text:a.textContent,focused:document.activeElement===a,left:r.left,right:r.right,top:r.top,bottom:r.bottom};})()`);
+          if(!link||!link.focused){
+            const diagnosis=await evaluate(`({href:location.href,active:document.activeElement?.outerHTML,links:[...document.querySelectorAll('#content a')].filter(a=>a.pathname===${JSON.stringify(target.pathname)}).map(a=>({href:a.href,visible:a.checkVisibility(),text:a.textContent,rect:a.getBoundingClientRect().toJSON()}))})`);
+            await writeFile(join(out,'reader-failure.json'),JSON.stringify({id:item.id,width,link,diagnosis},null,2));
+            await capture('reader-failure');
+            assert.fail('reader keyboard link '+item.id+' '+step+' '+JSON.stringify(diagnosis));
+          }
+          assert.ok(link.left>=-1&&link.right<=width+1&&link.top>=-1&&link.bottom<=innerViewport(width)+1,'visible reader target '+item.id+' '+JSON.stringify(link));
+          await evaluate('window.__readerReady=false');
+          await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+          await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+          await wait(()=>evaluate('window.__readerReady===true && location.pathname==='+JSON.stringify(target.pathname)+' && location.hash==='+JSON.stringify(target.hash)),'reader destination '+item.id+' '+step);
+          clicks.push({target:step,link});
+          if(item.intermediate&&clicks.length===1){
+            const text=await evaluate('document.querySelector("#content").textContent');
+            for(const term of item.intermediate)assert.ok(text.includes(term),'RH850 intermediate context '+term);
+          }
+        }
+        const target=new URL(item.steps.at(-1),base);
+        const data=await evaluate(`(()=>{const root=document.querySelector('#content');const anchor=${JSON.stringify(target.hash)}?document.getElementById(decodeURIComponent(${JSON.stringify(target.hash.slice(1))})):null;let text=root.textContent;if(anchor){let n=anchor.closest('p')||anchor;const parts=[];let level=0;while(n){const m=/^H([1-4])$/.exec(n.tagName);if(m){if(level&&Number(m[1])<=level)break;if(!level)level=Number(m[1]);}parts.push(n.textContent);n=n.nextElementSibling;}text=parts.join(' ');}return {text,anchorFound:!${JSON.stringify(target.hash)}||!!anchor,anchorTop:anchor?.getBoundingClientRect().top,scroll:document.documentElement.scrollWidth};})()`);
+        assert.ok(data.anchorFound,'reader subject anchor '+item.id);
+        for(const term of item.terms)assert.ok(data.text.toLowerCase().includes(term.toLowerCase()),'actual reader content '+item.id+' '+term);
+        if(item.wiringModel){
+          const row=await evaluate(`[...document.querySelectorAll('#content tr')].find(row=>row.cells[0]?.textContent.startsWith(${JSON.stringify(item.wiringModel+'，')}))?.textContent`);
+          for(const term of item.terms)assert.ok(row?.includes(term),'actual selected MCU wiring '+item.id+' '+term);
+        }
+        if(item.diagram)await wait(()=>evaluate('!!document.querySelector(".mermaid svg")'),'reader lifecycle diagram '+item.id);
+        assert.ok(data.scroll<=width+1,'reader narrow page width '+item.id);
+        if(target.hash)assert.ok(data.anchorTop>=-1&&data.anchorTop<innerViewport(width),'reader anchor offset '+item.id+' '+data.anchorTop);
+        if(['F03','P05','M14','S02','W05'].includes(item.id))await capture('reader_'+item.id+'_'+width);
+        navigation.push({kind:'reader-journey',id:item.id,goal:item.goal,width,clicks,subjectFound:true});
+        console.log('PASS reader',item.id,width,item.goal);
+      }
+    }
+    console.log('PASS '+journeys.length+' reader journeys at desktop/narrow widths with real keyboard links and subject content');
+  }
   assert.deepEqual(errors,[],'browser console exceptions/errors');
   await writeFile(join(out,'results.json'),JSON.stringify({results,navigation,errors},null,2));
   console.log('PASS actual browser render/anchors/DOM/tables/narrow/TOC. Evidence:',out);
 }finally{
-  if(socket){try{await call('Browser.close');}catch{}socket.close();}
+  if(socket){try{await Promise.race([call('Browser.close'),pause(3000)]);}catch{}socket.close();}
   if(child.exitCode===null)await Promise.race([new Promise(r=>child.once('exit',r)),pause(3000)]);
   // Only the private child created by this fixture,never another browser session.
   if(child.exitCode===null)child.kill();
   server.close();
 }
+function innerViewport(width){return width===390?844:900;}

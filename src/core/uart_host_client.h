@@ -26,7 +26,9 @@ public:
     bool Transfer(const Transaction& transaction,
                   std::vector<std::uint8_t>* receive, std::wstring* error);
     bool Abort(std::wstring* error);
-    bool ReadStats(std::vector<std::uint32_t>* counts, std::wstring* error);
+    // A nonzero bound selects one diagnostic request without retries.
+    bool ReadStats(std::vector<std::uint32_t>* counts, std::wstring* error,
+                   std::uint32_t timeout_ms = 0U);
 private:
     host_link::Client* link_ = nullptr;
     bool configured_ = false;

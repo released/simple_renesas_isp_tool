@@ -41,7 +41,13 @@ $result=Invoke-HubOwnedTest -ProjectRoot $repo -Purpose 'G16 SC/linker/Intel HEX
         @('clock-f8','>EEF7F9<','>EEF7F8<','user option bytes'),
         @('user-disabled','<LinkOptionUserOptByte-0>True<','<LinkOptionUserOptByte-0>False<','user option bytes'),
         @('security-value','<LinkOptionSecurityOptByteValue-0></','<LinkOptionSecurityOptByteValue-0>85</','security option byte'),
-        @('security-enabled','<LinkOptionSecurityOptByte-0>False<','<LinkOptionSecurityOptByte-0>True<','security option byte')
+        @('security-enabled','<LinkOptionSecurityOptByte-0>False<','<LinkOptionSecurityOptByte-0>True<','security option byte'),
+        @('id-empty','<LinkOptionSecurityId-0>00000000000000000000<','<LinkOptionSecurityId-0><','security ID must explicitly'),
+        @('id-short','<LinkOptionSecurityId-0>00000000000000000000<','<LinkOptionSecurityId-0>0000<','security ID must explicitly'),
+        @('id-all-ff','<LinkOptionSecurityId-0>00000000000000000000<','<LinkOptionSecurityId-0>FFFFFFFFFFFFFFFFFFFF<','security ID must not be all FF'),
+        @('id-debug-mismatch','<DebuggerProperty-EssentialProperty-Flash-IdCode-Code9>0<','<DebuggerProperty-EssentialProperty-Flash-IdCode-Code9>1<','linker and debugger security ID'),
+        @('id-debug-byte','<DebuggerProperty-EssentialProperty-Flash-IdCode-Code9>0<','<DebuggerProperty-EssentialProperty-Flash-IdCode-Code9>256<','Malformed G16 debugger security ID'),
+        @('id-debug-length','<DebuggerProperty-EssentialProperty-Flash-IdCode-Length>10<','<DebuggerProperty-EssentialProperty-Flash-IdCode-Length>9<','debugger security ID must contain')
     )){
         if(!$original.Contains($case[1])){throw 'Fixture anchor changed.'}
         Save-TestText $mtpj ($original.Replace($case[1],$case[2]))
@@ -70,14 +76,26 @@ $result=Invoke-HubOwnedTest -ProjectRoot $repo -Purpose 'G16 SC/linker/Intel HEX
     }
     Save-TestText $config $configText
     $image=Join-Path $fixture 'linked.hex';$eof=Hex-Record 0 1
-    $good=Hex-Record 0xC0 0 @(0xEE,0xF7,0xF9,0x85)
+    $options=Hex-Record 0xC0 0 @(0xEE,0xF7,0xF9,0x85)
+    $id=Hex-Record 0xC4 0 (@(0)*10)
+    $good=Hex-Record 0xC0 0 (@(0xEE,0xF7,0xF9,0x85)+(@(0)*10))
     # Expected byte values are from the G16 manual, independent of the validator.
     foreach($records in @(@($good,$eof),@((Hex-Record 0 4 @(0,0)),$good,$eof),
-        @((Hex-Record 0 2 @(0,0)),(Hex-Record 0xC0 0 @(0xEE,0xF7)),(Hex-Record 0xC2 0 @(0xF9,0x85)),$eof))){
+        @((Hex-Record 0 2 @(0,0)),(Hex-Record 0xC0 0 @(0xEE,0xF7)),(Hex-Record 0xC2 0 @(0xF9,0x85)),$id,$eof))){
         Save-TestText $image (($records -join "`n")+"`n")
         & $validator -Project $fixture -CheckOnly -LinkedImagePath $image
         $checks.Add('valid-image/'+$checks.Count)
     }
+    # A legitimate matching nonzero ID must work; the guard is not hardcoded zero.
+    $custom=$original.Replace('<LinkOptionSecurityId-0>00000000000000000000<','<LinkOptionSecurityId-0>0102030405060708090A<')
+    foreach($offset in 0..9){
+        $custom=$custom.Replace(('<DebuggerProperty-EssentialProperty-Flash-IdCode-Code'+$offset+'>0<'),('<DebuggerProperty-EssentialProperty-Flash-IdCode-Code'+$offset+'>'+($offset+1)+'<'))
+    }
+    Save-TestText $mtpj $custom
+    Save-TestText $image ((@($options,(Hex-Record 0xC4 0 @(1..10)),$eof) -join "`n")+"`n")
+    & $validator -Project $fixture -CheckOnly -LinkedImagePath $image
+    $checks.Add('valid-image/matching-nonzero-id')
+    Save-TestText $mtpj $original
     $cases=@(
         @{Name='old-ef';Lines=@((Hex-Record 0xC0 0 @(0xEF,0xF7,0xF9,0x85)),$eof);Error='mismatch/missing'},
         @{Name='old-f8';Lines=@((Hex-Record 0xC0 0 @(0xEE,0xF7,0xF8,0x85)),$eof);Error='mismatch/missing'},
@@ -90,7 +108,12 @@ $result=Invoke-HubOwnedTest -ProjectRoot $repo -Purpose 'G16 SC/linker/Intel HEX
         @{Name='checksum';Lines=@(($good.Substring(0,$good.Length-2)+'00'),$eof);Error='checksum'},
         @{Name='bad-length';Lines=@(':0400C000EF00',$eof);Error='length'},
         @{Name='bad-type';Lines=@((Hex-Record 0 6),$good,$eof);Error='Unsupported'},
-        @{Name='bad-extension';Lines=@((Hex-Record 0 4 @(0)),$good,$eof);Error='linear address'}
+        @{Name='bad-extension';Lines=@((Hex-Record 0 4 @(0)),$good,$eof);Error='linear address'},
+        @{Name='missing-id';Lines=@($options,$eof);Error='security ID mismatch/missing'},
+        @{Name='partial-id';Lines=@($options,(Hex-Record 0xC4 0 (@(0)*9)),$eof);Error='security ID mismatch/missing'},
+        @{Name='ff-filled-id';Lines=@($options,(Hex-Record 0xC4 0 (@(0xFF)*10)),$eof);Error='security ID mismatch/missing'},
+        @{Name='wrong-id';Lines=@($options,(Hex-Record 0xC4 0 ((@(0)*9)+@(1))),$eof);Error='security ID mismatch/missing'},
+        @{Name='overlap-id';Lines=@($good,(Hex-Record 0xC4 0 @(0)),$eof);Error='Overlapping'}
     )
     foreach($case in $cases){
         Save-TestText $image (($case.Lines -join "`n")+"`n")
@@ -123,6 +146,16 @@ $result=Invoke-HubOwnedTest -ProjectRoot $repo -Purpose 'G16 SC/linker/Intel HEX
     }
     if(!$rejected -or (Test-Path -LiteralPath (Join-Path $fixture 'DefaultBuild/boot0000_1FFF.hex'))){throw 'Post-build did not stop before packaging.'}
     $checks.Add('actual-postbuild/fail-before-packaging')
+    # A correct sparse linker output cannot excuse an unsafe filled Boot image.
+    Save-TestText (Join-Path $fixture ('DefaultBuild/'+$name+'.hex')) ($good+"`n"+$eof+"`n")
+    Save-TestText (Join-Path $fixture 'DefaultBuild/boot0000_1FFF.hex') ((@($options,(Hex-Record 0xC4 0 (@(0xFF)*10)),$eof) -join "`n")+"`n")
+    $rejected=$false
+    try{& (Join-Path $fixture 'post_build.ps1') -Kind boot -Project $fixture}catch{
+        if($_.Exception.Message -notmatch 'Linked G16 security ID mismatch/missing'){throw}
+        $rejected=$true
+    }
+    if(!$rejected){throw 'Post-build accepted an unsafe filled Boot security ID.'}
+    $checks.Add('actual-postbuild/reject-ff-filled-boot-id')
 } -CollectArtifacts {
     param($run)
     # This fresh tree is produced only by the declared fixture copy/writers above.

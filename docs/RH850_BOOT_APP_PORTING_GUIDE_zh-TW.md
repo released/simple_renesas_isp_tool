@@ -1,7 +1,22 @@
 # RH850 Boot／App 移植與 Flash
 
 <!-- RH850_PORTING_BEGIN -->
-## MCU CAN device：Boot 與 App 工程
+<a id="porting-start"></a>
+
+## 移植起步路徑
+
+1. 從 [RH850 MCU／介面範例](examples.html#device-upgrade-paths)選定自己的 Boot／App／Transfer，先核對[板卡接線](examples.html#example-wiring)。
+2. 依[共用變更範圍與最小導入順序](../slide_boot_loader_for_RL78/porting.html#porting-start)選擇 App 功能、通訊設定或新板卡的工作範圍<br>該順序由 RL78 章節維護。
+3. 以以下 RH850 契約替換平台部分，再依本章細節建置及驗證。
+
+| RH850 平台項目 | 必須核對的實作 | 本章入口 |
+| --- | --- | --- |
+| Clock／pin | R7F701684、X1 16 MHz／CPU 120 MHz，各介面與獨立 Log 的實際路由 | [工程與接線](examples.html#example-wiring) |
+| Flash／RAM | 本系列 64 KiB Boot<br>FCL copy／prepare 與所需 RAM 區域，依目標器件重新核對 | [Flash／RAM 配置](#guide-porting-3) |
+| Startup／IRQ | R8V1、EBASE／INTBP、512-entry IRQ table<br>ECC 初始化避開 16-byte retention RAM | [Startup 與 IRQ](#guide-porting-5) |
+| 配對與輸出 | 實際 metadata、entry／IRQ／CRC 與 App 更新 BIN<br>App-only build 保留 paired Boot | [設定與建置](#guide-porting-10) |
+
+## Boot／App 工程與映像契約
 
 <a id="guide-porting-1"></a>
 
@@ -14,7 +29,7 @@
 | --- | --- | --- |
 | 更新入口 | 單一資料介面的 Boot／App，另有獨立診斷 Log | 接線、協定、回覆完成與 reset |
 | 映像 | App entry、256-byte Metadata、exception、512-entry INTBP、code與CRC | linker／封裝／Boot驗證使用相同layout |
-| 工程配置 | C header／本機PowerShell生成與post-build實際映像檢查 | 編輯輸入與自動產物分開 |
+| 工程配置 | C header／CS+ pre-build 生成與 post-build 實際映像檢查 | 編輯輸入與自動產物分開 |
 | 啟動保護 | profile／範圍／IRQ目的地／CRC／有效App版本政策 | 啟動與更新均套用相同契約 |
 | Flash | FCL RAM執行、geometry與App範圍保護 | 使用目標MCU支援的library與RAM配置 |
 
@@ -22,18 +37,20 @@
 
 ### 1. 工程來源
 
-CAN／CAN FD 的 Boot、App、Transfer 是獨立工程；串列 ISP 亦各自持有來源與工具。
-具體名稱見 [工程與用途](https://released.github.io/slide_boot_loader_for_RH850/can-device.html#rh850-can-device) 與 [串列工程](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html)。
-App 功能修改從該 App 的 `custom_func.c`、`app_image_config.h` 及 `app_irq_handlers.h` 開始。
+- CAN／CAN FD 的 Boot、App、Transfer 是獨立工程。
+- 串列 ISP 亦各自持有來源與工具。
+- 具體名稱見 [工程與用途](https://released.github.io/slide_boot_loader_for_RH850/can-device.html#rh850-can-device) 與 [串列工程](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html)。
+- App 功能修改從該 App 的 `custom_func.c`、`app_image_config.h` 及 `app_irq_handlers.h` 開始。
+
 
 #### 依修改目的選擇設定入口
 
 | 修改目的 | 主要編輯位置 | Boot 是否需要配套修改 |
 | --- | --- | --- |
-| App 功能、版本或一般 IRQ | App `custom_func.c`、ISR、`app_image_config.h`、`app_irq_handlers.h` | 契約及既有轉送範圍內不需重建 Boot；App Rebuild 後核對報告 |
-| 更新介面、速率、ID／address | Boot／App 通訊 header、SC／driver、metadata profile及Tool選項 | 需要；單一介面的工程分別設定，另保留診斷UART |
-| Flash 分區或容量 | `image_metadata_config.h`、linker、startup、封裝與Flash backend | 需要；核對 erase／write 單位、保護範圍及安裝方式 |
-| 新 MCU／板子 | MCU header、clock／pin、IRQ配置、RAM、Flash library及上述契約 | 需要；先完成獨立Boot／App／Transfer建置及板端驗證 |
+| App 功能、版本或一般 IRQ | App `custom_func.c`、ISR、`app_image_config.h`、`app_irq_handlers.h` | 契約及既有轉送範圍內不需重建 Boot<br>App Rebuild 後核對報告 |
+| 更新介面、速率、ID／address | Boot／App 通訊 header、SC／driver、metadata profile及Tool選項 | 需要<br>單一介面的工程分別設定，另保留診斷UART |
+| Flash 分區或容量 | `image_metadata_config.h`、linker、startup、封裝與Flash backend | 需要<br>核對 erase／write 單位、保護範圍及安裝方式 |
+| 新 MCU／板子 | MCU header、clock／pin、IRQ配置、RAM、Flash library及上述契約 | 需要<br>先完成獨立Boot／App／Transfer建置及板端驗證 |
 
 <a id="guide-porting-3"></a>
 
@@ -47,12 +64,12 @@ App 功能修改從該 App 的 `custom_func.c`、`app_image_config.h` 及 `app_i
 
 | 項目 | 此 R7F701684 工程的配置／檢查 |
 | --- | --- |
-| Boot安裝檔 | `boot0000_FFFF.hex`，範圍0..FFFF；先核對目標MCU與燒錄範圍 |
-| App完整容量 | 960KiB，起點10000h、上限FFFFFh；長度含Metadata、IRQ、填充與CRC |
-| 滿容量CRC位置 | FFFFCh..FFFFFh；由實際image_size決定，不是另一段獨立保留資料 |
-| CS+ Work RAM | 本工程預留RAM FEDF4800h..FEDF6DFFh；global alias為FEBF4800h、9728bytes |
-| CS+下載後 | 核對實際Boot映像、clock與Work RAM設定；離開debug後依獨立運行條件測試 |
-| 燒錄器安裝後 | 以工具readback／compare核對Boot範圍；再用同一份App BIN驗證啟動 |
+| Boot安裝檔 | `boot0000_FFFF.hex`，範圍0..FFFF<br>先核對目標MCU與燒錄範圍 |
+| App完整容量 | 960KiB，起點10000h、上限FFFFFh<br>長度含Metadata、IRQ、填充與CRC |
+| 滿容量CRC位置 | FFFFCh..FFFFFh<br>由實際image_size決定，不是另一段獨立保留資料 |
+| CS+ Work RAM | 本工程預留RAM FEDF4800h..FEDF6DFFh<br>global alias為FEBF4800h、9728bytes |
+| CS+下載後 | 核對實際Boot映像、clock與Work RAM設定<br>離開debug後依獨立運行條件測試 |
+| 燒錄器安裝後 | 以工具readback／compare核對Boot範圍<br>再用同一份App BIN驗證啟動 |
 
 此工程的 monitor RAM、RAM reader及FCL區域由linker／post-build guard分開保護。
 更換MCU、debug工具或分區時，重新核對相應工具設定與完整映像末端，不沿用其他MCU的保留量。
@@ -67,12 +84,14 @@ App 功能修改從該 App 的 `custom_func.c`、`app_image_config.h` 及 `app_i
 
 #### Startup、RAM 與 IRQ 交接
 
-EVM 使用 R7F701684、外部 16 MHz，工程配置 CPU 120 MHz、CAN communication clock 40 MHz。
-Boot 建立時脈與 RAM／ECC 狀態；App 接續核對交接時脈，再初始化自己的周邊。
+- EVM 使用 R7F701684、外部 16 MHz，工程配置 CPU 120 MHz、CAN communication clock 40 MHz。
+- Boot 建立時脈與 RAM／ECC 狀態。
+- App 接續核對交接時脈，再初始化自己的周邊。
+
 
 | 項目 | Boot／App 配置 | 修改時的來源 |
 | --- | --- | --- |
-| Boot 分區 | 起點 0；預留 64 KiB | `image_metadata_config.h`、linker 與實際 map |
+| Boot 分區 | 起點 0<br>預留 64 KiB | `image_metadata_config.h`、linker 與實際 map |
 | App 入口 | `0x10000` 的跳轉入口 | `app_entry.asm` 與實際封裝 BIN |
 | Exception table | App EBASE 指向 `0x10200` | App startup／exception stub |
 | EIINT table | App INTBP 指向 `0x10400`，512 entries | `app_irq_handlers.h`、產表工具及 linker |
@@ -90,10 +109,12 @@ CAN／CAN FD 與 serial ISP 的 RH850 工程各自保有 `boot_app_handoff.h`，
 | +8 | request 反碼 | 檢查請求完整性 |
 | +12 | owner／updated flag | Boot=`0xAA`、App=`0x55`，以及更新狀態位元 |
 
-- 一般 stack／`.bss`／data 初始化避開此區；冷 reset 由 Boot 依 ECC 規則先初始化再使用。
-- 請求消費與 Flash metadata／CRC 驗證各自進行；位址與欄位不沿用 RL78 的配置。
+- 一般 stack／`.bss`／data 初始化避開此區<br>冷 reset 由 Boot 依 ECC 規則先初始化再使用。
+- 請求消費與 Flash metadata／CRC 驗證各自進行<br>位址與欄位不沿用 RL78 的配置。
 
-App 的一般 EIINT 依 App table 直接取得 handler；完整路徑與新增 IRQ 步驟見 [IRQ 編輯](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
+- App 的一般 EIINT 依 App table 直接取得 handler。
+- 完整路徑與新增 IRQ 步驟見 [IRQ 編輯](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
+
 
 
 
@@ -105,8 +126,8 @@ App 的一般 EIINT 依 App table 直接取得 handler；完整路徑與新增 I
 
 ##### 工程目錄與使用者入口
 
-Boot、App、Custom Transfer 各自包含來源、設定與 PowerShell 工具。
-在所選工程根目錄執行 `build.ps1`，只建置該工程。
+Boot、App、Custom Transfer 各自包含來源、設定與建置工具。
+以 CS+ 開啟所選工程的 `.mtpj`，使用 **Build／Rebuild**，只建置該工程。
 `custom_func.c` 的 `hardware_init()` 負責初始化，`loop()` 接續處理前景工作。
 
 | 位置 | 負責內容 | 常見修改 |
@@ -118,10 +139,13 @@ Boot、App、Custom Transfer 各自包含來源、設定與 PowerShell 工具。
 | `hal/flash` | FCL、Flash geometry 與擦寫 adapter | 目標 Flash 幾何與 RAM 執行配置 |
 | `hal/isp` | CAN 或串列更新／Transfer 引擎 | 通訊狀態、封包、staging 與重送 |
 | 工程根目錄的設定 header | App 發行、MCU／Flash、介面、IRQ、RAM handoff | 對應契約的可編輯輸入 |
-| `src`／`generated_projection` | SC 原稿及工程受控產物 | SC 設定；生成檔由建置流程維護 |
+| `src`／`generated_projection` | SC 原稿及工程受控產物 | SC 設定<br>生成檔由建置流程維護 |
 
-各工程保留實際使用的目錄。Flash library 原廠檔案維持既有結構。
-程式內的英文註解說明 API 邊界與關鍵條件；完整 App 編輯步驟見 [App 設定與 IRQ](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
+- 各工程保留實際使用的目錄。
+- Flash library 原廠檔案維持既有結構。
+- 程式內的英文註解說明 API 邊界與關鍵條件。
+- 完整 App 編輯步驟見 [App 設定與 IRQ](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
+
 
 ```mermaid
 flowchart LR
@@ -129,14 +153,16 @@ flowchart LR
     MAIN --> LOOP["custom_func.c<br/>loop"]
     INIT --> HAL["本工程 HAL APIs"]
     LOOP --> HAL
-    HEAD["本工程 C 設定 header"] --> BUILD["PowerShell pre / post build"]
+    HEAD["本工程 C 設定 header"] --> BUILD["CS+ pre / post build"]
     BUILD --> OUT["identity / vectors / BIN / HTML"]
 ```
 
 
 
-SC 原稿與自訂入口分開維護：先在SC調整周邊，產生後使用本工程的受控projection與來源註冊。
-`main.c`／startup adapter接入`hardware_init()`及`loop()`；新增App功能放在`custom_func.c`，不新增第二個main。
+- SC 原稿與自訂入口分開維護：先在SC調整周邊，產生後使用本工程的受控projection與來源註冊。
+- `main.c`／startup adapter接入`hardware_init()`及`loop()`。
+- 新增App功能放在`custom_func.c`，不新增第二個main。
+
 
 <a id="guide-porting-7"></a>
 
@@ -176,8 +202,10 @@ flowchart TD
     VERIFY --> REPLY["成功回覆完成傳送後，交接或 reset"]
 ```
 
-RAM reader 處理可能空白或更新中斷的 Flash 資料，並依現有 API 暫時處理 data ECC 控制後恢復設定。
-這是映像資料讀取流程；電氣時序、ECC fault 與中斷／斷電測試分別依實板條件驗證。
+- RAM reader 處理可能空白或更新中斷的 Flash 資料，並依現有 API 暫時處理 data ECC 控制後恢復設定。
+- 這是映像資料讀取流程。
+- 電氣時序、ECC fault 與中斷／斷電測試分別依實板條件驗證。
+
 
 
 
@@ -188,15 +216,17 @@ RAM reader 處理可能空白或更新中斷的 Flash 資料，並依現有 API 
 | 項目 | 工程規格／選擇依據 |
 | --- | --- |
 | 完整映像CRC | CRC32/ISO-HDLC，reflected polynomial EDB88320h，initial／final XOR FFFFFFFFh |
-| 計算範圍 | App BIN除末端4bytes；包含entry、Metadata、exception／INTBP、code與填充 |
+| 計算範圍 | App BIN除末端4bytes<br>包含entry、Metadata、exception／INTBP、code與填充 |
 | 軟體後端 | `hal/image/device_image.c` 的 `Device_Crc32Update()`／`Device_Crc32()` |
-| Flash讀取 | 由安全read callback提供RAM資料；CRC算法不直接依賴CAN、FCL或周邊暫存器 |
+| Flash讀取 | 由安全read callback提供RAM資料<br>CRC算法不直接依賴CAN、FCL或周邊暫存器 |
 | 使用軟體CRC的作用 | PC封裝器與各MCU使用相同輸入、byte順序及check vector，可逐byte比對 |
 | 換成硬體後端 | 先核對poly、reflection、seed、final XOR、餵入順序及尾數處理，再用相同向量與實際BIN比對 |
 
-標準檢查字串`123456789`的結果為`CBF43926h`。
-更換CRC後端可以保留相同映像格式；讀取Code Flash的ECC及RAM執行條件仍由平台API負責。
-演算法與完整位址範圍見 [CRC參考](https://released.github.io/slide_boot_loader_for_RH850/reference.html#rh850-crc-reference)。
+- 標準檢查字串`123456789`的結果為`CBF43926h`。
+- 更換CRC後端可以保留相同映像格式。
+- 讀取Code Flash的ECC及RAM執行條件仍由平台API負責。
+- 演算法與完整位址範圍見 [CRC參考](https://released.github.io/slide_boot_loader_for_RH850/reference.html#rh850-crc-reference)。
+
 
 <a id="guide-porting-9"></a>
 
@@ -209,10 +239,12 @@ RAM reader 處理可能空白或更新中斷的 Flash 資料，並依現有 API 
 | EIINT table | INTBP=10400h，512個4-byte handler addresses |
 | Mapping輸入 | `app_irq_handlers.h`，數字為EIINT channel index |
 | 交接時 | Boot遮罩IRQ、停止周邊，設定App EBASE／INTBP及PSW.EBV後進入App startup |
-| App IRQ時 | table reference直接使用App table；CC-RH ISR以EIRET返回 |
+| App IRQ時 | table reference直接使用App table<br>CC-RH ISR以EIRET返回 |
 
-新增ISR與mapping的完整步驟見 [App Vector Table](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
-表格位置與大小固定；Boot／App各自連結並各自驗證目的地。
+- 新增ISR與mapping的完整步驟見 [App Vector Table](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-app-editing)。
+- 表格位置與大小固定。
+- Boot／App各自連結並各自驗證目的地。
+
 
 <a id="guide-porting-10"></a>
 
@@ -225,17 +257,21 @@ RAM reader 處理可能空白或更新中斷的 Flash 資料，並依現有 API 
 | RAM／Flash API | `hal/device`／`hal/image`／`hal/flash` | ECC、FCL copy extent、Flash geometry及受限呼叫鏈 |
 | 使用者流程 | `custom_func.c` | source registration、連結入口及初始化順序 |
 
-在所選工程根目錄執行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1`，或CS+ Rebuild。
-每次只建置選定工程；App-only不需要Boot checkout，也不重建或改寫Boot產物。
+- 以 CS+ 開啟所選工程的 `.mtpj`，執行 **Build／Rebuild**。
+- CS+ 自動執行工程既有的 pre/post-build hooks。
+- 選用命令列入口見 [CS+ 建置與選用命令列](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-build-products)。
+- 每次只建置選定工程。
+- App-only不需要Boot checkout，也不重建或改寫Boot產物。
+
 
 <a id="guide-porting-11"></a>
 
 ### 6. 初次安裝與後續更新
 
-1. 依板端MCU、clock與工程契約準備Boot及App；保留燒錄器／CS+可辨識的帶位址檔。
-2. 安裝Boot使用`boot0000_FFFF.hex`；直接安裝App使用`flash_app_variable_CRC.hex`，分別核對燒錄範圍。
-3. 透過ISP更新App時，在Tool載入該App的`*_update.bin`；依discovery結果進入Boot再更新。
-4. 完成後核對END、App確認、live identity及獨立Log；報告由Tool保留。
+1. 依板端MCU、clock與工程契約準備Boot及App<br>保留燒錄器／CS+可辨識的帶位址檔。
+2. 安裝Boot使用`boot0000_FFFF.hex`<br>直接安裝App使用`flash_app_variable_CRC.hex`，分別核對燒錄範圍。
+3. 透過ISP更新App時，在Tool載入該App的`*_update.bin`<br>依discovery結果進入Boot再更新。
+4. 完成後核對END、App確認、live identity及獨立Log<br>報告由Tool保留。
 
 產物差異集中於 [建置與使用產物](https://released.github.io/slide_boot_loader_for_RH850/app-development.html#rh850-build-products)，操作步驟見 [Tool入口](https://released.github.io/slide_boot_loader_for_RH850/tool-guides.html)。
 

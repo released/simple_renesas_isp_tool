@@ -1,3 +1,4 @@
+import {formatGuideCopy} from './guide_copy_format.mjs';
 // Project only explicitly reviewed, portable update summaries; never scan runtime reports.
 import assert from 'node:assert/strict';
 import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
@@ -13,6 +14,7 @@ const guide=join(tool,'docs/SERIAL_UPDATE_MEASUREMENTS_zh-TW.md');
 const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,''));
 async function output(path,text){
+    if(path.endsWith('.md'))text=formatGuideCopy(text);
   if(check)assert.equal((await read(path)).replace(/\r\n/g,'\n'),text.replace(/\r\n/g,'\n'),'evidence projection '+path);
   else{await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
 }

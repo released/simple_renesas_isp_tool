@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {formatGuideCopy} from './guide_copy_format.mjs';
 
 const read = path => readFile(path, 'utf8').then(text => text.replace(/^\uFEFF/, ''));
 export async function serialTransportBodies(tool, platform, {includeTitle=false}={}) {
@@ -13,9 +14,9 @@ export async function serialTransportBodies(tool, platform, {includeTitle=false}
     const matches = [...source.matchAll(new RegExp('<!-- ' + marker + '_BEGIN -->([^]*?)<!-- ' + marker + '_END -->', 'g'))];
     assert.equal(matches.length, 1, 'one canonical transport body ' + bus);
     let body = matches[0][1].trim();
-    body = body.replace('RL78硬體錯誤／丟棄／TX計數飽和於65535，RH850飽和於0xFFFFFFFF；欄位仍統一序列化為32bits。',
-      platform === 'RL78' ? 'RL78 硬體錯誤／丟棄／TX 計數飽和於 65535，欄位統一序列化為 32 bits。' :
-        'RH850 硬體錯誤／丟棄／TX 計數飽和於 0xFFFFFFFF，欄位統一序列化為 32 bits。');
+    body = body.replace('RL78硬體錯誤／丟棄／TX計數飽和於65535，RH850飽和於0xFFFFFFFF。',
+      platform === 'RL78' ? 'RL78 硬體錯誤／丟棄／TX 計數飽和於 65535。' :
+        'RH850 硬體錯誤／丟棄／TX 計數飽和於 0xFFFFFFFF。');
     body = body.replaceAll('IICA／RIIC', platform === 'RL78' ? 'IICA' : 'RIIC');
     if(platform==='RH850'&&!includeTitle){
       const contract=JSON.parse(await read(join(tool,'scripts/bootloader_guide_contract.json')));
@@ -26,14 +27,16 @@ export async function serialTransportBodies(tool, platform, {includeTitle=false}
         if(id.endsWith('-3'))rows.push(`<a id="${bus}-boot-flow"></a>`);
         if(id.endsWith('-4'))rows.push(`<a id="${bus}-protocol"></a>`);
         if(bus==='uart'&&id.endsWith('-6'))rows.push('<a id="serial-uart-diagnostics"></a>');
-        rows.push('', '### '+heading, '', `[共用說明與流程](../slide_boot_loader_for_RL78/${bus}-device.html#${id})；[RH850 周邊配置](serial-device.html#guide-serial-device-1)。`, '');
+        rows.push('', '### '+heading, '', id.endsWith('-1')
+          ? `[RH850 ${bus==='i2c'?'I2C':'UART／Xmodem'} 接線](serial-device.html#rh850-${bus==='i2c'?'i2c':'uart'}-wiring)；[UART0 Log 接線](serial-device.html#rh850-uart0-wiring)。`
+          : `[共用說明與流程](../slide_boot_loader_for_RL78/${bus}-device.html#${id})；[RH850 周邊配置](serial-device.html#guide-serial-device-1)。`, '');
         if(bus==='uart'&&id.endsWith('-6'))rows.push('#### UART診斷格式', '', 'RH850 本機硬體錯誤／丟棄／TX 計數飽和於 0xFFFFFFFF；此值不是 Bridge deltas。', '');
       }
       body=rows.join('\n');
     }
     // The page title is already supplied by the paired navigation contract.
     if(!includeTitle)body = body.replace(/^## (UART|I2C|Xmodem) Bootloader 與協定格式\s*$/m, '');
-    result[bus + '-device'] = '<!-- ' + marker + '_BEGIN -->\n' + body.trim() + '\n<!-- ' + marker + '_END -->';
+    result[bus + '-device'] = formatGuideCopy('<!-- ' + marker + '_BEGIN -->\n' + body.trim() + '\n<!-- ' + marker + '_END -->');
   }
   return result;
 }

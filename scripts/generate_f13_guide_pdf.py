@@ -65,7 +65,13 @@ def register_fonts() -> None:
 
 
 def inline_markup(value: str) -> str:
-    escaped = html.escape(value.strip())
+    # Only authored line breaks are markup; code and all other HTML remain literal.
+    escaped = "".join(
+        html.escape(part) if part.startswith("`") else re.sub(
+            r"&lt;br\s*/?&gt;", "<br/>", html.escape(part), flags=re.IGNORECASE
+        )
+        for part in re.split(r"(`[^`]+`)", value.strip())
+    )
     escaped = re.sub(
         r"\[([^\]]+)\]\(([^)]+)\)",
         r'<link href="\2" color="#175A9C"><u>\1</u></link>',

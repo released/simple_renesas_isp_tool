@@ -1,3 +1,4 @@
+import {formatGuideCopy} from './guide_copy_format.mjs';
 // Reviewed F13 serial measurements; original captures remain local.
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
@@ -8,6 +9,7 @@ export async function syncF13SerialEvidence(tool, web, check = false) {
   const read = path => readFile(path, 'utf8').then(s => s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
   const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   async function output(path, text) {
+    if(path.endsWith('.md'))text=formatGuideCopy(text);
     if (check) assert.equal(await read(path), text, 'F13 serial projection: ' + path);
     else { await mkdir(dirname(path), {recursive:true}); await writeFile(path, text); }
   }

@@ -8,6 +8,9 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {bootloaderNavigation} from './bootloader_guide_navigation.mjs';
 import {serialTransportBodies} from './serial_guide_content.mjs';
+import {deviceUpgradeContent} from './device_upgrade_content.mjs';
+import {formatGuideCopy} from './guide_copy_format.mjs';
+import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer} from './experiment_measurements.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 assert.ok(process.argv[2],'Supply the explicit WebRoot');
 const web=resolve(process.argv[2]);
@@ -19,6 +22,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex').toUpperCase();
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 async function output(path,text){
   text=text.replace(/\r\n/g,'\n');
+  if(path.endsWith('.md'))text=formatGuideCopy(text);
   let old=null;try{old=await utf8(path);}catch(e){if(e.code!=='ENOENT')throw e;}
   if(old!==text){if(check)throw Error('RH850 guide differs: '+path);pending.set(path,text);}
 }
@@ -128,18 +132,37 @@ for(const group of groups){
   const versions=[...new Set(group.map(r=>r.summary.tool))].join('、');
   timingRows.push('#### '+label,'',`量測日期：${dates}；Tool：${versions}。`,
     `Host Baud：${first.host_baud} bit/s；報告記錄的 bus 條件：${html(first.can)}。`,'',
-    '| App BIN | bytes | 寫入相關階段 | App 確認 | 總耗時 | 報告 |','| --- | --- | --- | --- | --- | --- |');
-  for(const {summary:u,file} of group){
-    const programming=u.phases_ms.metadata+u.phases_ms.start+u.phases_ms.transfer+u.phases_ms.end_crc;
-    timingRows.push(`| ${(u.input_bytes/1024).toFixed(2)} KiB | ${u.input_bytes.toLocaleString('en-US')} | ${(programming/1000).toFixed(1)} s | ${(u.phases_ms.app_confirmation/1000).toFixed(1)} s | ${(u.elapsed_ms/1000).toFixed(1)} s | [量測摘要](https://released.github.io/${site}/data/${file}.html) |`);
-  }
-  timingRows.push('','##### '+label+'：分階段原始數值','',
-    '| 來源報告 | Metadata | START | transfer | END CRC | App 確認 | elapsed_ms |', '| --- | --- | --- | --- | --- | --- | --- |');
-  for(const {filename,summary:u,file} of group)timingRows.push(`| [${filename.slice(7,22)}](https://released.github.io/${site}/data/${file}.html) | ${u.phases_ms.metadata} ms | ${u.phases_ms.start} ms | ${u.phases_ms.transfer} ms | ${u.phases_ms.end_crc} ms | ${u.phases_ms.app_confirmation} ms | ${u.elapsed_ms} ms |`);
-  timingRows.push('');
+    measurementTable(group.map(({summary:u,file})=>({
+      label:Number((u.input_bytes/1024).toFixed(2))+' KiB', bytes:u.input_bytes, crc:u.image_crc32||null,
+      write:u.phases_ms.transfer, confirm:u.phases_ms.app_confirmation, elapsed:u.elapsed_ms,
+      base:'https://released.github.io/'+site+'/data/'+file,
+    }))), '');
 }
 const timingPath=join(tool,'docs/RH850_UPDATE_TIMING_zh-TW.md');
-const timing=replaceBlock(await utf8(timingPath),'RH850_TIMING_DATA',timingRows.join('\n'));
+const {profiles}=await deviceUpgradeContent(tool);
+const hasI2c=profiles.some(profile=>profile.key==='rh850-i2c');
+const hasXmodem=profiles.some(profile=>profile.key==='rh850-xmodem');
+const hasUart=profiles.some(profile=>profile.key==='rh850-uart');
+let timing=replaceBlock(await utf8(timingPath),'RH850_TIMING_DATA',timingRows.join('\n'));
+if(hasI2c){
+  const body=block(timing,'RH850_I2C_MEASURED');
+  const table=/^\| App BIN \|[^\n]+\n(?:\|[^\n]*\n)+/m;
+  assert.match(body,table);
+  timing=replaceBlock(timing,'RH850_I2C_MEASURED',body.replace(table,await rh850I2cTable(tool,web,output)+'\n'));
+}
+if(hasXmodem){
+  const body=block(timing,'RH850_XMODEM_MEASURED');
+  const table=/^\| App BIN \|[^\n]+\n(?:\|[^\n]*\n)+/m;
+  assert.match(body,table);
+  timing=replaceBlock(timing,'RH850_XMODEM_MEASURED',body.replace(table,await rh850SerialTable(tool,web,output,'xmodem')+'\n'));
+}
+if(hasUart){
+  const body=block(timing,'RH850_UART_MEASURED');
+  const table=/^\| App BIN \|[^\n]+\n(?:\|[^\n]*\n)+/m;
+  assert.match(body,table);
+  timing=replaceBlock(timing,'RH850_UART_MEASURED',body.replace(table,await rh850SerialTable(tool,web,output,'uart')+'\n'));
+  await rh850UartTransfer(tool,web,output);
+}
 await output(timingPath,timing);
 
 // A real packaged build is a format example, never a substitute timing input.
@@ -194,9 +217,15 @@ const wire='<a id="guide-serial-device-5"></a>\n\n### Framed control與INFO\n\n[
 const serialCanonical=replaceBlock(await utf8(serialPath),'RH850_SERIAL_WIRE',wire);
 await output(serialPath,serialCanonical);
 const serial=serialCanonical.replace(/^<a id="article_top"><\/a>\s*# [^\n]+\n/,'');
+const i2cTiming=hasI2c
+  ? '\n\n'+wrap('RH850_I2C_MEASURED',block(timing,'RH850_I2C_MEASURED')) : '';
+const xmodemTiming=hasXmodem
+  ? '\n\n'+wrap('RH850_XMODEM_MEASURED',block(timing,'RH850_XMODEM_MEASURED')) : '';
+const uartTiming=hasUart
+  ? '\n\n'+wrap('RH850_UART_MEASURED',block(timing,'RH850_UART_MEASURED')) : '';
 const bodies={
  ...await serialTransportBodies(tool,'RH850'),
- 'experiments':wrap('RH850_TIMING',block(timing,'RH850_TIMING')),
+ 'experiments':wrap('RH850_TIMING',block(timing,'RH850_TIMING'))+i2cTiming+uartTiming+xmodemTiming,
  'can-device':wrap('RH850_DEVICE',['RH850_CAN_INTRO','RH850_BOOT_FLOW','RH850_CAN_FD'].map(k=>block(can,k)).join('\n\n')),
  'app-development':wrap('RH850_APP_CHAPTER',block(can,'RH850_APP'))+'\n\n'+wrap('RH850_TIMING',block(timing,'RH850_TIMING')),
  'serial-device':wrap('RH850_SERIAL_CHAPTER',serial),

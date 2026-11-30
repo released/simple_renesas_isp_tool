@@ -1,3 +1,4 @@
+import {formatGuideCopy} from './guide_copy_format.mjs';
 // Hash-bound XMODEM-CRC128 update summaries; raw captures stay in local engineering records.
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
@@ -9,6 +10,7 @@ export async function syncF24XmodemEvidence(tool, web, check = false) {
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   async function output(path, text) {
+    if(path.endsWith('.md'))text=formatGuideCopy(text);
     if (check) assert.equal(await read(path), text, 'F24 Xmodem evidence projection ' + path);
     else { await mkdir(dirname(path), {recursive: true}); await writeFile(path, text); }
   }

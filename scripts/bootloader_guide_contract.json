@@ -16,6 +16,46 @@
       ]
     ]
   },
+  "protocols": {
+    "title": "ISP 封包格式入口",
+    "topics": [
+      [
+        "通訊層與映像格式",
+        "先區分通訊層與映像格式",
+        "packet-layers",
+        "packet-layers"
+      ],
+      [
+        "Device 封包格式",
+        "Device ISP 封包格式",
+        "device-wire-formats",
+        "device-wire-formats"
+      ]
+    ]
+  },
+  "examples": {
+    "title": "MCU 範例與接線索引",
+    "topics": [
+      [
+        "依型號選擇介面",
+        "依型號與周邊更新 App",
+        "device-upgrade-paths",
+        "device-upgrade-paths"
+      ],
+      [
+        "Transfer、Boot 與 App",
+        "Transfer、Boot 與 App",
+        "example-roles",
+        "example-roles"
+      ],
+      [
+        "接線入口",
+        "接線入口",
+        "example-wiring",
+        "example-wiring"
+      ]
+    ]
+  },
   "can-device": {
     "title": "CAN Bootloader 與工程",
     "topics": [
@@ -276,6 +316,12 @@
   "porting": {
     "title": "Boot／App 移植與 Flash",
     "topics": [
+      [
+        "移植起步路徑",
+        "移植起步路徑",
+        "porting-start",
+        "porting-start"
+      ],
       [
         "Basic 範例與 CAN golden sample",
         "Basic 範例與 CAN golden sample",

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = Path(os.environ['FIRMWARE_WEB_ROOT']) if os.environ.get('FIRMWARE_WEB_ROOT') else None
@@ -34,6 +35,9 @@ class GuideTopicOwnershipTests(unittest.TestCase):
             text = self.read('slide_simple_renesas_isp_tool', bus)
             self.assertEqual(text.count('\n# '+title+' 操作\n'), 1)
             self.assertNotIn('\n## '+title+' 操作\n', text)
+            for platform in ('RL78', 'RH850'):
+                self.assertIn(f'../slide_boot_loader_for_{platform}/{bus}-device.html)', text)
+            self.assertNotRegex(text, r'\]\([^\n)]*#upgrade-')
         for page in (WEB/'slide_simple_renesas_isp_tool').glob('*.md'):
             if page.name in ('AGENTS.md', 'PUBLIC_CONTENT_GUIDELINES_zh-TW.md'):
                 continue
@@ -42,7 +46,8 @@ class GuideTopicOwnershipTests(unittest.TestCase):
         self.assertLess(owner.index('id="experiment-i2c"'), owner.index('id="experiment-uart"'))
         self.assertLess(owner.index('id="experiment-uart"'), owner.index('id="experiment-xmodem"'))
         for anchor in ('f13-i2c', 'f13-uart', 'f13-xmodem', 'f24-i2c',
-                       'f24-uart', 'f24-xmodem', 'g16-i2c', 'g16-uart', 'g16-xmodem'):
+                       'f24-uart', 'f24-xmodem', 'g16-i2c', 'g16-uart', 'g16-xmodem',
+                       'g22-i2c', 'g22-uart', 'g22-xmodem'):
             marker = f'id="{anchor}-update-measurements"'
             self.assertEqual(owner.count(marker), 1)
             for page in (WEB/'slide_boot_loader_for_RL78').glob('*.md'):
@@ -84,6 +89,124 @@ class GuideTopicOwnershipTests(unittest.TestCase):
         self.assertIn('| Frame byte |', rl)
         self.assertNotIn('| Frame byte |', rh)
         self.assertIn('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5', rh)
+
+    def test_measured_interfaces_share_columns_and_each_row_has_two_evidence_links(self):
+        header = '| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |'
+        for platform, count in (('RL78', 15), ('RH850', 5)):
+            site = 'slide_boot_loader_for_'+platform
+            text = self.read(site, 'experiments')
+            tables = re.findall(re.escape(header)+r'\n\|[^\n]+\n((?:\|[^\n]+\n)+)', text)
+            self.assertEqual(len(tables), count, platform)
+            self.assertEqual(text.count('\n| App BIN | Bytes |'), count, platform)
+            stems = set()
+            for row in ''.join(tables).splitlines():
+                _, size, crc, write, confirm, elapsed, summary, report = [
+                    cell.strip() for cell in row.strip('|').split('|')]
+                targets = []
+                for cell, suffix in ((summary, '.html'), (report, '.json')):
+                    target = urlsplit(re.fullmatch(r'\[[^\]]+\]\(([^)]+)\)', cell).group(1))
+                    self.assertIn(target.netloc, ('', 'released.github.io'))
+                    path = WEB/target.path.lstrip('/') if target.netloc else WEB/site/target.path
+                    self.assertEqual(path.suffix, suffix)
+                    self.assertTrue(path.is_file(), path)
+                    targets.append(path)
+                self.assertEqual(targets[0].with_suffix('.json'), targets[1])
+                self.assertNotIn(targets[1], stems)
+                stems.add(targets[1])
+                record = json.loads(targets[1].read_text(encoding='utf-8-sig'))
+                image = record.get('image', {})
+                phases = record['phases_ms']
+                values = (
+                    (size, record.get('input_bytes', image.get('bytes'))),
+                    (write, phases.get('transfer', phases.get('3/5 Write'))),
+                    (confirm, phases.get('app_confirmation', phases.get('5/5 Confirm App'))),
+                    (elapsed, record['elapsed_ms']),
+                )
+                self.assertEqual(crc, record.get('image_crc32', image.get('crc32')) or '—')
+                for label, value in values:
+                    self.assertEqual(label, '—' if value is None else f'{value:,}')
+            if platform == 'RH850':
+                i2c = [path for path in stems if path.stem.startswith('rh850_i2c_')]
+                self.assertEqual(len(i2c), 5)
+                for path in i2c:
+                    record = json.loads(path.read_text(encoding='utf-8'))
+                    self.assertEqual(record['installed_metadata_bytes_match'], 256)
+                    self.assertRegex(record['source_report_sha256'], r'^[0-9A-F]{64}$')
+                xmodem = [path for path in stems if path.stem.startswith('rh850_xmodem_')]
+                self.assertEqual(len(xmodem), 5)
+                for path in xmodem:
+                    record = json.loads(path.read_text(encoding='utf-8'))
+                    self.assertEqual(record['result'], 'PASS')
+                    self.assertEqual(record['installed_metadata_bytes_match'], 256)
+                    self.assertEqual(record['device_program']['last_confirmed'], 'app_confirmed')
+                    self.assertEqual(record['bridge_rx_errors'], 0)
+                    self.assertEqual(record['bridge_rx_drops'], 0)
+                    self.assertEqual(record['host_counter_assessment'], 'UNAVAILABLE')
+                self.assertEqual(text.count('id="rh850-xmodem-update-measurements"'), 1)
+                for page in ('serial-device', 'uart-device', 'xmodem-device'):
+                    self.assertNotIn('id="rh850-xmodem-update-measurements"', self.read(site, page))
+                uart = [path for path in stems if path.stem.startswith('rh850_uart_')]
+                self.assertEqual(len(uart), 5)
+                for path in uart:
+                    record = json.loads(path.read_text(encoding='utf-8'))
+                    self.assertEqual(record['interface'], 'UART ISP')
+                    self.assertEqual(record['result'], 'PASS')
+                    self.assertEqual(record['installed_metadata_bytes_match'], 256)
+                    self.assertEqual(record['bridge_rx_errors'], 0)
+                    self.assertEqual(record['bridge_rx_drops'], 0)
+                self.assertEqual(text.count('id="rh850-uart-update-measurements"'), 1)
+                transfer = json.loads((WEB/site/'data/rh850_uart_transfer.json').read_text(encoding='utf-8'))
+                self.assertEqual(transfer['transfer_test_rounds'], 6)
+                self.assertEqual(transfer['trace_rx_tx_pairs'], 5)
+                self.assertFalse(transfer['flash_commands'])
+
+    def test_tool_shared_wiring_lists_g22_once(self):
+        site = 'slide_simple_renesas_isp_tool'
+        header = '| Device board | UART1 TX／RX | UART0 Log TX／RX | IICA0 SCL／SDA |'
+        tool = self.read(site, 'serial-isp')
+        self.assertEqual(tool.count(header), 1)
+        wiring = tool.split('<a id="serial-wiring"></a>', 1)[1].split('### 工程與產物', 1)[0]
+        self.assertIn('| G22，R7F102GGE2DFB | P00／P01 | P12／P11 | P60／P61 |', wiring)
+        for page in ('i2c', 'uart', 'xmodem'):
+            text = self.read(site, page)
+            self.assertIn('serial-isp.html#serial-wiring', text)
+            self.assertNotIn(header, text)
+
+    def test_rh850_wiring_has_one_owner_and_visible_platform_entries(self):
+        rh = 'slide_boot_loader_for_RH850'
+        owner = self.read(rh, 'serial-device')
+        source = (ROOT/'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md').read_text(encoding='utf-8-sig')
+        block = source.split('<!-- RH850_SERIAL_WIRING_BEGIN -->', 1)[1].split(
+            '<!-- RH850_SERIAL_WIRING_END -->', 1)[0].strip()
+        self.assertIn(block, owner)
+        for anchor in ('rh850-serial-wiring', 'rh850-uart-wiring',
+                       'rh850-i2c-wiring', 'rh850-uart0-wiring'):
+            self.assertEqual(owner.count(f'id="{anchor}"'), 1)
+            for page in (WEB/rh).glob('*.md'):
+                if page.stem not in ('serial-device', 'AGENTS', 'PUBLIC_CONTENT_GUIDELINES_zh-TW'):
+                    self.assertNotIn(f'id="{anchor}"', page.read_text(encoding='utf-8-sig'))
+        self.assertIn('| UART1 TX `P74` | RLIN31 RX `P0_4` |', owner)
+        self.assertIn('| UART1 RX `P75` | RLIN31 TX `P0_5` |', owner)
+        self.assertIn('| IICA0 SCL `P62` | RIIC1 SCL `P8_1` |', owner)
+        self.assertIn('| IICA0 SDA `P63` | RIIC1 SDA `P8_0` |', owner)
+        for site in ('slide_simple_renesas_isp_tool', 'slide_boot_loader_for_RL78', rh):
+            home = self.read(site, 'index')
+            self.assertLess(home.index('**接線速查：**'), home.index('id="'+(
+                'tool-interfaces' if site.endswith('isp_tool') else 'boot-interfaces')+'"'))
+            self.assertRegex(home, r'\]\([^\n)]*serial-device.html#rh850-(?:serial|uart)-wiring\)')
+        for bus in ('i2c', 'uart', 'xmodem'):
+            anchor = 'rh850-'+('i2c' if bus == 'i2c' else 'uart')+'-wiring'
+            tool = self.read('slide_simple_renesas_isp_tool', bus)
+            self.assertIn('../'+rh+'/serial-device.html#'+anchor, tool)
+            device = self.read(rh, bus+'-device')
+            self.assertIn('serial-device.html#'+anchor, device)
+            self.assertIn('serial-device.html#rh850-uart0-wiring', device)
+            first_topic = device.split('### 工程與接線', 1)[1].split('\n### ', 1)[0]
+            self.assertNotIn('../slide_boot_loader_for_RL78/', first_topic)
+        shared = self.read('slide_simple_renesas_isp_tool', 'serial-isp')
+        wiring = shared.split('id="serial-wiring"', 1)[1].split('### 工程與產物', 1)[0]
+        for anchor in ('rh850-uart-wiring', 'rh850-i2c-wiring', 'rh850-uart0-wiring'):
+            self.assertIn('serial-device.html#'+anchor, wiring)
 
 
 if __name__ == '__main__':
