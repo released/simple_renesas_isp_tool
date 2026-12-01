@@ -24,6 +24,7 @@ function Test-ToolPublicationPath([string]$Path) {
                     'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.pdf',
                     'docs/data/rh850_i2c_update_timing.json',
                     'docs/data/rh850_uart_transfer.json',
+                    'docs/data/rh850_xmodem_transfer.json',
                     'docs/data/rh850_uart_update_timing.json',
                     'docs/data/rh850_xmodem_update_timing.json')) {
         $profilePath=Join-Path (Split-Path -Parent $PSScriptRoot) 'docs/data/device_upgrade_paths.json'

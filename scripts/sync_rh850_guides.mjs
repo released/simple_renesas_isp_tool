@@ -10,7 +10,8 @@ import {bootloaderNavigation} from './bootloader_guide_navigation.mjs';
 import {serialTransportBodies} from './serial_guide_content.mjs';
 import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
-import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer} from './experiment_measurements.mjs';
+import {syncGuideLanguages} from './sync_guide_languages.mjs';
+import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer,rh850SerialTransfer} from './experiment_measurements.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 assert.ok(process.argv[2],'Supply the explicit WebRoot');
 const web=resolve(process.argv[2]);
@@ -155,6 +156,7 @@ if(hasXmodem){
   const table=/^\| App BIN \|[^\n]+\n(?:\|[^\n]*\n)+/m;
   assert.match(body,table);
   timing=replaceBlock(timing,'RH850_XMODEM_MEASURED',body.replace(table,await rh850SerialTable(tool,web,output,'xmodem')+'\n'));
+  await rh850SerialTransfer(tool,web,output,'xmodem');
 }
 if(hasUart){
   const body=block(timing,'RH850_UART_MEASURED');
@@ -242,4 +244,5 @@ if(!check){
  const result=spawnSync(process.execPath,[join(tool,'scripts/split_web_guides.mjs'),web,'--refresh'],{encoding:'utf8',windowsHide:true});
  assert.equal(result.status,0,result.stdout+result.stderr);
 }
+await syncGuideLanguages(web,{check});
 console.log(`PASS RH850 canonical chapters/report summaries/256 metadata bytes: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

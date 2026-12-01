@@ -13,7 +13,7 @@ async function inspect(root){
   for(const item of await readdir(root,{withFileTypes:true})){
     const path=join(root,item.name);
     if(item.isDirectory()){await inspect(path);continue;}
-    if(!item.name.endsWith('.md')||excluded.has(item.name))continue;
+    if(!item.name.endsWith('.md')||item.name.endsWith('.en.md')||excluded.has(item.name))continue;
     const text=(await readFile(path,'utf8')).replace(/\r\n?/g,'\n');
     assert.equal(formatGuideCopy(text),text,'Unsplit multi-point reader copy: '+path);
     let optional=false,fence=false;

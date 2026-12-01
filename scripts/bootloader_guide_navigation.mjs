@@ -5,9 +5,19 @@ import {join} from 'node:path';
 import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {topicBodies,bootOverview,toolTopicPages,marked} from './guide_topic_content.mjs';
 import {readerPages} from './guide_reader_content.mjs';
+import {prepareLanguageShell} from './guide_localization.mjs';
 // A fresh Windows checkout may use CRLF; chapter separators are parsed as LF.
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={}){
+  const project=output;
+  output=(path,text)=>{
+    if(path.endsWith('.html')){
+      const route=path.slice(web.length+1).replaceAll('\\','/');
+      const [site,...parts]=route.split('/');
+      text=prepareLanguageShell(text,site,parts.join('/').replace(/\.html$/,'.md'));
+    }
+    return project(path,text);
+  };
   const upgrades = await deviceUpgradeContent(tool);
   await upgrades.measuredAssets(web, output);
   const contract=JSON.parse(await read(join(tool,'scripts/bootloader_guide_contract.json')));

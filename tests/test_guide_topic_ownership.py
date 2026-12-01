@@ -51,7 +51,7 @@ class GuideTopicOwnershipTests(unittest.TestCase):
             marker = f'id="{anchor}-update-measurements"'
             self.assertEqual(owner.count(marker), 1)
             for page in (WEB/'slide_boot_loader_for_RL78').glob('*.md'):
-                if page.stem != 'experiments':
+                if page.stem.removesuffix('.en') != 'experiments':
                     self.assertNotIn(marker, page.read_text(encoding='utf-8-sig'), page.name)
 
     def test_interface_entry_reaches_each_model_before_implementation_prose(self):
@@ -183,7 +183,7 @@ class GuideTopicOwnershipTests(unittest.TestCase):
                        'rh850-i2c-wiring', 'rh850-uart0-wiring'):
             self.assertEqual(owner.count(f'id="{anchor}"'), 1)
             for page in (WEB/rh).glob('*.md'):
-                if page.stem not in ('serial-device', 'AGENTS', 'PUBLIC_CONTENT_GUIDELINES_zh-TW'):
+                if page.stem.removesuffix('.en') not in ('serial-device', 'AGENTS', 'PUBLIC_CONTENT_GUIDELINES_zh-TW'):
                     self.assertNotIn(f'id="{anchor}"', page.read_text(encoding='utf-8-sig'))
         self.assertIn('| UART1 TX `P74` | RLIN31 RX `P0_4` |', owner)
         self.assertIn('| UART1 RX `P75` | RLIN31 TX `P0_5` |', owner)

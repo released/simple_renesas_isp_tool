@@ -35,7 +35,7 @@ $documents=@('docs/DEVICE_APP_UPGRADE_PATHS_zh-TW.md','docs/Device_App_Upgrade_G
     'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md','docs/RH850_ISP_DEVICE_DESIGN_zh-TW.pdf',
     'docs/data/device_upgrade_paths.json','scripts/device_upgrade_content.mjs',
     'scripts/verify_device_upgrade_paths.mjs','docs/data/rh850_i2c_update_timing.json',
-    'docs/data/rh850_uart_transfer.json','docs/data/rh850_uart_update_timing.json',
+    'docs/data/rh850_uart_transfer.json','docs/data/rh850_xmodem_transfer.json','docs/data/rh850_uart_update_timing.json',
     'docs/data/rh850_xmodem_update_timing.json')
 foreach($path in $documents){Expect $path $true}
 $probe=$documents[0]

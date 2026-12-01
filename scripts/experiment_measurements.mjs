@@ -98,19 +98,34 @@ export async function rh850SerialTable(tool, web, output, bus) {
 }
 
 export async function rh850UartTransfer(tool, web, output) {
-  const text = await read(join(tool, 'docs/data/rh850_uart_transfer.json'));
+  return rh850SerialTransfer(tool,web,output,'uart');
+}
+
+export async function rh850SerialTransfer(tool, web, output, bus) {
+  assert.ok(['uart','xmodem'].includes(bus));
+  const name='rh850_'+bus+'_transfer';
+  const label=bus==='uart'?'UART':'Xmodem';
+  const text = await read(join(tool, 'docs/data/'+name+'.json'));
   const record = JSON.parse(text);
   assert.equal(record.result, 'PASS');
-  assert.equal(record.transfer_test_rounds, 6);
-  assert.equal(record.trace_rx_tx_pairs, 5);
+  assert.equal(record.transfer_test_rounds, bus==='uart'?6:3);
+  assert.equal(record.trace_rx_tx_pairs, bus==='uart'?5:23);
+  if(bus==='xmodem'){
+    assert.equal(record.stream_bytes_per_round,389);
+    assert.equal(record.stream_crc32,'0x815B903C');
+    assert.deepEqual(record.stream_bytes_cumulative,[389,778,1167]);
+    assert.equal(record.current_hex_board_confirmed,true);
+    assert.match(record.current_hex_sha256,/^[A-F0-9]{64}$/);
+    assert.match(record.current_hex_confirmation_recorded,/^\d{4}-\d{2}-\d{2}$/);
+  }
   assert.equal(record.flash_commands, false);
   assert.equal(record.payload_bytes_per_row, 8);
   for (const key of ['source_tool_log_sha256', 'source_uart_log_sha256']) assert.match(record[key], /^[A-F0-9]{64}$/);
   assert.ok(!/[A-Za-z]:[\\/]|_Avery|SourceCode|COM\d+/.test(text));
-  const base = join(web, 'slide_boot_loader_for_RH850/data/rh850_uart_transfer');
+  const base = join(web, 'slide_boot_loader_for_RH850/data/'+name);
   await output(base + '.json', text);
   const rows = Object.entries(record).map(([key, value]) => '<tr><th>' + escaped(key) + '</th><td>' + escaped(value) + '</td></tr>').join('\n');
-  await output(base + '.html', '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RH850 UART Transfer 通訊摘要</title><style>body{font:16px/1.55 system-ui;margin:2rem auto;padding:0 1rem;max-width:56rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:.55rem;text-align:left;overflow-wrap:anywhere}th{background:#eee;width:35%}</style><h1>RH850 UART Transfer 通訊摘要</h1><p><a href="../experiments.html#rh850-uart-update-measurements">實板紀錄</a> · <a href="rh850_uart_transfer.json">JSON 摘錄</a></p><table>' + rows + '</table></html>\n');
+  await output(base + '.html', '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RH850 '+label+' Transfer 通訊摘要</title><style>body{font:16px/1.55 system-ui;margin:2rem auto;padding:0 1rem;max-width:56rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:.55rem;text-align:left;overflow-wrap:anywhere}th{background:#eee;width:35%}</style><h1>RH850 '+label+' Transfer 通訊摘要</h1><p><a href="../experiments.html#rh850-'+bus+'-update-measurements">實板紀錄</a> · <a href="'+name+'.json">JSON 摘錄</a></p><table>' + rows + '</table></html>\n');
 }
 
 async function replaceTables(source, pattern, project) {

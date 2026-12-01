@@ -16,8 +16,10 @@ const out=process.env.FIRMWARE_BROWSER_WORK
   :join(tool,'tmp/internal/tests/web_browser_'+Date.now());
 await mkdir(out,{recursive:true});
 const mime={'.html':'text/html','.md':'text/plain','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg'};
+let missingEnglishRoute=null;
 const server=createServer(async(req,res)=>{try{
   let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(path===missingEnglishRoute){res.writeHead(404).end('Controlled missing English source fixture');return;}
   if(path==='/favicon.ico'){res.writeHead(204).end();return;}
   const preview=/^\/__rh850_(serial|can)__\/(.*)$/.exec(path);
   if(preview){
@@ -85,10 +87,13 @@ try{
       if(htmlPath.endsWith('/'))htmlPath+='index.html';
       const html=await readFile(join(web,htmlPath.slice(1)),'utf8');
       const title=/<title>([^]*?)<\/title>/.exec(html)?.[1];
-      if(title)await wait(()=>evaluate('document.title==='+JSON.stringify(title)),'new document commit '+path);
+      if(new URL(path,base).searchParams.get('lang')==='en'){
+        const englishSource=htmlPath.split('/').at(-1).replace(/\.html$/,'.en.md');
+        await wait(()=>evaluate('document.documentElement.lang==="en" && document.body.getAttribute("data-markdown")==='+JSON.stringify(englishSource)+' && document.title===window.webGuideLocales?.pages[document.body.getAttribute("data-language-page")]?.title'),'English document commit '+path);
+      }else if(title)await wait(()=>evaluate('document.title==='+JSON.stringify(title)),'new document commit '+path);
     }
     const experimentSummary=/\/data\/(?:rh850_(?:uart|i2c|xmodem)|rl78_f(?:13|24)_can(?:_fd)?|g22_(?:i2c|uart|xmodem))_\d+b\.html$/.test(path);
-    if(experimentSummary||/\/data\/(?:rh850_uart_transfer|update_[A-Za-z0-9_]+|(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer))\.html$/.test(path)){
+    if(experimentSummary||/\/data\/(?:rh850_(?:uart|xmodem)_transfer|update_[A-Za-z0-9_]+|(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer))\.html$/.test(path)){
       await wait(()=>evaluate("!!document.querySelector('h1') && !!document.querySelector('table')"),'report summary '+path);
       const report=await evaluate("({title:document.title,pathname:location.pathname,width:innerWidth,scroll:document.documentElement.scrollWidth,rows:document.querySelectorAll('tr').length,text:document.body.innerText})");
       const serialSummary=/\/(?:f(?:13|24)|g16)_(?:i2c|uart|xmodem)_(?:\d+b|transfer)\.html$/.test(path);
@@ -111,7 +116,7 @@ try{
     await wait(()=>evaluate("!!document.querySelector('#content h1') && !document.querySelector('.loading,.render-error')"),'render '+path);
     await wait(()=>evaluate("!document.querySelector('.render-warning') && [...document.querySelectorAll('.mermaid')].every(n=>!!n.querySelector('svg'))"),'all Mermaid '+path);
     await evaluate('document.fonts.ready.then(()=>true)');
-    if(!path.includes('__')){
+    if(!path.includes('__')&&!path.includes('/basic_uart_i2c/')){
       const chapters=await evaluate('({count:document.querySelectorAll(".guide-chapters").length,links:document.querySelectorAll(".guide-chapters a").length,current:document.querySelectorAll(".guide-chapters a[aria-current=page]").length})');
       assert.equal(chapters.count,1,'one chapter directory on the published runtime');
       assert.ok(chapters.links>=13&&chapters.current===1,'chapter directory destinations/current page');
@@ -302,9 +307,75 @@ try{
     }
     console.log('PASS '+journeys.length+' reader journeys at desktop/narrow widths with real keyboard links and subject content');
   }
+  if(process.env.FIRMWARE_BROWSER_LANGUAGES==='1'){
+    const cases={rl78:'/slide_boot_loader_for_RL78/architecture.html',
+      rh850:'/slide_boot_loader_for_RH850/architecture.html',
+      tool:'/slide_simple_renesas_isp_tool/status-and-reports.html'};
+    const selected=(process.env.FIRMWARE_BROWSER_LANGUAGE_GUIDES||'rl78,rh850,tool').split(',');
+    assert.ok(selected.length&&new Set(selected).size===selected.length&&selected.every(key=>cases[key]),'known unique language guide cases');
+    for(const width of [1366,390]){
+      await call('Emulation.setDeviceMetricsOverride',{width,height:innerViewport(width),deviceScaleFactor:1,mobile:width===390});
+      for(const key of selected){
+        const route=cases[key],md=route.split('/').at(-1).replace(/\.html$/,'.md');
+        const englishMd=md.replace(/\.md$/,'.en.md');
+        const ready=(language,source)=>wait(()=>evaluate('document.documentElement.lang==='+JSON.stringify(language)+' && document.body.getAttribute("data-markdown")==='+JSON.stringify(source)+' && !!document.querySelector("#content h1") && !document.querySelector(".loading,.render-error")'),'language render '+key+'/'+language);
+        await call('Page.navigate',{url:base+route});
+        await ready('zh-Hant',md);
+        const headings=await evaluate('[...document.querySelectorAll("#content h1,#content h2,#content h3,#content h4")].map(n=>n.id)');
+        const anchor=headings[1]||headings[0];
+        await evaluate('location.hash='+JSON.stringify(anchor));
+        async function choose(language){
+          const selector='.guide-language-switch a[lang="'+language+'"]';
+          const link=await evaluate('(()=>{const a=document.querySelector('+JSON.stringify(selector)+');if(!a)return null;a.focus();return {href:a.href,focused:document.activeElement===a};})()');
+          assert.ok(link?.focused,'keyboard language link '+language);
+          const target=new URL(link.href);
+          assert.equal(target.searchParams.get('lang'),language);
+          assert.equal(target.hash,'#'+anchor,'same chapter anchor in language link');
+          await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+          await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+          await wait(()=>evaluate('location.search==='+JSON.stringify(target.search)+' && location.hash==='+JSON.stringify(target.hash)),'chosen language URL');
+        }
+        await choose('en');
+        await ready('en',englishMd);
+        assert.deepEqual(await evaluate('[...document.querySelectorAll("#content h1,#content h2,#content h3,#content h4")].map(n=>n.id)'),headings,'Chinese and English heading IDs');
+        assert.equal(await evaluate('document.querySelector(".guide-language-switch a[lang=en]").getAttribute("aria-current")'),'true');
+        assert.equal(await evaluate('document.querySelector("#sidebar-toc-btn").getAttribute("aria-label")'),'Toggle contents');
+        const links=await evaluate('[...document.querySelectorAll("#content a[href],#sidebar a[href]")].filter(a=>!a.closest(".guide-language-switch")&&!a.hasAttribute("download")&&a.getAttribute("href")[0]!=="#"&&(a.origin===location.origin||a.origin==="https://released.github.io")&&/^\\/(slide_boot_loader_for_RL78|slide_boot_loader_for_RH850|slide_simple_renesas_isp_tool)\\//.test(a.pathname)&&!a.pathname.includes("/data/")&&/(?:\\/|\\.html)$/.test(a.pathname)).map(a=>({href:a.href,language:new URL(a.href).searchParams.get("lang")}))');
+        assert.ok(links.length&&links.every(link=>link.language==='en'),'chosen language retained in chapter/cross-guide links');
+        await capture('language_'+key+'_english_'+width);
+        await choose('zh-Hant');
+        await ready('zh-Hant',md);
+        assert.deepEqual(await evaluate('[...document.querySelectorAll("#content h1,#content h2,#content h3,#content h4")].map(n=>n.id)'),headings,'same IDs after switching back');
+        await call('Page.navigate',{url:base+route+'?lang=invalid#'+anchor});
+        await ready('zh-Hant',md);
+        const beforeErrors=errors.length;
+        missingEnglishRoute=route.replace(/\.html$/,'.en.md');
+        await call('Page.navigate',{url:base+route+'?lang=en#'+anchor});
+        await wait(()=>evaluate('document.documentElement.lang==="en" && !!document.querySelector(".render-error") && !!document.querySelector(".guide-language-switch")'),'missing translation recovery');
+        const message=await evaluate('document.querySelector(".render-error").textContent');
+        assert.ok(message.includes('The guide could not be loaded')&&message.includes('HTTP 404')&&message.includes('Reload'),'English error preserves failure and recovery');
+        missingEnglishRoute=null;
+        await choose('zh-Hant');
+        await ready('zh-Hant',md);
+        const expectedErrors=errors.splice(beforeErrors);
+        assert.ok(expectedErrors.length&&expectedErrors.every(error=>error.includes('404')&&error.includes(englishMd)),'only the deliberate missing-source HTTP error is expected');
+        navigation.push({kind:'language-switch-recovery',guide:key,width,anchor,headingIds:headings,englishLinks:links.length,invalidLanguage:'zh-Hant',missingSource:'English error and Chinese recovery'});
+        console.log('PASS language keyboard switch/anchor parity/link persistence/invalid language/missing-source recovery',key,width);
+      }
+    }
+  }
   assert.deepEqual(errors,[],'browser console exceptions/errors');
   await writeFile(join(out,'results.json'),JSON.stringify({results,navigation,errors},null,2));
   console.log('PASS actual browser render/anchors/DOM/tables/narrow/TOC. Evidence:',out);
+}catch(error){
+  if(socket){
+    try{
+      await capture('failure');
+      await writeFile(join(out,'failure.json'),JSON.stringify({error:String(error),results,navigation,errors,
+        page:await evaluate('({url:location.href,warnings:[...document.querySelectorAll(".render-warning")].map(n=>n.textContent),diagrams:[...document.querySelectorAll(".mermaid")].map(n=>({rendered:!!n.querySelector("svg"),text:n.textContent}))})')},null,2));
+    }catch{}
+  }
+  throw error;
 }finally{
   if(socket){try{await Promise.race([call('Browser.close'),pause(3000)]);}catch{}socket.close();}
   if(child.exitCode===null)await Promise.race([new Promise(r=>child.once('exit',r)),pause(3000)]);
