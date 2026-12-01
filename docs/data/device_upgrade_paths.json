@@ -10,7 +10,9 @@
     "part": "R5F10BMG",
     "target": 61755,
     "app_start": 8192,
-    "capacity": 121856
+    "capacity": 121856,
+    "transfer": "RL78_F13_CAN_Transfer",
+    "github_published": true
   },
   {
     "key": "f13-uart",
@@ -29,7 +31,9 @@
       "f13_uart_121856b.json",
       "f13_uart_24576b.json",
       "f13_uart_57344b.json"
-    ]
+    ],
+    "transfer": "RL78_F13_UART_Transfer",
+    "github_published": true
   },
   {
     "key": "f13-i2c",
@@ -48,7 +52,9 @@
       "f13_i2c_24576b.json",
       "f13_i2c_57344b.json",
       "f13_i2c_121856b.json"
-    ]
+    ],
+    "transfer": "RL78_F13_I2C_Slave_Transfer",
+    "github_published": true
   },
   {
     "key": "f13-xmodem",
@@ -67,7 +73,9 @@
       "f13_xmodem_12636b.json",
       "f13_xmodem_24576b.json",
       "f13_xmodem_57344b.json"
-    ]
+    ],
+    "transfer": "RL78_F13_Xmodem_Transfer",
+    "github_published": true
   },
   {
     "key": "f24-can",
@@ -80,7 +88,9 @@
     "part": "R7F124FPJ5xFB",
     "target": 62027,
     "app_start": 8192,
-    "capacity": 252928
+    "capacity": 252928,
+    "transfer": "RL78_F24_CAN_Transfer",
+    "github_published": true
   },
   {
     "key": "f24-can-fd",
@@ -93,7 +103,9 @@
     "part": "R7F124FPJ5xFB",
     "target": 62027,
     "app_start": 8192,
-    "capacity": 252928
+    "capacity": 252928,
+    "transfer": "RL78_F24_CAN_FD_Transfer",
+    "github_published": true
   },
   {
     "key": "f24-uart",
@@ -114,7 +126,9 @@
       "f24_uart_57344b.json",
       "f24_uart_122880b.json",
       "f24_uart_252928b.json"
-    ]
+    ],
+    "transfer": "RL78_F24_UART_Transfer",
+    "github_published": false
   },
   {
     "key": "f24-i2c",
@@ -127,7 +141,9 @@
     "part": "R7F124FPJ5xFB",
     "target": 62027,
     "app_start": 8192,
-    "capacity": 252928
+    "capacity": 252928,
+    "transfer": "RL78_F24_I2C_Slave_Transfer",
+    "github_published": true
   },
   {
     "key": "f24-xmodem",
@@ -148,7 +164,9 @@
       "f24_xmodem_57344b.json",
       "f24_xmodem_122880b.json",
       "f24_xmodem_252928b.json"
-    ]
+    ],
+    "transfer": "RL78_F24_Xmodem_Transfer",
+    "github_published": false
   },
   {
     "key": "g16-uart",
@@ -165,7 +183,9 @@
     "measurements": [
       "g16_uart_10240b.json",
       "g16_uart_23552b.json"
-    ]
+    ],
+    "transfer": "RL78_G16_UART_Transfer",
+    "github_published": true
   },
   {
     "key": "g16-i2c",
@@ -182,7 +202,9 @@
     "measurements": [
       "g16_i2c_12116b.json",
       "g16_i2c_23552b.json"
-    ]
+    ],
+    "transfer": "RL78_G16_I2C_Slave_Transfer",
+    "github_published": true
   },
   {
     "key": "g16-xmodem",
@@ -199,7 +221,9 @@
     "measurements": [
       "g16_xmodem_12304b.json",
       "g16_xmodem_23552b.json"
-    ]
+    ],
+    "transfer": "RL78_G16_Xmodem_Transfer",
+    "github_published": true
   },
   {
     "key": "g22-uart",
@@ -213,7 +237,9 @@
     "target": 555,
     "app_start": 8192,
     "capacity": 55296,
-    "measurements": []
+    "measurements": [],
+    "transfer": "RL78_G22_UART_Transfer",
+    "github_published": true
   },
   {
     "key": "g22-i2c",
@@ -227,7 +253,9 @@
     "target": 555,
     "app_start": 8192,
     "capacity": 55296,
-    "measurements": []
+    "measurements": [],
+    "transfer": "RL78_G22_I2C_Slave_Transfer",
+    "github_published": true
   },
   {
     "key": "g22-xmodem",
@@ -241,7 +269,9 @@
     "target": 555,
     "app_start": 8192,
     "capacity": 55296,
-    "measurements": []
+    "measurements": [],
+    "transfer": "RL78_G22_Xmodem_Transfer",
+    "github_published": true
   },
   {
     "key": "rh850-can",
@@ -254,7 +284,9 @@
     "part": "R7F701684",
     "target": 34049,
     "app_start": 65536,
-    "capacity": 983040
+    "capacity": 983040,
+    "transfer": "Sample_Project_RH850_S1_CAN_Transfer",
+    "github_published": true
   },
   {
     "key": "rh850-can-fd",
@@ -267,7 +299,9 @@
     "part": "R7F701684",
     "target": 34049,
     "app_start": 65536,
-    "capacity": 983040
+    "capacity": 983040,
+    "transfer": "Sample_Project_RH850_S1_CAN_FD_Transfer",
+    "github_published": true
   },
   {
     "key": "rh850-uart",
@@ -280,7 +314,9 @@
     "part": "R7F701684",
     "target": 34049,
     "app_start": 65536,
-    "capacity": 983040
+    "capacity": 983040,
+    "transfer": "Sample_Project_RH850_S1_UART_Transfer",
+    "github_published": true
   },
   {
     "key": "rh850-i2c",
@@ -293,7 +329,9 @@
     "part": "R7F701684",
     "target": 34049,
     "app_start": 65536,
-    "capacity": 983040
+    "capacity": 983040,
+    "transfer": "Sample_Project_RH850_S1_I2C_Slave_Transfer",
+    "github_published": true
   },
   {
     "key": "rh850-xmodem",
@@ -306,6 +344,8 @@
     "part": "R7F701684",
     "target": 34049,
     "app_start": 65536,
-    "capacity": 983040
+    "capacity": 983040,
+    "transfer": "Sample_Project_RH850_S1_Xmodem_Transfer",
+    "github_published": true
   }
 ]

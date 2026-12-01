@@ -171,6 +171,9 @@
     "tests/experiment_transfer_tests.mjs",
     "docs/RH850_UPDATE_TIMING_zh-TW.md",
     "docs/RH850_UPDATE_TIMING_zh-TW.pdf",
-    "tests/test_guide_topic_ownership.py"
+    "tests/test_guide_topic_ownership.py",
+    "scripts/sync_sample_repositories.mjs",
+    "tests/sample_repository_catalog_tests.mjs",
+    "scripts/sync_public_resources.ps1"
   ]
 }

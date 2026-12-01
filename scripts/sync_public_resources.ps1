@@ -4,6 +4,10 @@ $repo=Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'workspace_paths.ps1')
 . (Join-Path $PSScriptRoot 'web_guide_projection.ps1')
 $WebRoot=Get-CompanionPath -Kind Web -ExplicitPath $WebRoot
+$catalogArgs=@((Join-Path $PSScriptRoot 'sync_sample_repositories.mjs'),$repo)
+if($CheckOnly){$catalogArgs+='--check'}
+& node @catalogArgs
+if($LASTEXITCODE -ne 0){throw 'Repository catalog synchronization failed.'}
 $pattern='(?s)<!-- PUBLIC_RESOURCES_BEGIN -->.*?<!-- PUBLIC_RESOURCES_END -->'
 $source=[IO.File]::ReadAllText((Join-Path $repo 'docs\MULTIBUS_TOOL_GUIDE_zh-TW.md'))
 $blocks=[regex]::Matches($source,$pattern)

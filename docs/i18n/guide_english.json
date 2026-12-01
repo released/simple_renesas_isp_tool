@@ -23409,6 +23409,70 @@
     "7be2157e8359a622": {
       "source": "[共用報告與結果判讀@@0@@",
       "en": "[Shared reports and result interpretation@@0@@"
+    },
+    "043c2ae19427edde": {
+      "source": "[完整 @@0@@ 範例入口：@@1@@ @@2@@／@@3@@／@@4@@@@5@@",
+      "en": "[Complete @@0@@ sample catalog: @@1@@ @@2@@ / @@3@@ / @@4@@@@5@@"
+    },
+    "a0a5b285a4b0fea5": {
+      "source": "[@@0@@ 範例 @@1@@ 入口：依型號與介面選擇 @@2@@／@@3@@／@@4@@@@5@@",
+      "en": "[@@0@@ samples on @@1@@: select @@2@@ / @@3@@ / @@4@@ by model and interface@@5@@"
+    },
+    "21e5f44c748bb4b6": {
+      "source": "@@0@@ 範例 @@1@@ 入口",
+      "en": "@@0@@ samples on @@1@@"
+    },
+    "2fa12a1e2b885cf8": {
+      "source": "依 @@0@@ 與介面選擇獨立的 @@1@@ @@2@@、@@3@@ 或 @@4@@ @@5@@。",
+      "en": "Select an independent @@1@@ @@2@@, @@3@@ or @@4@@ @@5@@ by @@0@@ and interface."
+    },
+    "fe68741a72e026e4": {
+      "source": "@@0@@ @@1@@ 使用自己的燒錄器映像，執行通訊測試。",
+      "en": "@@0@@ @@1@@ uses its own programmer image for communication tests."
+    },
+    "e956f05415efa13d": {
+      "source": "@@0@@ 使用燒錄器初次安裝。",
+      "en": "Install @@0@@ initially with a programmer."
+    },
+    "eb30ce1799bfd31b": {
+      "source": "@@0@@ @@1@@ 提供來源碼與配對的更新 @@2@@。",
+      "en": "The @@0@@ @@1@@ provides source code and its paired update @@2@@."
+    },
+    "cbd6b7632fd346b7": {
+      "source": "工程與接線連結包含 @@0@@ 設定、映像契約及實板紀錄。",
+      "en": "The configuration and wiring links include @@0@@ settings, image contracts and board records."
+    },
+    "0513d1c0fdd989b6": {
+      "source": "[設定與接線@@0@@",
+      "en": "[Configuration and wiring@@0@@"
+    },
+    "756762e293f2aaff": {
+      "source": "未提供",
+      "en": "Unavailable"
+    },
+    "13b50599c346ae8c": {
+      "source": "「未提供」表示此組合目前沒有公開 @@0@@ @@1@@。工程與接線仍可由對應連結查閱。",
+      "en": "“Unavailable” means this combination has no public @@0@@ @@1@@. Configuration and wiring remain accessible through the corresponding link."
+    },
+    "6ff2ecbc87e4c89f": {
+      "source": "@@0@@ @@1@@ 安裝與更新檔：",
+      "en": "@@0@@ @@1@@ installation and update files:"
+    },
+    "66c19ea4ca1a34a4": {
+      "source": "[@@0@@ 專用 @@1@@@@2@@：範圍為 @@3@@，不包含 @@4@@。",
+      "en": "[@@0@@-only @@1@@@@2@@: covers @@3@@ and excludes @@4@@."
+    },
+    "eecbe971a5f3d42d": {
+      "source": "[初裝合併 @@0@@@@1@@：供燒錄器整體初裝。",
+      "en": "[Combined @@0@@ for initial installation@@1@@: installs the complete image with a programmer."
+    },
+    "0a18b22a7c5cbf15": {
+      "source": "[@@0@@ 更新 @@1@@@@2@@：用於 @@3@@ 的 @@4@@ @@5@@ 更新。",
+      "en": "[@@0@@ update @@1@@@@2@@: used for @@4@@ @@5@@ updates in the @@3@@."
+    },
+    "780012856d8463f0": {
+      "source": "僅更新 @@0@@ 時使用上述 @@1@@ 更新 @@2@@，不使用合併映像。",
+      "en": "For an @@0@@-only update, use the @@1@@ update @@2@@ above instead of the combined image."
     }
   }
 }
