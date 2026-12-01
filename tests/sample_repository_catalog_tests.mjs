@@ -11,7 +11,7 @@ const catalog = sampleRepositoryCatalog(profiles);
 const expected = profiles.filter(row => row.github_published).flatMap(row =>
   ['transfer', 'boot', 'app'].map(role => 'https://github.com/released/' + row[role]));
 const actual = [...catalog.matchAll(/\]\((https:\/\/github\.com\/released\/[^)]+)\)/g)].map(match => match[1]);
-assert.equal(expected.length, 54, '54 verified public role repositories');
+assert.equal(expected.length, 60, '60 verified public role repositories');
 assert.deepEqual(actual.sort(), expected.sort(), 'each published role has exactly one direct repository link');
 assert.equal(new Set(actual).size, actual.length, 'no duplicate repository rows');
 for (const row of profiles) {
@@ -20,7 +20,13 @@ for (const row of profiles) {
     for (const role of ['transfer', 'boot', 'app']) assert.ok(!catalog.includes('github.com/released/' + row[role]), 'unavailable repositories never become 404 links');
   }
 }
-assert.deepEqual(profiles.filter(row => !row.github_published).map(row => row.key), ['f24-uart', 'f24-xmodem']);
+assert.equal(profiles.filter(row => !row.github_published).length, 0, 'all current guide profiles have public repositories');
+const withheld = structuredClone(profiles);
+withheld[0].github_published = false;
+const withheldCatalog = sampleRepositoryCatalog(withheld);
+for (const role of ['transfer', 'boot', 'app']) {
+  assert.ok(!withheldCatalog.includes('github.com/released/' + withheld[0][role]), 'unpublished-role guard remains active');
+}
 for (const mutate of [row => delete row.transfer, row => delete row.github_published,
   row => row.boot = row.app, row => row.transfer = '../wrong']) {
   const invalid = structuredClone(profiles);
@@ -43,4 +49,4 @@ if (process.argv[2]) {
     assert.ok(!index.includes('SAMPLE_REPOSITORIES_BEGIN'), 'engineering index does not duplicate the repository catalog');
   }
 }
-console.log('PASS: 20 model/interface paths, 54 public roles, unavailable-link and invalid-data guards, single-owner navigation.');
+console.log('PASS: 20 model/interface paths, 60 public roles, unavailable-link and invalid-data guards, single-owner navigation.');

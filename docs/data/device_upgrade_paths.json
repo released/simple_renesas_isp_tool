@@ -128,7 +128,7 @@
       "f24_uart_252928b.json"
     ],
     "transfer": "RL78_F24_UART_Transfer",
-    "github_published": false
+    "github_published": true
   },
   {
     "key": "f24-i2c",
@@ -166,7 +166,7 @@
       "f24_xmodem_252928b.json"
     ],
     "transfer": "RL78_F24_Xmodem_Transfer",
-    "github_published": false
+    "github_published": true
   },
   {
     "key": "g16-uart",
