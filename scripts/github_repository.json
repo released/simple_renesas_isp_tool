@@ -141,6 +141,24 @@
     "docs/data/g16_uart_update_timing/g16_uart_transfer.json",
     "docs/data/g16_xmodem_update_timing/g16_xmodem_12304b.json",
     "docs/data/g16_xmodem_update_timing/g16_xmodem_23552b.json",
-    "docs/data/g16_xmodem_update_timing/g16_xmodem_transfer.json"
+    "docs/data/g16_xmodem_update_timing/g16_xmodem_transfer.json",
+    "docs/DEVICE_APP_UPGRADE_PATHS_zh-TW.md",
+    "docs/Device_App_Upgrade_Guide_zh-TW.pdf",
+    "docs/ISP_SERIAL_TRANSPORT_GUIDE_zh-TW.md",
+    "docs/ISP_UART_DEVICE_DESIGN_zh-TW.md",
+    "docs/ISP_UART_DEVICE_DESIGN_zh-TW.pdf",
+    "docs/PUBLIC_CONTENT_GUIDELINES_zh-TW.md",
+    "docs/RH850_BOOTLOADER_ARCHITECTURE_zh-TW.md",
+    "docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md",
+    "docs/RH850_ISP_DEVICE_DESIGN_zh-TW.pdf",
+    "docs/data/device_upgrade_paths.json",
+    "docs/data/rh850_i2c_update_timing.json",
+    "docs/data/rh850_uart_transfer.json",
+    "docs/data/rh850_uart_update_timing.json",
+    "docs/data/rh850_xmodem_update_timing.json",
+    "scripts/device_upgrade_content.mjs",
+    "scripts/guide_public_scope.json",
+    "scripts/test_guide_publication_scope.ps1",
+    "scripts/verify_device_upgrade_paths.mjs"
   ]
 }

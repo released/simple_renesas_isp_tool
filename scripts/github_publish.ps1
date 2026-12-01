@@ -24,16 +24,16 @@ try {
         foreach ($relative in $scope) { if ($relative -isnot [string]) { throw 'Scope entries must be relative paths.' };[void](Assert-PublishPath $root $relative) }
         $target.ScopePaths=@($scope | ForEach-Object { $_.Replace('\','/') })
     }
-    # This entry publishes only reviewed PC UI/build-maintenance paths. The
+    # This entry publishes reviewed PC maintenance and accepted guide paths. The
     # existing coupled firmware publisher and board-acceptance gates are separate.
-    if (!$config.allowed_paths.Count) { throw 'Reviewed PC UI maintenance scope is required.' }
+    if (!$config.allowed_paths.Count) { throw 'Reviewed Tool publication scope is required.' }
     . (Join-Path $PSScriptRoot 'github_publish_catalog.ps1')
     foreach ($relative in $config.allowed_paths) {
-        if ($relative -match '^firmware/' -or !(Test-ToolPublicationPath $relative)) { throw 'PC UI scope contains a non-host publication path.' }
+        if ($relative -match '^firmware/' -or !(Test-ToolPublicationPath $relative)) { throw 'Tool scope contains a withheld publication path.' }
     }
     if ($target.ContainsKey('ScopePaths')) {
         foreach ($relative in $target.ScopePaths) {
-            if ($relative -notin $config.allowed_paths) { throw 'Requested path is outside the pinned PC UI maintenance scope.' }
+            if ($relative -notin $config.allowed_paths) { throw 'Requested path is outside the pinned Tool publication scope.' }
         }
     } else { $target.ScopePaths=@($config.allowed_paths) }
     $plan=New-PublishPlan $target -LocalOnly:$CheckLocal

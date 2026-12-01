@@ -9,8 +9,8 @@ function Test-ToolPublicationPath([string]$Path) {
                     'tests/isp_client_tests.cpp','tests/isp_xmodem_client_tests.cpp',
                     'tests/test_tool_ui_field_guide.py','tests/isp_console_runtime_mock.inc',
                     'tests/uart0_console_tests.c')) { return $false }
-    # The combined model guide also contains hardware-pending serial roles.
-    # F13 I2C acceptance does not release this complete aggregate or its inputs.
+    # Documentation uses the same explicit board-accepted scope as the guides.
+    # This does not release MCU runtime sources or add firmware repositories.
     if($path -cin @('docs/DEVICE_APP_UPGRADE_PATHS_zh-TW.md',
                     'docs/Device_App_Upgrade_Guide_zh-TW.pdf',
                     'docs/data/device_upgrade_paths.json',
@@ -18,14 +18,32 @@ function Test-ToolPublicationPath([string]$Path) {
                     'scripts/verify_device_upgrade_paths.mjs',
                     'docs/ISP_SERIAL_TRANSPORT_GUIDE_zh-TW.md',
                     'docs/ISP_UART_DEVICE_DESIGN_zh-TW.md',
-                    'docs/ISP_UART_DEVICE_DESIGN_zh-TW.pdf')) {
+                    'docs/ISP_UART_DEVICE_DESIGN_zh-TW.pdf',
+                    'docs/RH850_BOOTLOADER_ARCHITECTURE_zh-TW.md',
+                    'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md',
+                    'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.pdf',
+                    'docs/data/rh850_i2c_update_timing.json',
+                    'docs/data/rh850_uart_transfer.json',
+                    'docs/data/rh850_uart_update_timing.json',
+                    'docs/data/rh850_xmodem_update_timing.json')) {
         $profilePath=Join-Path (Split-Path -Parent $PSScriptRoot) 'docs/data/device_upgrade_paths.json'
-        if(!(Test-Path -LiteralPath $profilePath -PathType Leaf)){return $false}
+        $scopePath=Join-Path $PSScriptRoot 'guide_public_scope.json'
+        if(!(Test-Path -LiteralPath $profilePath -PathType Leaf) -or
+           !(Test-Path -LiteralPath $scopePath -PathType Leaf)){return $false}
         try {
-            $profiles=Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8|ConvertFrom-Json
-            $accepted=@('f13-can','f13-i2c','f13-uart','f13-xmodem','f24-can','f24-can-fd','f24-uart','f24-i2c','f24-xmodem','g16-i2c','g16-uart','g16-xmodem','g22-uart','g22-i2c','g22-xmodem','rh850-can','rh850-can-fd')
-            return ($profiles.Count -eq $accepted.Count -and
-                @(Compare-Object @($profiles.key|Sort-Object) @($accepted|Sort-Object)).Count -eq 0)
+            $profiles=Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
+            $scope=Get-Content -LiteralPath $scopePath -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
+            if($scope.schema -cne 1 -or $scope.keys -isnot [array] -or !$scope.keys.Count -or
+               $profiles -isnot [array] -or !$profiles.Count){return $false}
+            $accepted=@($scope.keys)
+            $keys=@($profiles|ForEach-Object {$_.key})
+            foreach($key in @($accepted)+@($keys)) {
+                if($key -isnot [string] -or $key -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)+$'){return $false}
+            }
+            if(@($accepted|Sort-Object -Unique).Count -ne $accepted.Count -or
+               @($keys|Sort-Object -Unique).Count -ne $keys.Count){return $false}
+            return ($keys.Count -eq $accepted.Count -and
+                @(Compare-Object @($keys|Sort-Object) @($accepted|Sort-Object) -CaseSensitive).Count -eq 0)
         } catch {return $false}
     }
     # Local engineering records are never publication inputs. Architecture notes
@@ -42,7 +60,7 @@ function Test-ToolPublicationPath([string]$Path) {
     if($path -cin @('scripts/verify_isp_publication.ps1','docs/ISP_UART_TOOL_GUIDE_zh-TW.md',
                     'docs/ISP_UART_Tool_Operation_zh-TW.pdf','scripts/sync_isp_uart_guide.ps1',
                     'scripts/sync_f24_uart_evidence.mjs','scripts/sync_f24_xmodem_evidence.mjs','scripts/sync_f13_serial_evidence.mjs')) { return $true }
-    # Only the CAN-owned RH850 material is released. Serial runtime, preparation
+    # The remaining RH850 exceptions are CAN-owned. Serial runtime, preparation
     # and mixed serial tests retain their existing withheld status.
     if($path -ceq 'docs/RH850_RESET_VECTOR_RECOVERY_zh-TW.md' -or
        $path -match '^docs/RH850_(?:CAN_DEVICE_GUIDE|BOOT_APP_PORTING_GUIDE|IMAGE_REFERENCE|UPDATE_TIMING)_zh-TW\.(?:md|pdf)$' -or

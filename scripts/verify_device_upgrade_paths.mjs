@@ -15,7 +15,7 @@ export async function verifyDeviceUpgradePaths(web) {
     F24: ['CAN', 'CAN FD', 'UART', 'I2C', 'Xmodem'],
     G16: ['UART', 'I2C', 'Xmodem'], G22: ['UART', 'I2C', 'Xmodem'],
     RH850: ['CAN', 'CAN FD', 'UART', 'I2C', 'Xmodem']};
-  const capacities = {F13: 119, F24: 247, G16: 23, G22: 55, RH850: 960};
+  const capacities = {F13: 119, F24: 247, G16: 23, G22: 54, RH850: 960};
   const publicScope = content.profiles.length === publicUpgradeKeys.length;
   for (const [model, buses] of Object.entries(matrix)) {
     const expected = publicScope ? buses.filter(bus => publicUpgradeKeys.includes(

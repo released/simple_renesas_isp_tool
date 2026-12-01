@@ -2,12 +2,15 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {readFileSync} from 'node:fs';
+import {formatGuideCopy} from './guide_copy_format.mjs';
 
 // Physical acceptance selects this complete public subset; the full local
 // engineering matrix remains independently checked and is never inferred live.
-export const publicUpgradeKeys = Object.freeze([
-  'f13-can', 'f13-i2c', 'f13-uart', 'f13-xmodem', 'f24-can', 'f24-can-fd', 'f24-uart', 'f24-i2c', 'f24-xmodem', 'g16-i2c', 'g16-uart', 'g16-xmodem', 'rh850-can', 'rh850-can-fd'
-]);
+const scope = JSON.parse(readFileSync(new URL('./guide_public_scope.json', import.meta.url), 'utf8'));
+assert.equal(scope.schema, 1, 'known public guide scope schema');
+assert.equal(new Set(scope.keys).size, scope.keys.length, 'unique explicitly accepted guide keys');
+export const publicUpgradeKeys = Object.freeze(scope.keys);
 
 export async function deviceUpgradeContent(tool) {
   const read = path => readFile(path, 'utf8').then(text =>
@@ -55,7 +58,7 @@ export async function deviceUpgradeContent(tool) {
     const selected = profiles.filter(profile => profile.platform === platform && profile.page === page);
     if (!selected.length) {
       if(!['can-device','can-fd-device','uart-device','i2c-device','xmodem-device'].includes(page))return '';
-      return '<!-- DEVICE_UPGRADE_PATHS_BEGIN -->\n## MCU 與實板資料\n\n本指南尚未列出此介面的實板更新紀錄；[平台工程設定](serial-device.html#guide-serial-device-1)與下方共用機制仍可查閱。工程資訊與硬體驗證分開判讀。\n<!-- DEVICE_UPGRADE_PATHS_END -->';
+      return `<!-- DEVICE_UPGRADE_PATHS_BEGIN -->\n## 公開範圍與協定參考\n\n目前公開範圍未包含此平台與介面的配對工程、配置及更新映像。通訊概念見 [共用機制與格式](../slide_boot_loader_for_RL78/${page}.html)；實板資料見 [驗證範圍](experiments.html#experiment-scope)。\n<!-- DEVICE_UPGRADE_PATHS_END -->`;
     }
     const rows = ['<!-- DEVICE_UPGRADE_PATHS_BEGIN -->', '## MCU 工程與實驗索引', '',
       '工程設定與實板紀錄分開列出；每個入口直接到達對應主題。', '',
@@ -67,8 +70,8 @@ export async function deviceUpgradeContent(tool) {
         : profile.key + '-update-measurements';
       rows.push(`| ${profile.model}／${profile.part} | [配對工程與配置](#upgrade-${profile.key}) | [${measured ? '實板紀錄與限制' : '工程資料；未列實板更新紀錄'}](experiments.html#${anchor}) |`);
     }
-    return rows.join('\n') + '\n\n' + (placement==='index'?'':selected.map(profile => profile.body).join('\n\n')) +
-      '\n<!-- DEVICE_UPGRADE_PATHS_END -->';
+    return formatGuideCopy(rows.join('\n') + '\n\n' + (placement==='index'?'':selected.map(profile => profile.body).join('\n\n')) +
+      '\n<!-- DEVICE_UPGRADE_PATHS_END -->');
   };
   const measuredAssets = async (web, output) => {
     const profile = profiles.find(item => item.key === 'f13-i2c');

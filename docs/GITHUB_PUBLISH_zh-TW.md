@@ -10,6 +10,20 @@
 
 ## 發布範圍與驗證依據
 
+### Tool 文件的獨立發布範圍
+
+- `scripts/guide_public_scope.json` 是已核准指南組合的唯一清單。
+- 文件分類器要求 `docs/data/device_upgrade_paths.json` 與核准清單完全相符。
+- 目前的 20 組包含 RH850 CAN、CAN FD、I2C、UART 與 Xmodem 指南。
+- 缺少清單、重複項目、格式錯誤或新增未核准組合時，文件發布停止。
+- `scripts/github_repository.json` 逐檔列出 Tool 文件、公開報告摘錄與產生器的候選路徑。
+- `scripts/github_publish.ps1 -ScopeFile` 只提交指定檔案，保留其他本機變更。
+
+指南核准與 MCU 專案發布各自驗證。
+這份文件範圍不新增韌體 repository、不放行共用串列 runtime，也不代替各範例對應映像的實板依據。
+
+### MCU 韌體與整批交付
+
 未經實板驗證的 MCU 韌體相關內容一律暫不公開，不限 MCU、角色、repository 或目錄。
 Tool 內的共用／模板原始碼、韌體映像、專用指南、建置／同步腳本及測試／mock 也適用；
 編譯、host/model/smoke 測試通過不能代替對應版本、實板與介面設定的驗證。
