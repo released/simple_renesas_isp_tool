@@ -267,6 +267,12 @@ static void RuntimePoll(void)
     unsigned char byte;
     unsigned short length;
     IspBusPoll();
+#if defined(ISP_I2C) && !defined(ISP_DEVICE_BOOT)
+    if (g_pending && IspBusReplyIdle())
+    {
+        g_pending = 0U;
+    }
+#endif
     if (g_pending && IspBusReplyComplete())
     {
         Action();
@@ -441,6 +447,11 @@ void IspProjectInit(void)
     g_custom_cookie[1] = 0UL;
     g_custom_cookie[2] = 0xFFFFFFFFUL;
     g_custom_cookie[3] = BOOT_APP_OWNER_BOOT;
+    /* Startup has initialized the retention RAM if RESF9 was set.
+     * Clear the latched power-up flag before a warm reset or App entry.
+     */
+    RESCTL.RESFC = 0x00000200UL;
+    __syncp();
 #elif defined(ISP_DEVICE_APP)
     if (g_custom_cookie[0] != BOOT_APP_SIGNATURE || g_custom_cookie[1] ||
         g_custom_cookie[2] != 0xFFFFFFFFUL || (g_custom_cookie[3] & 255UL) != BOOT_APP_OWNER_APP)

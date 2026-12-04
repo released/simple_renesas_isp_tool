@@ -31,6 +31,7 @@ unsigned char IspBusGet(unsigned char *byte);
 unsigned char IspBusSend(const unsigned char *bytes, unsigned short size);
 void IspBusPoll(void);
 unsigned char IspBusReplyComplete(void);
+unsigned char IspBusReplyIdle(void);
 void IspBusDiagnostics(unsigned char *bytes);
 void IspUartRxIsr(void);
 void IspUartErrorIsr(void);

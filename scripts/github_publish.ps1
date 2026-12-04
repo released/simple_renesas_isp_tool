@@ -16,7 +16,8 @@ try {
         if (!$identity.publication_enabled -or $identity.github_repository -cne $config.repository) { throw 'Existing repository identity gate does not authorize this destination.' }
     }
     $target=@{Root=$root;Repository=$config.repository;Remote=('https://github.com/'+$config.repository+'.git');Branch=$config.branch;
-        Title=$config.readme_title;IdentityFiles=@($config.identity_files);DeliveryFiles=@($config.delivery_files);Visibility=$config.visibility;HostOnly=$true}
+        Title=$config.readme_title;IdentityFiles=@($config.identity_files);DeliveryFiles=@($config.delivery_files);Visibility=$config.visibility;HostOnly=$true;
+        ReviewedFirmwarePaths=@($config.shared_firmware_paths)}
     if ($ScopeFile) {
         $path=Assert-PublishPath $root $ScopeFile
         $scope=Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -24,12 +25,17 @@ try {
         foreach ($relative in $scope) { if ($relative -isnot [string]) { throw 'Scope entries must be relative paths.' };[void](Assert-PublishPath $root $relative) }
         $target.ScopePaths=@($scope | ForEach-Object { $_.Replace('\','/') })
     }
-    # This entry publishes reviewed PC maintenance and accepted guide paths. The
-    # existing coupled firmware publisher and board-acceptance gates are separate.
+    # Shared mirrors are exact opt-ins. Independent MCU repository creation and
+    # board acceptance remain separate from this Tool maintenance entry.
     if (!$config.allowed_paths.Count) { throw 'Reviewed Tool publication scope is required.' }
     . (Join-Path $PSScriptRoot 'github_publish_catalog.ps1')
     foreach ($relative in $config.allowed_paths) {
-        if ($relative -match '^firmware/' -or !(Test-ToolPublicationPath $relative)) { throw 'Tool scope contains a withheld publication path.' }
+        if (($relative -match '^firmware/' -and $relative -cnotin $target.ReviewedFirmwarePaths) -or
+            !(Test-ToolPublicationPath $relative)) { throw ('Tool scope contains a withheld publication path: '+$relative) }
+    }
+    foreach ($relative in $target.ReviewedFirmwarePaths) {
+        if ($relative -cnotmatch '^firmware/common/' -or $relative -cnotin $config.allowed_paths -or
+            !(Test-ToolPublicationPath $relative)) { throw 'Invalid reviewed shared-firmware scope.' }
     }
     if ($target.ContainsKey('ScopePaths')) {
         foreach ($relative in $target.ScopePaths) {

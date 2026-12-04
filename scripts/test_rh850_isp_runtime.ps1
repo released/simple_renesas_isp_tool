@@ -19,6 +19,12 @@ try{foreach($selectedBus in $Bus){
     $name='Sample_Project_RH850_S1_ISP_Boot_loader_'+$selectedBus
     $common=Join-Path $DeviceRoot $name
     $text=[IO.File]::ReadAllText((Join-Path $common 'custom_func.c'))
+    if('BOOT' -in $Role){
+        $bootInit=[regex]::Match($text,'(?s)void hardware_init\(void\).*?#if defined\(ISP_DEVICE_BOOT\)(.*?)#elif defined\(ISP_DEVICE_APP\)')
+        if(!$bootInit.Success -or $bootInit.Groups[1].Value -notmatch 'RESCTL\.RESFC\s*=\s*0x0*200UL;\s*__syncp\(\);'){
+            throw "${selectedBus}: Boot must clear latched RESF9 after startup ECC initialization and before App entry."
+        }
+    }
     $globals=$text.IndexOf('static IspDevice g_device;')
     $hardware=$text.IndexOf('unsigned short IspTick(void)')
     $begin=$text.IndexOf('static unsigned char Metadata(')

@@ -1,14 +1,20 @@
 # Tool firmware is opt-in by ownership; unclassified firmware stays local.
 function Test-ToolPublicationPath([string]$Path) {
     $path=$Path.Replace('\','/')
-    # These pending checks depend on the withheld multi-family serial runtime.
-    # A validated I2C example does not release their whole dependency closure.
+    # Board-accepted RL78/RH850 maintenance is explicit; this does not expand
+    # aggregate repository creation or accept another MCU implementation.
     if($path -cin @('scripts/sync_isp_console.ps1','scripts/test_isp_console_guides.ps1',
                     'scripts/test_isp_console_runtime.ps1','scripts/test_i2c_boot_api.ps1',
                     'scripts/test_operation_outcomes.ps1','scripts/test_ui_copy.ps1',
                     'tests/isp_client_tests.cpp','tests/isp_xmodem_client_tests.cpp',
                     'tests/test_tool_ui_field_guide.py','tests/isp_console_runtime_mock.inc',
-                    'tests/uart0_console_tests.c')) { return $false }
+                    'tests/uart0_console_tests.c','scripts/prepare_rh850_serial_scfg.ps1',
+                    'scripts/sync_isp_runtime.ps1','scripts/test_rh850_console.ps1',
+                    'scripts/test_rh850_isp_runtime.ps1','scripts/test_rh850_scfg_roundtrip.ps1',
+                    'scripts/test_rh850_uart_backend.ps1','tests/isp_rl78_runtime_harness.c',
+                    'tests/isp_rl78_runtime_tests.cpp','tests/rh850_isp_runtime_harness.c',
+                    'tests/rh850_isp_runtime_tests.cpp','tests/rh850_uart_backend_tests.c',
+                    'tests/isp_i2c_console_timeout_tests.c')) { return $true }
     # Documentation uses the same explicit board-accepted scope as the guides.
     # This does not release MCU runtime sources or add firmware repositories.
     if($path -cin @('docs/DEVICE_APP_UPGRADE_PATHS_zh-TW.md',
@@ -51,6 +57,14 @@ function Test-ToolPublicationPath([string]$Path) {
     # retain their separate engineering-record status.
     if($path -match '^(?:(?:AGENTS(?:_for_Codex)?|CLAUDE|WORKSPACE_RULES|HANDOFF|CODEX_HANDOFF|SELF_CHECK|MANUAL_CLEANUP|DEVELOPMENT_CHECKLIST)\.md|docs/(?:verification|development|internal)/|docs/FIRST_DELIVERY_20261015_zh-TW\.md$|docs/ARCHITECTURE_V2\.md$)') { return $false }
     if($path -match '^firmware/') {
+        if($path -cin @('firmware/common/isp_device/isp_i2c.c','firmware/common/isp_device/isp_i2c.h',
+            'firmware/common/isp_device/isp_runtime_transport.inc','firmware/common/isp_device/isp_console.h',
+            'firmware/common/isp_device/isp_console.inc','firmware/common/isp_device/isp_console_rl78.inc',
+            'firmware/common/isp_rh850/isp_rh850.h','firmware/common/isp_rh850/isp_rh850_i2c.c',
+            'firmware/common/isp_rh850/isp_rh850_runtime.c','firmware/common/isp_rh850/isp_rh850_uart.c',
+            'firmware/common/isp_rh850/isp_console_rh850.inc','firmware/common/isp_small/post_build.ps1',
+            'firmware/common/rl78_serial_scfg/validate_scfg.ps1','firmware/common/uart0_reset_console.inc',
+            'firmware/common/isp_ra6m3/ra6m3_image_contract.h','firmware/common/isp_ra6m3/ra6m3_image_layout.h')) { return $true }
         if($path -match '^firmware/diagnostics/rh850_reset_vector/(?:entry\.asm|fcl_cfg\.h|platform\.c|recovery\.[ch])$') { return $true }
         if($path -match '^firmware/(?:RL78_F24_Bridge_(?:boot|app)|f24_board|f24_bridge_common)/') { return $true }
         if($path -match '^firmware/common/rh850_can_v4/[^/]+\.[ch]$') { return $true }

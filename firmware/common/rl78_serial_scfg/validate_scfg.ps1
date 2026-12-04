@@ -1,4 +1,5 @@
-param([Parameter(Mandatory=$true)][string]$Project,[switch]$CheckOnly)
+param([Parameter(Mandatory=$true)][string]$Project,[switch]$CheckOnly,
+      [string]$LinkedImagePath='')
 $ErrorActionPreference='Stop'
 $Project=(Resolve-Path -LiteralPath $Project).Path
 $name=Split-Path -Leaf $Project
@@ -71,6 +72,106 @@ foreach($c in $sw.SelectNodes('configuration[starts-with(@name,"Config_UART")]')
 $gen=Join-Path $Project 'src\smc_gen'
 $config=Join-Path $gen 'r_config\r_bsp_config.h'
 Require (Test-Path -LiteralPath $config -PathType Leaf) 'Generate Code in Smart Configurator before Rebuild.'
+if($mcu -eq 'G16'){
+    # CC-RL takes option bytes from the project, not the IAR-only BSP macros.
+    $optionBytes=@(0..3|ForEach-Object {Macro $config ('BSP_CFG_OPTBYTE'+$_+'_VALUE')})
+    $userNode=$mtpj.SelectSingleNode('//LinkOptionUserOptByteValue-0')
+    Require ($null -ne $userNode -and $userNode.InnerText -cmatch '^[0-9A-Fa-f]{6}$') 'G16 CC-RL user option bytes must contain exactly three bytes.'
+    # The SC IAR-only no-WDT default is EF. CC-RL owns the legal C0 override;
+    # leave generated files untouched so Generate Code cannot undo this policy.
+    $optionBytes[0]=[Convert]::ToInt32($userNode.InnerText.Substring(0,2),16)
+    Require (($optionBytes[0] -band 0xE0) -eq 0xE0) 'G16 C0 reserved bits7..5 must be111.'
+    Require (!(($optionBytes[0] -band 0x10) -eq 0 -and ($optionBytes[0] -band 1) -ne 0)) 'G16 C0 prohibits WDTON=0 with WDSTBYON=1.'
+    Require ($optionBytes[0] -eq 0xEE) 'G16 no-WDT profile requires C0=EE.'
+    Require ($optionBytes[2] -eq 0xF9) 'G16 16MHz requires option byte C2=F9.'
+    Require ($optionBytes[3] -eq 0x85) 'G16 debug profile requires option byte C3=85.'
+    $userOptions=($optionBytes[0..2]|ForEach-Object {'{0:X2}' -f $_}) -join ''
+    Require ($mtpj.SelectNodes('//LinkOptionUserOptByteValue-0').Count -eq 1 -and
+        $mtpj.SelectSingleNode('//LinkOptionUserOptByte-0').InnerText -ceq 'True' -and
+        $mtpj.SelectSingleNode('//LinkOptionUserOptByteValue-0').InnerText -ieq $userOptions) 'G16 CC-RL user option bytes differ from the generated SC profile.'
+    Require ($mtpj.SelectNodes('//LinkOptionOcdbgValue-0').Count -eq 1 -and
+        $mtpj.SelectSingleNode('//LinkOptionOcdbg-0').InnerText -ceq 'True' -and
+        $mtpj.SelectSingleNode('//LinkOptionOcdbgValue-0').InnerText -ieq '85') 'G16 CC-RL OCD must be enabled with value85.'
+    Require ($mtpj.SelectSingleNode('//LinkOptionSecurityOptByte-0').InnerText -ceq 'False' -and
+        [string]::IsNullOrWhiteSpace($mtpj.SelectSingleNode('//LinkOptionSecurityOptByteValue-0').InnerText)) 'G16 security option byte must be disabled and empty; preserve the separate security ID.'
+    $securityNode=$mtpj.SelectSingleNode('//LinkOptionSecurityId-0')
+    Require ($mtpj.SelectNodes('//LinkOptionSecurityId-0').Count -eq 1 -and
+        $null -ne $securityNode -and $securityNode.InnerText -cmatch '^[0-9A-Fa-f]{20}$') 'G16 security ID must explicitly contain ten bytes; an empty linker field leaves an unsafe HEX gap.'
+    $securityId=$securityNode.InnerText.ToUpperInvariant()
+    Require ($securityId -cne 'FFFFFFFFFFFFFFFFFFFF') 'G16 security ID must not be all FF.'
+    $debugOwners=$mtpj.SelectNodes('//*[DebuggerProperty-EssentialProperty-Flash-IdCode-Length]')
+    Require ($debugOwners.Count -gt 0) 'Missing G16 debugger security ID settings.'
+    foreach($owner in $debugOwners){
+        Require ($owner.SelectSingleNode('DebuggerProperty-EssentialProperty-Flash-IdCode-Length').InnerText -eq '10') 'G16 debugger security ID must contain ten bytes.'
+        $debugId=''
+        foreach($offset in 0..9){
+            $node=$owner.SelectSingleNode('DebuggerProperty-EssentialProperty-Flash-IdCode-Code'+$offset)
+            Require ($null -ne $node -and $node.InnerText -cmatch '^\d{1,3}$' -and [int]$node.InnerText -le 255) 'Malformed G16 debugger security ID byte.'
+            $debugId+=('{0:X2}' -f [int]$node.InnerText)
+        }
+        Require ($debugId -ceq $securityId) 'G16 linker and debugger security ID values must match.'
+    }
+    if($LinkedImagePath){
+        $image=[IO.Path]::GetFullPath($LinkedImagePath)
+        Require ($image.StartsWith($Project+'\',[StringComparison]::OrdinalIgnoreCase)) 'Linked image must belong to the selected project.'
+        Require (Test-Path -LiteralPath $image -PathType Leaf) 'Missing linked image.'
+        $found=@{};$upper=0L;$eof=$false
+        $reader=[IO.File]::OpenText($image)
+        try{
+        while($null -ne ($line=$reader.ReadLine())){
+            if([string]::IsNullOrWhiteSpace($line)){continue}
+            Require (!$eof -and $line -cmatch '^:(?:[0-9A-Fa-f]{2})+$') 'Malformed Intel HEX record or data after EOF.'
+            $record=@(for($i=1;$i -lt $line.Length;$i+=2){[Convert]::ToInt32($line.Substring($i,2),16)})
+            Require ($record.Count -ge 5 -and $record.Count -eq $record[0]+5) 'Intel HEX record length mismatch.'
+            Require ((($record|Measure-Object -Sum).Sum -band 255) -eq 0) 'Intel HEX checksum mismatch.'
+            $count=$record[0];$address=$record[1]*256+$record[2];$type=$record[3]
+            switch($type){
+                0 {
+                    $start=$upper+$address
+                    Require ($start+$count -le 4294967296L) 'Intel HEX address overflow.'
+                    for($i=0;$i -lt $count;$i++){
+                        $at=$start+$i
+                        if($at -ge 0xC0 -and $at -le 0xCD){
+                            $key=[int]$at
+                            Require (!$found.ContainsKey($key)) 'Overlapping linked option-byte records.'
+                            $found[$key]=$record[4+$i]
+                        }
+                    }
+                }
+                1 {
+                    Require ($count -eq 0 -and $address -eq 0) 'Malformed Intel HEX EOF.'
+                    $eof=$true
+                }
+                2 {
+                    Require ($count -eq 2 -and $address -eq 0) 'Malformed Intel HEX segment address.'
+                    $upper=($record[4]*256L+$record[5])*16L
+                }
+                4 {
+                    Require ($count -eq 2 -and $address -eq 0) 'Malformed Intel HEX linear address.'
+                    $upper=($record[4]*256L+$record[5])*65536L
+                }
+                {$_ -in 3,5} {
+                    Require ($count -eq 4 -and $address -eq 0) 'Malformed Intel HEX start address.'
+                }
+                default {throw 'SC consistency: Unsupported Intel HEX record type.'}
+            }
+        }
+        }finally{$reader.Dispose()}
+        Require $eof 'Missing Intel HEX EOF.'
+        foreach($offset in 0..3){
+            Require ($found.ContainsKey([int](0xC0+$offset)) -and
+                $found[[int](0xC0+$offset)] -eq $optionBytes[$offset]) ('Linked G16 option byte mismatch/missing at '+('{0:X2}' -f (0xC0+$offset)))
+        }
+        foreach($offset in 0..9){
+            Require ($found.ContainsKey([int](0xC4+$offset)) -and
+                $found[[int](0xC4+$offset)] -eq [Convert]::ToInt32($securityId.Substring($offset*2,2),16)) ('Linked G16 security ID mismatch/missing at '+('{0:X2}' -f (0xC4+$offset)))
+        }
+        Write-Host 'PASS linked G16 C0..C3 match the CC-RL profile; SC-derived C1..C3; C0=EE/C2=F9/C3=85.'
+        Write-Host 'PASS linked G16 C4..CD security ID matches the explicit linker and debugger settings.'
+    }
+}elseif($LinkedImagePath){
+    throw 'Linked option-byte verification currently supports G16 only.'
+}
 $hoco=Macro $config 'BSP_CFG_HOCO_DIVIDE'
 if($mcu -ne 'F24'){Require ($hoco -eq $(if($mcu -eq 'G16'){1}else{0})) 'Regenerate SC: stale HOCO register.'}
 else{Require ((Macro $config 'BSP_CFG_FMP_DIVIDE') -eq 1 -and (Macro $config 'BSP_CFG_PLL_MULTI') -eq 3 -and (Macro $config 'BSP_CFG_HISYSCLK_SOURCE') -eq 1) 'Regenerate SC: stale F24 clock registers.'}

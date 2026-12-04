@@ -12,6 +12,7 @@ extern "C" {
 void RhRuntimeInit(unsigned long,unsigned long,unsigned long);
 unsigned short RhRuntimeExchange(const unsigned char*,unsigned short,unsigned short,unsigned char*);
 void RhRuntimeCompletion(unsigned char);
+void RhRuntimeAbandonReply(void);
 void RhRuntimeSendResult(unsigned char);
 unsigned long RhRuntimeResets(void);
 unsigned long RhRuntimeResetRequest(void);
@@ -20,6 +21,11 @@ unsigned short RhRuntimeBuffered(void);
 unsigned char RhRuntimeActive(void);
 unsigned char RhRuntimeReady(void);
 unsigned char RhRuntimeStreaming(void);
+#if defined(ISP_TEST_CONSOLE)
+void ConsoleTestKey(unsigned char);
+void ConsoleTestBlocked(unsigned char);
+const char *ConsoleTestOutput(void);
+#endif
 }
 namespace {
 using namespace firmware_upgrade;
@@ -152,6 +158,42 @@ void Run(const std::vector<unsigned char>& image){
     Check(!RhRuntimeStreaming(),"no stray stream after framed diagnostics");
 #if defined(ISP_XMODEM) && !defined(ISP_DEVICE_BOOT)
     SinkCases();
+#endif
+#if defined(ISP_TEST_CONSOLE)
+    #if defined(ISP_XMODEM)
+    Init();BeginSink(std::vector<unsigned char>(389U,0x5AU));ConsoleTestKey('z');
+    for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(!RhRuntimeResets(),"RH850 UART0 z waits for Xmodem stream release");
+    Exchange({0x18U,0x18U});
+    for(unsigned i=0;i<1000U;++i)Exchange({});
+    Check(RhRuntimeResets()==1U,"RH850 canceled stream releases one explicit z reset");
+    Init();ConsoleTestBlocked(1U);client=Client();
+    Check(client.TransferTest(&error)&&!RhRuntimeResets(),"stalled UART0 preserves RH850 binary Xmodem transfer");
+    #endif
+    Init();client=Client();Check(client.TransferTest(&error),"console retains actual TransferTest");
+    for(unsigned i=0;i<6000U;++i)Exchange({});
+    const std::string trace=ConsoleTestOutput();
+    Check(trace.find("RX seq=0x")!=std::string::npos&&trace.find("TX seq=0x")!=std::string::npos,"actual RH850 trace sequence");
+    Init();ConsoleTestKey('z');for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(RhRuntimeResets()==1U,"UART0 z resets RH850 once");
+    Init();ConsoleTestBlocked(1U);ConsoleTestKey('Z');Exchange({});Exchange({},201U);
+    Check(RhRuntimeResets()==1U,"RH850 UART0 stuck TX reset guard");
+#if defined(ISP_I2C)
+    Init();RhRuntimeCompletion(0U);Exchange(Wire(Packet(70U,ISP_CMD_PING)));ConsoleTestKey('z');
+    for(unsigned i=0;i<80U;++i)Exchange({});Check(!RhRuntimeResets(),"RH850 I2C z waits complete reply");
+    RhRuntimeCompletion(1U);for(unsigned i=0;i<80U;++i)Exchange({});Check(RhRuntimeResets()==1U,"RH850 I2C completed reply permits z reset");
+    Init();RhRuntimeCompletion(0U);Exchange(Wire(Packet(71U,ISP_CMD_PING)));ConsoleTestKey('z');Exchange({});
+    Check(!RhRuntimeResets(),"RH850 pending reply holds z");RhRuntimeAbandonReply();
+    for(unsigned i=0;i<1000U;++i)Exchange({});Check(RhRuntimeResets()==1U,"RH850 abandoned reply releases z");
+#if defined(ISP_DEVICE_APP)
+    Init();RhRuntimeCompletion(0U);Exchange(Wire(Packet(72U,ISP_CMD_ENTER)));RhRuntimeAbandonReply();Exchange({});
+    Check(!RhRuntimeResets(),"abandoned RH850 ENTER never resets automatically");ConsoleTestKey('z');
+    for(unsigned i=0;i<1000U;++i)Exchange({});Check(RhRuntimeResets()==1U,"RH850 z after abandoned ENTER is explicit");
+#endif
+#else
+    Init();Exchange({0x49U,0x53U,1U});ConsoleTestKey('z');Exchange({});Check(!RhRuntimeResets(),"RH850 UART partial frame defers z");
+    Exchange({},201U);for(unsigned i=0;i<80U;++i)Exchange({});Check(RhRuntimeResets()==1U,"RH850 partial timeout releases z reset");
+#endif
 #endif
     std::cout<<"PASS actual RH850 RuntimePoll role/INFO/framing/CRC/replay/Flash/completion model\n";
 }

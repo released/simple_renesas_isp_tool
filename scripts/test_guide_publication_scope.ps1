@@ -66,7 +66,11 @@ Write-Fixture $scope $profiles
 foreach($path in @('firmware/common/isp_rh850/isp_rh850_uart.c',
     'firmware/common/isp_device/isp_runtime_transport.inc','scripts/sync_isp_runtime.ps1',
     'scripts/prepare_rh850_serial_scfg.ps1','tests/rh850_isp_runtime_tests.cpp',
-    'scripts/test_isp_console_runtime.ps1','docs/internal/private.md','HANDOFF.md')) {
+    'scripts/test_isp_console_runtime.ps1')) {
+    Expect $path $true
+}
+foreach($path in @('docs/internal/private.md','HANDOFF.md',
+    'firmware/common/isp_ra6m3/ra6m3_runtime.c','firmware/common/isp_rh850/unreviewed.c')) {
     Expect $path $false
 }
 $config=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'github_repository.json') -Raw -Encoding UTF8|ConvertFrom-Json
@@ -75,5 +79,8 @@ foreach($path in @($documents)+@('scripts/guide_public_scope.json','scripts/test
     $checks++
 }
 foreach($path in $config.allowed_paths){Expect $path $true}
-if($config.allowed_paths -match '^firmware/'){throw 'The Tool-only updater must not acquire firmware paths.'}
+foreach($path in @($config.allowed_paths|Where-Object {$_ -cmatch '^firmware/'})) {
+    if($path -cnotin $config.shared_firmware_paths){throw 'Unreviewed firmware entered the Tool updater.'}
+    $checks++
+}
 Write-Output "PASS $checks documentation scope, malformed/missing/duplicate/unaccepted scope and retained firmware exclusions"

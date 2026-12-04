@@ -160,7 +160,10 @@ void IspI2cPoll(unsigned short now)
     {
         mask = IICAMK0;
         IICAMK0 = 1U;
-        if ((unsigned short)(now - g_last_activity) >= 2000U)
+        /* The caller's timestamp may precede a just-serviced IICA IRQ.
+         * Re-read time under the IRQ mask before deciding to discard state. */
+        now = IspTick();
+        if (g_mailbox.busy && (unsigned short)(now - g_last_activity) >= 2000U)
         {
             IspMailboxInit(&g_mailbox);
             g_addressed = 0U;
@@ -188,4 +191,14 @@ void IspI2cRelease(void)
 unsigned char IspI2cReplyComplete(void)
 {
     return g_mailbox.reply_done;
+}
+unsigned char IspI2cReplyIdle(void)
+{
+    unsigned char mask;
+    unsigned char idle;
+    mask = IICAMK0;
+    IICAMK0 = 1U;
+    idle = (unsigned char)(!g_mailbox.busy && !g_mailbox.reply_done);
+    IICAMK0 = mask;
+    return idle;
 }

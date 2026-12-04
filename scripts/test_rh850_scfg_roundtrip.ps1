@@ -46,6 +46,12 @@ foreach($selectedBus in $Bus){
         $after=SourceManifest (Join-Path $dest 'src\smc_gen')
         if($before -ceq $after){throw ('No generated source change;cannot establish actual regeneration: '+$name)}
         & (Join-Path $PSScriptRoot 'prepare_rh850_serial_scfg.ps1') -Project $dest -CheckOnly
+        $uart=[IO.File]::ReadAllText((Join-Path $dest 'src\smc_gen\Config_UART0\Config_UART0.c'))
+        $pins=[IO.File]::ReadAllText((Join-Path $dest 'src\smc_gen\r_pincfg\Pin.c'))
+        if($uart -notmatch '(?s)/\* Set RLIN30RX pin \*/\s+PORT\.PIBC0 &= _PORT_CLEAR_BIT3;.*?/\* Set RLIN30TX pin \*/\s+PORT\.PIBC0 &= _PORT_CLEAR_BIT2;' -or
+           !$pins.Contains('Set RLIN30RX(P0_3) pin') -or !$pins.Contains('Set RLIN30TX(P0_2) pin')){
+            throw ('Regenerated UART0 Log lost the CAN-compatible J14 route: '+$name)
+        }
         Write-Host ('PASS actual SC regeneration: '+$name)
     }
     foreach($name in $names){

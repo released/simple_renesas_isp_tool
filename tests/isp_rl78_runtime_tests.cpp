@@ -11,9 +11,15 @@ void RlRuntimeInit(const IspDeviceOps*,unsigned long,unsigned long,unsigned long
 unsigned short RlRuntimeExchange(const unsigned char*,unsigned short,unsigned short,unsigned char*);
 void RlRuntimeSendResult(unsigned char);
 void RlRuntimeCompletion(unsigned char);
+void RlRuntimeAbandonReply(void);
 unsigned long RlRuntimeResets(void);
 unsigned char RlRuntimeActive(void);
 unsigned short RlRuntimeBuffered(void);
+#if defined(ISP_TEST_CONSOLE)
+void ConsoleTestKey(unsigned char);
+void ConsoleTestBlocked(unsigned char);
+const char *ConsoleTestOutput(void);
+#endif
 }
 namespace {
 using namespace firmware_upgrade;
@@ -107,6 +113,56 @@ void Run(const std::vector<unsigned char>& image){
 #else
     Check(RlRuntimeResets()==1U,"synchronous UART reply completes before reset");
 #endif
+#endif
+#endif
+#if defined(ISP_TEST_CONSOLE)
+#if defined(ISP_XMODEM)
+    Reset(client);
+    std::vector<unsigned char> stream_start(8U,0U);
+    IspWrite32(stream_start.data(),389UL);
+    Check(client.Request(ISP_CMD_STREAM_TEST,stream_start,&reply,&error),"start console-reset stream");
+    ConsoleTestKey('z');
+    for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(!RlRuntimeResets(),"UART0 z waits while Xmodem stream owns the bus");
+    Exchange({0x18U,0x18U});
+    for(unsigned i=0;i<1000U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"canceled Xmodem stream releases one explicit z reset");
+    Reset(client);ConsoleTestBlocked(1U);
+    Check(client.TransferTest(&error)&&!writes&&!erases&&!RlRuntimeResets(),"stalled UART0 preserves Xmodem CRC sink and binary replies");
+#endif
+    Reset(client);
+    Check(client.TransferTest(&error),"console retains real PING/ECHO/counters");
+    for(unsigned i=0;i<6000U;++i)Exchange({});
+    const std::string trace=ConsoleTestOutput();
+    Check(trace.find("RX seq=0x")!=std::string::npos&&trace.find("TX seq=0x")!=std::string::npos,"actual runtime emits RX/TX sequence trace");
+    Check(trace.find("A5 A4 A7\r\n")!=std::string::npos,"trace includes ISP payload");
+    Reset(client);ConsoleTestKey('a');Exchange({});Check(!RlRuntimeResets(),"ordinary UART0 text does not reset");
+    ConsoleTestKey('z');for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"UART0 z resets once in foreground");
+    for(unsigned i=0;i<80U;++i)Exchange({});Check(RlRuntimeResets()==1U,"no repeated console reset");
+    Reset(client);ConsoleTestBlocked(1U);ConsoleTestKey('Z');Exchange({});Exchange({},201U);
+    Check(RlRuntimeResets()==1U,"stalled diagnostic TX cannot prevent reset");
+#if defined(ISP_I2C)
+    Reset(client);RlRuntimeCompletion(0U);Check(client.Request(ISP_CMD_PING,{},&reply,&error),"publish I2C reply");
+    ConsoleTestKey('z');for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(!RlRuntimeResets(),"console z waits for final I2C NACK/STOP");
+    RlRuntimeCompletion(1U);for(unsigned i=0;i<1000U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"completed I2C reply releases console reset");
+    Reset(client);RlRuntimeCompletion(0U);Check(client.Request(ISP_CMD_PING,{},&reply,&error),"publish reply before abandonment");
+    ConsoleTestKey('z');Exchange({});Check(!RlRuntimeResets(),"pending reply holds explicit reset");
+    RlRuntimeAbandonReply();for(unsigned i=0;i<1000U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"abandoned reply releases explicit z without a later successful transaction");
+#if defined(ISP_DEVICE_APP)
+    Reset(client);RlRuntimeCompletion(0U);Check(client.Request(ISP_CMD_ENTER,{},&reply,&error),"publish ENTER reply");
+    RlRuntimeAbandonReply();Exchange({});Check(!RlRuntimeResets(),"abandoned ENTER cannot trigger protocol reset");
+    ConsoleTestKey('z');for(unsigned i=0;i<1000U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"explicit z after abandoned ENTER remains a normal reset");
+#endif
+#else
+    Reset(client);Exchange({0x49U,0x53U,1U});ConsoleTestKey('z');Exchange({});
+    Check(!RlRuntimeResets(),"console reset waits for partial binary frame timeout");
+    Exchange({},201U);for(unsigned i=0;i<80U;++i)Exchange({});
+    Check(RlRuntimeResets()==1U,"partial frame timeout permits explicit reset");
 #endif
 #endif
     std::cout<<"PASS actual RL78 runtime target="<<metadata.target_id<<" profile="<<static_cast<unsigned>(profile)<<"\n";

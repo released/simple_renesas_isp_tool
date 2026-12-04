@@ -71,7 +71,8 @@ void Run(const std::vector<std::uint8_t>& image) {
     const auto profile=firmware_update::InspectImage(image).metadata.profile;
     Check(firmware_update::ValidateImage(profile,image,&m,&error),"actual ISP BIN validation");
     Check(!firmware_update::ValidateImage(firmware_update::Profile::CanUpgrade,image,&m,&error),"UART BIN cannot use CAN workflow");
-    Configure(m);isp::Client client;bool corrupt=false,wrongseq=false,cancel=false,lose_end=false;
+    Configure(m);isp::Client client;bool corrupt=false,wrongseq=false,cancel=false,lose_end=false,reject_end=false;
+    bool malformed_start=false;
     unsigned end_commands=0U,write_commands=0U;
     client.SetCancelCheck([&](){return cancel;});
     isp::Exchange direct=[&](const std::vector<std::uint8_t>& wire,std::uint32_t,
@@ -81,7 +82,10 @@ void Run(const std::vector<std::uint8_t>& image) {
         Check(packets==1U,"production client framing decoded by real C");
         if(request.command==ISP_CMD_END)++end_commands;
         if(request.command==ISP_CMD_WRITE)++write_commands;
-        IspDeviceProcess(&device,&request,&reply);
+        if(reject_end&&request.command==ISP_CMD_END) {
+            reply=request;reply.response=1U;reply.status=ISP_FLASH_ERROR;reply.length=0U;
+        } else IspDeviceProcess(&device,&request,&reply);
+        if(malformed_start&&request.command==ISP_CMD_START) {reply.length=1U;reply.data[0]=0U;}
         if(lose_end&&request.command==ISP_CMD_END) {
             *exchange_error=L"Injected lost END reply.";return false;
         }
@@ -115,9 +119,20 @@ void Run(const std::vector<std::uint8_t>& image) {
     Check(isp::Matches(m,target,&error),"live/image match");
     auto other=target;other.irq_abi^=1U;Check(!isp::Matches(m,other,&error),"IRQ mismatch rejected");
     unsigned previous=0U;
+    isp::ProgramState program;
+    Check(!client.Program({},false,0U,{},&error,&program)&&program.last_confirmed==isp::ProgramStage::Discovery&&
+        program.start==isp::RequestOutcome::NotAttempted&&program.end==isp::RequestOutcome::NotAttempted,
+        "image rejection retains confirmed discovery without claiming START");
+    malformed_start=true;
+    Check(!client.Program(image,false,0U,{},&error,&program)&&program.last_confirmed==isp::ProgramStage::Metadata&&
+        program.start==isp::RequestOutcome::Unconfirmed&&program.end==isp::RequestOutcome::NotAttempted,
+        "malformed START ACK cannot advance the confirmed stage");
+    malformed_start=false;Configure(m);
     Check(client.Program(image,false,0U,[&](unsigned value,const wchar_t*){
         Check(value>=previous&&value<=96U,"progress ordered, no premature100");previous=value;
-    },&error),"real C Boot update from production PC client");
+    },&error,&program),"real C Boot update from production PC client");
+    Check(program.end==isp::RequestOutcome::Acknowledged&&program.last_confirmed==isp::ProgramStage::End&&
+        program.accepted_bytes==image.size()&&!program.MayAbortDevice(),"typed END evidence independent of UI completion");
     Check(device.action==ISP_ACTION_RESET&&std::equal(image.begin(),image.end(),flash.begin()+config.app_start),"exact Flash bytes and END reset request");
     IspDeviceInit(&device,&config,&ops,ISP_MODE_APP);
     IspDeviceInstalled(&device,m.version,m.build,m.image_size,0U);device.ready=1U;
@@ -149,9 +164,26 @@ void Run(const std::vector<std::uint8_t>& image) {
         if(value>=2U)cancel=true;
     },&error)&&write_commands==writing_before+1U,"cancel after first WRITE sends no further WRITE");
     cancel=false;Configure(m);lose_end=true;const auto ending_before=end_commands;
-    Check(!client.Program(image,false,0U,{},&error)&&device.action==ISP_ACTION_RESET&&
+    Check(!client.Program(image,false,0U,{},&error,&program)&&device.action==ISP_ACTION_RESET&&
         end_commands==ending_before+1U,"unknown END result is not automatically repeated");
+    Check(program.end==isp::RequestOutcome::Unconfirmed&&program.last_confirmed==isp::ProgramStage::Write&&
+        !program.MayAbortDevice(),"lost END never authorizes device ABORT/replay");
     lose_end=false;
+    Configure(m);reject_end=true;
+    Check(!client.Program(image,false,0U,{},&error,&program)&&program.end==isp::RequestOutcome::Rejected,
+        "valid device END rejection differs from a missing reply");
+    reject_end=false;Configure(m);const auto cancel_end_before=end_commands;
+    Check(!client.Program(image,false,0U,[&](unsigned value,const wchar_t*){if(value==92U)cancel=true;},&error,&program)&&
+        end_commands==cancel_end_before&&program.end==isp::RequestOutcome::NotAttempted&&program.MayAbortDevice(),
+        "display reaching END phase does not mean END was transmitted");
+    cancel=false;Configure(m);
+    try {
+        client.Program(image,false,0U,[](unsigned value,const wchar_t*){if(value==92U)throw std::runtime_error("display callback");},&error,&program);
+        Check(false,"callback exception expected");
+    } catch(const std::runtime_error&) {
+        Check(program.end==isp::RequestOutcome::NotAttempted&&end_commands==cancel_end_before,
+            "callback exception before END retains unsent state");
+    }
     auto bad=image;bad[0x130U]=1U;Reseal(&bad);
     Check(!firmware_update::ValidateImage(profile,bad,&m,&error),"ISP link field mutation rejected");
     bad=image;bad[0]=0xFFU;Reseal(&bad);

@@ -85,8 +85,22 @@ void IspRuntimePoll(void)
 {
     unsigned char byte;
     unsigned short length;
+#if defined(ISP_XMODEM) && defined(ISP_CONSOLE_H) && !defined(ISP_DEVICE_BOOT)
+    IspConsolePoll(0U);
+    if (!g_x_active && IspConsoleYield())
+    {
+        IspHeartbeat();
+        return;
+    }
+#endif
 #if defined(ISP_I2C)
     IspI2cPoll(IspTick());
+#if !defined(ISP_DEVICE_BOOT)
+    if (g_pending_action && IspI2cReplyIdle())
+    {
+        g_pending_action = 0U;
+    }
+#endif
     if (g_pending_action && IspI2cReplyComplete())
     {
         perform_action();
@@ -144,6 +158,9 @@ void IspRuntimePoll(void)
                 g_device.ready = 1U;
             }
 #endif
+#if defined(ISP_XMODEM) && defined(ISP_CONSOLE_H) && !defined(ISP_DEVICE_BOOT)
+            IspConsoleTrace(&g_request);
+#endif
             IspDeviceProcess(&g_device, &g_request, &g_reply);
             length = IspEncode(&g_reply, g_wire);
 #if defined(ISP_I2C)
@@ -160,6 +177,9 @@ void IspRuntimePoll(void)
             {
                 return;
             }
+#if defined(ISP_XMODEM) && defined(ISP_CONSOLE_H) && !defined(ISP_DEVICE_BOOT)
+            IspConsoleTrace(&g_reply);
+#endif
             if (!g_reply.status)
             {
 #if defined(ISP_XMODEM)
@@ -180,6 +200,9 @@ void IspRuntimePoll(void)
                 perform_action();
             }
 #endif
+#if defined(ISP_XMODEM) && defined(ISP_CONSOLE_H) && !defined(ISP_DEVICE_BOOT)
+            break;
+#endif
         }
     }
 #if defined(ISP_I2C)
@@ -187,6 +210,9 @@ void IspRuntimePoll(void)
     /* I2C requests have a STOP boundary; a partial frame cannot consume bytes
      * from a later transaction or block a valid subsequent request. */
     g_stream.count = 0U;
+#endif
+#if defined(ISP_XMODEM) && defined(ISP_CONSOLE_H) && !defined(ISP_DEVICE_BOOT)
+    IspConsolePoll((unsigned char)(!g_x_active && !g_device.active && !g_pending_action && !g_stream.count));
 #endif
     IspHeartbeat();
 }

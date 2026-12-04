@@ -8,7 +8,10 @@ function Get-PublishObservedVisibility($Remote) {
     return $(if ($Remote.Private) { 'PRIVATE' } else { 'PUBLIC' })
 }
 function Test-PublishHostWithheld($Target,[string]$Path) {
-    return ($Target.ContainsKey('HostOnly') -and $Target.HostOnly -and $Path -match '^(firmware|demo_code|mcu|sample_projects)/')
+    if (!$Target.ContainsKey('HostOnly') -or !$Target.HostOnly -or
+        $Path -notmatch '^(firmware|demo_code|mcu|sample_projects)/') { return $false }
+    return !($Target.ContainsKey('ReviewedFirmwarePaths') -and
+        $Path -cin $Target.ReviewedFirmwarePaths)
 }
 # Project-local Git publication. No build, device access or repository creation.
 function Test-PublishConfirmation([string]$Answer) {

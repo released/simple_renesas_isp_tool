@@ -213,3 +213,12 @@ unsigned char IspBusReplyComplete(void)
 {
     return g_box.reply_done;
 }
+unsigned char IspBusReplyIdle(void)
+{
+    unsigned long psw;
+    unsigned char idle;
+    psw = Device_IrqSave();
+    idle = (unsigned char)(!g_box.busy && !g_box.reply_done);
+    Device_IrqRestore(psw);
+    return idle;
+}

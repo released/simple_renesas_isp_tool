@@ -151,7 +151,10 @@ void Run(const std::vector<unsigned char>& image){
     Check(IspDeviceWrite(&g_isp_device,0U,image.data(),128U)==ISP_BAD_STATE&&IspDeviceFinish(&g_isp_device)==ISP_BAD_STATE,"internal data path requires START");
     Check(!client.Request(ISP_CMD_WRITE,std::vector<unsigned char>(8U),&reply,&error)&&!client.Request(ISP_CMD_END,{},&reply,&error)&&writes==0U,"no framed WRITE/END on Xmodem Boot");
     lose_block_ack=true;corrupt_block=true;
-    Check(client.Program(image,false,0U,{},&error),"production client -> actual X receiver -> actual Boot engine");
+    isp::ProgramState program;
+    Check(client.Program(image,false,0U,{},&error,&program),"production client -> actual X receiver -> actual Boot engine");
+    Check(program.end==isp::RequestOutcome::Acknowledged&&program.accepted_bytes==image.size()&&!program.MayAbortDevice(),
+        "Xmodem EOT evidence survives without a progress callback");
     Check(finishes==1U&&eots==1U&&g_isp_device.action==ISP_ACTION_RESET&&
         std::equal(image.begin(),image.end(),flash.begin()+config.app_start),"exact image and one-shot finalization");
     for(unsigned word=0U;word<64U;++word){
@@ -180,7 +183,11 @@ void Run(const std::vector<unsigned char>& image){
     Configure(m);corrupt_trailer=true;
     Check(!client.Program(image,false,0U,{},&error)&&finishes==1U&&g_isp_device.action==ISP_ACTION_NONE,"stored CRC trailer failure prevents reset");
     Configure(m);lose_eot_ack=true;
-    Check(!client.Program(image,false,0U,{},&error)&&eots==1U&&finishes==1U&&g_isp_device.action==ISP_ACTION_RESET,"unknown EOT result is never retried");
+    Check(!client.Program(image,false,0U,{},&error,&program)&&eots==1U&&finishes==1U&&g_isp_device.action==ISP_ACTION_RESET,"unknown EOT result is never retried");
+    Check(program.end==isp::RequestOutcome::Unconfirmed&&!program.MayAbortDevice(),"lost EOT ACK retains unknown outcome");
+    Configure(m);
+    Check(!client.Program(image,false,0U,[](unsigned p,const wchar_t*){if(p==92U)cancel_requested=true;},&error,&program)&&
+        eots==0U&&program.end==isp::RequestOutcome::NotAttempted&&program.MayAbortDevice(),"cancel before EOT sends no EOT");
     Configure(m);
     Check(!client.Program(image,false,0U,[](unsigned value,const wchar_t*){if(value>=2U)cancel_requested=true;},&error)&&writes==32U,"cancel after one128-byte block");
     controls.clear();

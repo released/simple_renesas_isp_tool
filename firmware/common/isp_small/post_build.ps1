@@ -6,6 +6,16 @@ $name=Split-Path -Leaf $PSScriptRoot
 if($name -notmatch '^RL78_(G16|G22)_ISP_Boot_loader_(UART|I2C|Xmodem)$'){throw 'Unexpected Boot contract folder.'}
 $ram=if($Matches[1] -eq 'G16'){0xFF700}else{0xFEF00}
 $projectName=Split-Path -Leaf $Project
+if($name -like 'RL78_G16_*'){
+    # Check the actual linker output before creating any programmer/update image.
+    & (Join-Path $PSScriptRoot 'validate_scfg.ps1') -Project $Project -CheckOnly `
+        -LinkedImagePath (Join-Path $Project ('DefaultBuild\'+$projectName+'.hex'))
+    if($Kind -eq 'boot'){
+        # Validate the actual filled/divided programmer HEX independently.
+        & (Join-Path $PSScriptRoot 'validate_scfg.ps1') -Project $Project -CheckOnly `
+            -LinkedImagePath (Join-Path $Project 'DefaultBuild\boot0000_1FFF.hex')
+    }
+}
 $map=Join-Path $Project ('DefaultBuild\'+$projectName+'.map')
 if($Kind -eq 'app') {
     Push-Location -LiteralPath $Project

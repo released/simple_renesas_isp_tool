@@ -23,6 +23,10 @@ static IspI2cMailbox test_box;
 unsigned short IspTick(void){return test_tick;}
 void IspHeartbeat(void){}
 void IspBoardReset(void){++test_resets;}
+void IspLog(const char *text)
+{
+    (void)text;
+}
 unsigned char IspUartGet(unsigned char *byte)
 {
     if(test_rx_at==test_rx_size){return 0U;}
@@ -42,6 +46,7 @@ void IspUartDiagnostics(unsigned char *bytes)
 }
 void IspI2cPoll(unsigned short now){(void)now;}
 unsigned char IspI2cReplyComplete(void){return test_box.reply_done;}
+unsigned char IspI2cReplyIdle(void){return (unsigned char)(!test_box.busy && !test_box.reply_done);}
 unsigned char IspI2cGet(unsigned char *byte){return IspMailboxGet(&test_box,byte);}
 unsigned char IspI2cSend(const unsigned char *bytes,unsigned short size)
 {
@@ -49,6 +54,9 @@ unsigned char IspI2cSend(const unsigned char *bytes,unsigned short size)
     return IspMailboxPublish(&test_box,bytes,(unsigned char)size);
 }
 void IspI2cRelease(void){IspMailboxRelease(&test_box);}
+#if defined(ISP_TEST_CONSOLE)
+#include "isp_console_runtime_mock.inc"
+#endif
 #include "actual_rl78_globals.inc"
 #include "actual_rl78_transport.inc"
 
@@ -73,6 +81,9 @@ void RlRuntimeInit(const IspDeviceOps *ops,unsigned long version,unsigned long b
     test_tick=test_rx_at=test_rx_size=test_tx_size=0U;
     g_last_rx=g_last_activity=0U;test_resets=0UL;test_send_ok=test_complete=1U;
     memset(test_handoff,0,sizeof(test_handoff));IspMailboxInit(&test_box);
+#if defined(ISP_TEST_CONSOLE)
+    ConsoleTestInit();
+#endif
 #if defined(ISP_I2C) || defined(ISP_XMODEM)
     g_pending_action=0U;
 #endif
@@ -85,6 +96,21 @@ unsigned short RlRuntimeExchange(const unsigned char *bytes,unsigned short size,
 {
     unsigned short at;
     if(size>sizeof(test_rx)){return 0U;}
+#if defined(ISP_TEST_CONSOLE) && defined(ISP_MCU_G16)
+    /* Model elapsed foreground service too: a stalled diagnostic transmitter
+     * releases G16's borrowed packets at its real 200ms bound. */
+    if(size)
+    {
+        for(at=0U;at<4000U && !IspConsoleIdle();++at)
+        {
+            if(at % 20U == 19U)
+            {
+                ++test_tick;
+            }
+            IspRuntimePoll();
+        }
+    }
+#endif
     test_tx_size=0U;test_tick=(unsigned short)(test_tick+advance);
 #if defined(ISP_I2C)
     if(size){
@@ -112,6 +138,7 @@ unsigned short RlRuntimeExchange(const unsigned char *bytes,unsigned short size,
 }
 void RlRuntimeSendResult(unsigned char okay){test_send_ok=okay;}
 void RlRuntimeCompletion(unsigned char complete){test_complete=complete;}
+void RlRuntimeAbandonReply(void){IspMailboxInit(&test_box);}
 unsigned long RlRuntimeResets(void){return test_resets;}
 unsigned char RlRuntimeActive(void){return g_device.active;}
 unsigned short RlRuntimeBuffered(void){return g_stream.count;}

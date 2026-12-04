@@ -1,6 +1,7 @@
 """Keep the public field reference aligned with actual display adapters."""
 from pathlib import Path
 import ast
+import json
 import re
 import unittest
 
@@ -63,16 +64,19 @@ class ToolUiFieldGuide(unittest.TestCase):
 
     def test_can_mode_rate_blocker_has_action_and_emphasis_reference(self):
         for kind in ("mode", "bitrate"):
-            message = f"Selected CAN {kind} is not supported by the image."
+            message = "BIN does not support the selected CAN mode." if kind == "mode" else "Selected CAN bitrate is not supported by the image."
             self.assertIn(message, read("src/ui/update_feedback.h"))
             self.assertIn(message, self.section)
-        for text in ("粗體黑字", "Check BIN supported CAN mode", "此時不接續顯示 Discover 指引"):
+        for text in ("粗體黑字", "Match Interface / Rate", "此時不接續顯示 Discover 指引"):
             self.assertIn(text, self.section)
 
     def test_stable_links_and_single_web_owner(self):
         web = companion_path("Web")
-        owner = (web / "slide_simple_renesas_isp_tool/index.md").read_text(encoding="utf-8-sig")
-        other = (web / "slide_boot_loader_for_RL78/index.md").read_text(encoding="utf-8-sig")
+        layout = json.loads(read("scripts/web_guide_layout.json"))
+        def section_path(folder):
+            return web / folder / (layout[folder]["sections"]["UPDATE_EVIDENCE"] + ".md")
+        owner = section_path("slide_simple_renesas_isp_tool").read_text(encoding="utf-8-sig")
+        other = section_path("slide_boot_loader_for_RL78").read_text(encoding="utf-8-sig")
         pattern = r"<!-- UPDATE_EVIDENCE_BEGIN -->.*?<!-- UPDATE_EVIDENCE_END -->"
         self.assertEqual(re.findall(pattern, self.document, re.S),
                          re.findall(pattern, owner, re.S))
@@ -80,7 +84,7 @@ class ToolUiFieldGuide(unittest.TestCase):
                        "tool-ui-adapters", "tool-metadata-comparison", "tool-console-layout", "tool-log-auto-scroll"):
             self.assertEqual(owner.count(f'<a id="{anchor}"></a>'), 1)
             self.assertNotIn(f'<a id="{anchor}"></a>', other)
-        self.assertIn("[欄位、Metadata 與狀態訊息](#tool-ui-fields)", owner)
+        self.assertEqual(owner.count('<a id="tool-ui-fields"></a>'), 1)
         self.assertNotRegex(self.section, r"[A-Z]:[\\/]|_Avery|SourceCode")
         for target in re.findall(r"blob/main/(src/[^)]+)", self.section):
             self.assertTrue((ROOT / target).is_file(), target)
@@ -95,9 +99,16 @@ class ToolUiFieldGuide(unittest.TestCase):
         self.assertEqual(split_row(r"| Policy | `DEVICE APP \| CAN` | OK |"),
                          ["Policy", "`DEVICE APP | CAN`", "OK"])
         self.assertEqual(split_row("| Field | | N/A |"), ["Field", "", "N/A"])
+        columns = None
         for row in self.section.splitlines():
             if row.startswith("| "):
-                self.assertIn(len(split_row(row)), (3, 4), row)
+                actual = len(split_row(row))
+                if columns is None:
+                    columns = actual
+                    self.assertGreaterEqual(columns, 2, row)
+                self.assertEqual(actual, columns, row)
+            else:
+                columns = None
 
 
 if __name__ == "__main__":

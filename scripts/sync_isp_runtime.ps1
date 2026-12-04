@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$DeviceRoot,[switch]$CheckOnly)
+param([Parameter(Mandatory=$true)][string]$DeviceRoot,[switch]$CheckOnly,[switch]$RequireAllConsole)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'device_hal_paths.ps1')
 $tool=Split-Path -Parent $PSScriptRoot
@@ -58,4 +58,5 @@ foreach($projectName in @('Sample_Project_RH850_S1_Boot_loader_CAN',
     }
     if(!(Test-Path -LiteralPath (Join-Path $project 'retarget_config.h'))){throw 'Missing local formatter mode selector.'}
 }
+& (Join-Path $PSScriptRoot 'sync_isp_console.ps1') -DeviceRoot $DeviceRoot -CheckOnly:$CheckOnly -RequireAll:$RequireAllConsole
 Write-Host 'PASS project-local ISP protocol/board mirrors; custom_func workflows and editable contracts preserved.'

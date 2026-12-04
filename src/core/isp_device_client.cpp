@@ -1,4 +1,5 @@
 #include "isp_device_client.h"
+#include "image_vectors.h"
 #include <algorithm>
 #include <cstring>
 #include <chrono>
@@ -84,7 +85,7 @@ bool ParseInfo(const std::vector<std::uint8_t>& bytes,TargetInfo* target,std::ws
     } else if(!t.start||!t.capacity||!t.erase||(t.erase&(t.erase-1U))||t.erase<64U||
         t.start<t.boot||t.start>=t.flash||t.capacity>t.flash-t.start||t.start%t.erase||t.capacity%t.erase||
         !t.irq_abi||t.irq_abi==0xFFFFFFFFU||t.boot_version>0xFFFFFFU||t.boot_build==0xFFFFFFFFU||
-        (t.valid&&(t.size<516U||t.size>t.capacity||(t.size&3U)||t.version>0xFFFFFFU||t.build==0xFFFFFFFFU))||
+        (t.valid&&(t.size<firmware_update::MinimumImageSizeForIrqAbi(t.irq_abi)||t.size>t.capacity||(t.size&3U)||t.version>0xFFFFFFU||t.build==0xFFFFFFFFU))||
         (!t.valid&&(t.version||t.build||t.size||t.version_control||t.ready))||
         (t.mode==ISP_MODE_APP&&(!t.valid||t.active)))return Fail(error,L"Invalid ISP live Flash/App contract.");
     *target=std::move(t);return true;
@@ -149,7 +150,7 @@ bool ValidateInstalledMetadata(const std::vector<std::uint8_t>& bytes,const Targ
         Le32(p+28)!=t.start||Le32(p+32)!=t.capacity||Le32(p+36)!=t.flash||Le32(p+40)!=t.boot||
         Le32(p+44)!=t.erase||Le32(p+48)!=(t.contract==2U?t.baud:0U)||Le32(p+52)!=(t.contract==2U?t.address:0U)||Le32(p+56)||Le32(p+60)||
         !Text(p+64,16U,&part)||!Text(p+80,12U,&family)||part!=t.part||family!=t.family||
-        Le32(p+92)!=(t.irq_abi==0x31563852U?0x1004U:516U)||
+        Le32(p+92)!=firmware_update::MinimumImageSizeForIrqAbi(t.irq_abi)||
         !image_policy::Parse(p,&policy)||policy.version!=IP_DEVICE_VERSION||policy.role!=IP_ROLE_DEVICE_APP||
         policy.transports!=t.transport||policy.device_uart_baud!=(t.contract==2U?0U:t.baud)||policy.irq_abi!=t.irq_abi||
         policy.minimum_boot_version>t.boot_version||policy.version_control!=static_cast<unsigned>(t.version_control)||

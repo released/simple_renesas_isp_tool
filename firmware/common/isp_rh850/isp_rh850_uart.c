@@ -84,6 +84,8 @@ unsigned char IspBusInit(void)
         return 0U;
     }
     R_Config_UART1_Create();
+    /* Poll the masked TX request at frame completion, not transmission start. */
+    RLN31.LUOR1 |= _UART_INT_TRANSMISSION_END;
     R_Config_UART1_Start();
     INTC2.ICRLIN31UR0.BIT.MKRLIN31UR0 = 1U;
     /* EVM RLIN communication source is PPLLCLK2/1=40MHz. LWBR NSPB
@@ -111,49 +113,59 @@ unsigned char IspBusGet(unsigned char *byte)
     g_rx_tail = (unsigned short)((g_rx_tail + 1U) & 511U);
     return 1U;
 }
+static unsigned char UartWaitTransmit(unsigned short start, unsigned long limit,
+                                      unsigned char require_completion)
+{
+    unsigned long guard;
+    guard = 1000000UL;
+    while (guard)
+    {
+        if ((unsigned short)(IspTick() - start) >= limit)
+        {
+            break;
+        }
+        if (!(RLN31.LST & _UART_TRANSMISSION_OPERATED) &&
+            (!require_completion || INTC2.ICRLIN31UR0.BIT.RFRLIN31UR0))
+        {
+            return 1U;
+        }
+        --guard;
+    }
+#if !defined(ISP_DEVICE_BOOT)
+    if (g_tx_errors != 0xFFFFFFFFUL)
+    {
+        ++g_tx_errors;
+    }
+#endif
+    return 0U;
+}
 unsigned char IspBusSend(const unsigned char *data, unsigned short size)
 {
     unsigned short at, start;
-    unsigned long guard, limit;
+    unsigned long limit;
     if (!data || !size || size > ISP_FRAME_MAX)
     {
         return 0U;
     }
     limit = ((unsigned long)size * 10000UL + ISP_BUS_RATE - 1UL) / ISP_BUS_RATE + 250UL;
     start = IspTick();
+    if (!UartWaitTransmit(start, limit, 0U))
+    {
+        return 0U;
+    }
     for (at = 0U; at < size; ++at)
     {
-        guard = 1000000UL;
-        while ((RLN31.LST & _UART_TRANSMISSION_OPERATED) && guard)
+        INTC2.ICRLIN31UR0.BIT.RFRLIN31UR0 = 0U;
+        RLN31.LUTDR.UINT16 = data[at];
+        __syncp();
+        /* UTS can still read idle before a queued write starts. A fresh end
+         * request plus idle status proves that this byte, including its stop
+         * bit, completed before another write or reset/handoff is permitted.
+         */
+        if (!UartWaitTransmit(start, limit, 1U))
         {
-            --guard;
-        }
-        if (!guard || (unsigned short)(IspTick() - start) >= limit)
-        {
-#if !defined(ISP_DEVICE_BOOT)
-            if (g_tx_errors != 0xFFFFFFFFUL)
-            {
-                ++g_tx_errors;
-            }
-#endif
             return 0U;
         }
-        RLN31.LUTDR.UINT16 = data[at];
-    }
-    guard = 1000000UL;
-    while ((RLN31.LST & _UART_TRANSMISSION_OPERATED) && guard)
-    {
-        --guard;
-    }
-    if (!guard)
-    {
-#if !defined(ISP_DEVICE_BOOT)
-        if (g_tx_errors != 0xFFFFFFFFUL)
-        {
-            ++g_tx_errors;
-        }
-#endif
-        return 0U;
     }
     return 1U;
 }

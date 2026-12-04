@@ -70,6 +70,7 @@ function Get-GithubPublishTargets {
 }
 '@
     Write-TestFile (Join-Path $fixtureTool 'scripts\github_publish_catalog.ps1') $catalog
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'guide_public_scope.json') -Destination (Join-Path $fixtureTool 'scripts\guide_public_scope.json')
     # Run the real catalog in Windows PowerShell, including its positive branch.
     # ConvertFrom-Json emits an array object in PS5; wrapping the pipeline in @()
     # would count that one object and silently defer every accepted guide file.
@@ -87,15 +88,15 @@ foreach($path in $paths) {
 }
 if(!(Test-ToolPublicationPath 'src/main.cpp')){throw 'PC source unexpectedly withheld'}
 '@
-    $acceptedKeys=@('f13-can','f13-i2c','f13-uart','f13-xmodem','f24-can','f24-can-fd','f24-uart','f24-i2c','f24-xmodem','g16-i2c','g16-uart','g16-xmodem','g22-uart','g22-i2c','g22-xmodem','rh850-can','rh850-can-fd')
+    $acceptedKeys=@('f13-can','f13-i2c','f13-uart','f13-xmodem','f24-can','f24-can-fd','f24-uart','f24-i2c','f24-xmodem','g16-i2c','g16-uart','g16-xmodem','g22-uart','g22-i2c','g22-xmodem','rh850-can','rh850-can-fd','rh850-uart','rh850-i2c','rh850-xmodem')
     $variants=@(
-        @{Name='accepted seventeen';Keys=$acceptedKeys;Expected=1},
-        @{Name='reordered seventeen';Keys=@($acceptedKeys[16..0]);Expected=1},
-        @{Name='legacy sixteen';Keys=@($acceptedKeys|Where-Object {$_ -ne 'g22-i2c'});Expected=0},
-        @{Name='engineering twenty';Keys=@($acceptedKeys+@(1..3|ForEach-Object{'pending-'+$_}));Expected=0},
-        @{Name='partial sixteen';Keys=@($acceptedKeys[0..15]);Expected=0},
-        @{Name='duplicate seventeen';Keys=@($acceptedKeys[0..15]+$acceptedKeys[0]);Expected=0},
-        @{Name='unknown seventeen';Keys=@($acceptedKeys[0..15]+'rh850-i2c');Expected=0},
+        @{Name='accepted twenty';Keys=$acceptedKeys;Expected=1},
+        @{Name='reordered twenty';Keys=@($acceptedKeys[19..0]);Expected=1},
+        @{Name='legacy seventeen';Keys=@($acceptedKeys[0..16]);Expected=0},
+        @{Name='unaccepted extra family';Keys=@($acceptedKeys+'ra6m3-uart');Expected=0},
+        @{Name='partial nineteen';Keys=@($acceptedKeys[0..18]);Expected=0},
+        @{Name='duplicate twenty';Keys=@($acceptedKeys[0..18]+$acceptedKeys[0]);Expected=0},
+        @{Name='unknown twenty';Keys=@($acceptedKeys[0..18]+'unknown-uart');Expected=0},
         @{Name='empty';Keys=@();Expected=0},
         @{Name='malformed';Raw='{';Expected=0},
         @{Name='missing';Missing=$true;Expected=0})
@@ -201,16 +202,17 @@ if(!(Test-ToolPublicationPath 'src/main.cpp')){throw 'PC source unexpectedly wit
         $old.Schema=3;$old.BoardValidated=$true;$old.Evidence='synthetic fixture only'
         try {Assert-CanReleaseAcceptance $old $snapshot;throw 'Missing old schema refusal.'}
         catch {Check ($_.Exception.Message -match 'no matching acceptance') 'schema3 cannot authorize F24 I2C'}
-        Check (!(Test-ToolPublicationPath 'firmware/common/isp_device/isp_i2c.c')) 'I2C triplet does not implicitly publish shared serial firmware'
+        Check (Test-ToolPublicationPath 'firmware/common/isp_device/isp_i2c.c') 'explicitly reviewed serial mirror is eligible without expanding repository scope'
+        Check (!(Test-ToolPublicationPath 'firmware/common/isp_device/unreviewed.c')) 'unknown shared serial source stays withheld'
     }
     if($IncludeRh850) {
         $partial=@($plan | Where-Object Name -ne 'Sample_Project_RH850_S1_CAN_Transfer')
         try { Assert-CanPublishScope $partial -IncludeTool; throw 'Missing partial scope refusal.' }
         catch { Check ($_.Exception.Message -match 'Partial triplets') 'partial RH850 triplet refused' }
         Check (Test-ToolPublicationPath 'docs/RH850_CAN_DEVICE_GUIDE_zh-TW.md') 'CAN-owned RH850 guide selected'
-        Check (!(Test-ToolPublicationPath 'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md')) 'RH850 serial guide withheld'
+        Check (Test-ToolPublicationPath 'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md') 'RH850 serial guide matches the accepted twenty-interface profile'
         Check (Test-ToolPublicationPath 'firmware/common/rh850_can_v4/rh850_can_ports.c') 'CAN-owned driver mirror selected'
-        Check (!(Test-ToolPublicationPath 'firmware/common/isp_rh850/isp_rh850_uart.c')) 'serial runtime remains withheld'
+        Check (Test-ToolPublicationPath 'firmware/common/isp_rh850/isp_rh850_uart.c') 'explicitly reviewed RH850 UART mirror is eligible'
     }
     $selected=@($snapshot.Projects[-1].Files.Path)
     Check ($quality -cnotin $snapshot.Projects[0].Files.Path) 'private build log excluded from exact snapshot'

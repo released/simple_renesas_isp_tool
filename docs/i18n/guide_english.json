@@ -2,6 +2,30 @@
   "schema": 1,
   "language": "en",
   "templates": {
+    "6c70e052468e64db": {
+      "source": "@@0@@ @@1@@ 每次只送出一次 @@2@@。@@3@@ 未確認時，@@4@@ 保留原始錯誤，釋放 @@5@@ 交易並恢復原 @@6@@／@@7@@ 或 @@8@@ @@9@@ 設定，再以有時間上限的唯讀 @@10@@ 查詢確認狀態。",
+      "en": "Each @@0@@ @@1@@ operation sends @@2@@ only once. If its @@3@@ is not confirmed, the @@4@@ preserves the original error, releases the @@5@@ transaction and restores the original @@6@@ / @@7@@ or @@8@@ @@9@@ settings before checking device state with time-bounded, read-only @@10@@ queries."
+    },
+    "e7f7be012f6a73fc": {
+      "source": "確認同一目標、通訊與映像契約、@@0@@ 模式及全部已安裝 @@1@@ 相符後，才啟用 @@2@@ @@3@@ @@4@@。原 @@5@@ 未確認的警告保留於 @@6@@。",
+      "en": "@@2@@ @@3@@ @@4@@ is enabled only after the same target, matching communication and image contracts, @@0@@ mode and matching values for all installed @@1@@ have been confirmed. The warning about the unconfirmed original @@5@@ remains in @@6@@."
+    },
+    "3f9dda2b35a051b6": {
+      "source": "明確拒絕、目標改變、@@0@@ 不符、取消或確認逾時，會保留失敗結果並要求重新 @@1@@ @@2@@。",
+      "en": "An explicit rejection, target change, @@0@@ mismatch, cancellation or confirmation timeout retains the failed result and requires @@1@@ @@2@@ again."
+    },
+    "79fd61367e657997": {
+      "source": "@@0@@／@@1@@ 更新在全部映像資料已 @@2@@、@@3@@／@@4@@ 已 @@5@@ 兩個時點，額外讀取 @@6@@ @@7@@ 計數。最終 @@8@@ @@9@@ 則涵蓋至 @@10@@ 確認完成。",
+      "en": "@@0@@ / @@1@@ updates take additional @@6@@ @@7@@ counter snapshots at two points: after all image data is confirmed by @@2@@, and after @@3@@ / @@4@@ is confirmed by @@5@@. Final @@8@@ @@9@@ also cover the subsequent @@10@@ confirmation."
+    },
+    "9db3b613b5faea7e": {
+      "source": "@@0@@ @@1@@ @@2@@ 記錄於 @@3@@ 與更新報告 @@4@@，差值均相對於該次更新開始前的快照。可用來確認 @@5@@ @@6@@ 首次出現在寫入期間、@@7@@／@@8@@ 至重啟期間，或後續 @@9@@ 確認期間。",
+      "en": "@@0@@ @@1@@ @@2@@ observations are recorded in @@3@@ and update-report @@4@@; every delta is relative to the snapshot taken before that update. They help identify whether an @@5@@ @@6@@ was first observed during data writing, between @@7@@ / @@8@@ and restart, or during subsequent @@9@@ confirmation."
+    },
+    "d2e242f3df8cf295": {
+      "source": "分段查詢失敗會標示 @@0@@，原有更新結果與錯誤計數仍依完整更新檢查判定。",
+      "en": "A failed phase counter query is marked @@0@@. The update result and error counters are still evaluated by the complete update checks."
+    },
     "ef9ffd20a4f77e58": {
       "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@",
       "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@"
@@ -23473,6 +23497,102 @@
     "780012856d8463f0": {
       "source": "僅更新 @@0@@ 時使用上述 @@1@@ 更新 @@2@@，不使用合併映像。",
       "en": "For an @@0@@-only update, use the @@1@@ update @@2@@ above instead of the combined image."
+    },
+    "ed87ae03c4c526cc": {
+      "source": "依型號與介面確認 @@0@@ 流程",
+      "en": "Model-specific @@0@@ flows"
+    },
+    "e572752399f0d9ba": {
+      "source": "更新生命週期相同；初始化順序、停留條件與 @@0@@ 交接仍以所選工程為準。",
+      "en": "The lifecycle is shared; startup order, stay conditions and the @@0@@ handoff remain project-specific."
+    },
+    "e6e4739696e94fc8": {
+      "source": "型號／介面",
+      "en": "Model / interface"
+    },
+    "3fea6ea739bd469f": {
+      "source": "啟動順序",
+      "en": "Startup"
+    },
+    "c80079e365408e37": {
+      "source": "停留／退出條件",
+      "en": "Stay / return"
+    },
+    "f82aa5f010b21014": {
+      "source": "初始化時脈與 @@0@@ 周邊，讀取並消費返回要求。@@1@@啟動判斷使用 @@2@@ 與映像 @@3@@。",
+      "en": "Initialize clocks and @@0@@ peripherals; read and consume the return request.@@1@@Startup checks @@2@@ and image @@3@@."
+    },
+    "20097a3b8e37e308": {
+      "source": "返回要求或無效 @@0@@ 會停留 @@1@@。@@2@@有效舊 @@3@@ 的更新等待才啟用 @@4@@。",
+      "en": "A return request or invalid @@0@@ keeps @@1@@ resident.@@2@@Update waiting enables @@4@@ only with a valid installed @@3@@."
+    },
+    "a9f95626595f2146": {
+      "source": "必要時關閉 @@0@@，經既有 @@1@@ @@2@@ 交接 @@3@@ @@4@@。@@5@@@@6@@ @@7@@ 與 @@8@@ @@9@@ 契約保持配對。",
+      "en": "Close @@0@@ when needed and hand off the @@3@@ @@4@@ through the existing @@1@@ @@2@@.@@5@@Keep @@6@@ @@7@@ and @@8@@ @@9@@ contracts paired."
+    },
+    "d272ddbefea8e5f0": {
+      "source": "先消費返回 @@0@@，再初始化 @@1@@，檢查 @@2@@、@@3@@ 與 @@4@@ @@5@@。",
+      "en": "Consume the return @@0@@, initialize the @@1@@, then check @@2@@, @@3@@ and the @@4@@ @@5@@."
+    },
+    "ef78660269d1a633": {
+      "source": "有效 @@0@@ 且沒有返回要求時啟動。@@1@@@@2@@ 後僅在未 @@3@@、閒置達 @@4@@ 且 @@5@@ 有效時退出。",
+      "en": "Start a valid @@0@@ when no return request is present.@@1@@After @@2@@, exit only when not @@3@@, the idle @@4@@ expires and the @@5@@ is valid."
+    },
+    "f01ed6f4e9ab959a": {
+      "source": "先停止資料介面與 @@0@@，再切換 @@1@@ @@2@@。@@3@@清除 @@4@@ 狀態，返回啟動 @@5@@ 的 @@6@@ @@7@@。",
+      "en": "Stop the data interface and @@0@@ before switching the @@1@@ @@2@@.@@3@@Clear @@4@@ state and return to the startup @@5@@'s @@6@@ @@7@@."
+    },
+    "49c60bb13f6a554c": {
+      "source": "初始化 @@0@@ @@1@@，再檢查 @@2@@、@@3@@ 與 @@4@@ @@5@@。",
+      "en": "Initialize the @@0@@ @@1@@, then check @@2@@, @@3@@ and the @@4@@ @@5@@."
+    },
+    "e4d6b0cbd929a100": {
+      "source": "有效 @@0@@、沒有返回要求，且 @@1@@ 為高時才直接啟動。@@2@@更新要求與硬體停留條件分開判讀。",
+      "en": "Start directly only with a valid @@0@@, no return request and @@1@@ high.@@2@@Distinguish update requests from hardware stay conditions."
+    },
+    "a4aeaa5a9cc23d85": {
+      "source": "由 @@0@@ 交接；@@1@@ 成功後先 @@2@@ 再重新驗證。@@3@@失敗或無效映像保持復原狀態。",
+      "en": "@@0@@ performs handoff; successful @@1@@ @@2@@s before revalidation.@@3@@Failure or an invalid image retains recovery state."
+    },
+    "8765ccb3911c7568": {
+      "source": "先停止資料介面與 @@0@@，再切換 @@1@@ @@2@@。@@3@@@@4@@ 直接使用 @@5@@。",
+      "en": "Stop the data interface and @@0@@ before switching the @@1@@ @@2@@.@@3@@@@4@@ uses @@5@@ directly."
+    },
+    "08142672978b5a17": {
+      "source": "原始碼入口為各工程的 @@0@@（@@1@@ 為 @@2@@）、啟動 @@3@@ 與本機 @@4@@／@@5@@ 模組。@@6@@ 不進入這條 @@7@@／@@8@@ 交接路徑。",
+      "en": "Source entry: each project's @@0@@ (@@2@@ on @@1@@), startup @@3@@ and local @@4@@/@@5@@ modules. @@6@@ never enters this @@7@@/@@8@@ path."
+    },
+    "674ec39c20578499": {
+      "source": "保留 @@0@@ 與 @@1@@ 啟動、讀取 @@2@@，再初始化周邊並驗證映像。",
+      "en": "Initialize retained @@0@@ and @@1@@, read the @@2@@, initialize peripherals and validate the image."
+    },
+    "d2963622274822aa": {
+      "source": "有效 @@0@@ 且非 @@1@@ 要求時啟動。@@2@@@@3@@ 的閒置退出受尚未開始更新條件限制。",
+      "en": "Start a valid @@0@@ unless @@1@@ was requested.@@2@@Idle exit after @@3@@ is limited to sessions that have not started updating."
+    },
+    "4317c04889dd1866": {
+      "source": "停止 @@0@@／@@1@@／@@2@@ 等本工程周邊，設定 @@3@@ @@4@@。@@5@@依 @@6@@ 交接 @@7@@ 與 @@8@@ @@9@@。",
+      "en": "Stop this project's @@0@@/@@1@@/@@2@@ peripherals and set the @@3@@ @@4@@.@@5@@Hand off @@7@@ and @@8@@ @@9@@ under @@6@@."
+    },
+    "0f72c1a6e37c6060": {
+      "source": "有效 @@0@@ 且非 @@1@@ 要求時啟動。@@2@@閒置退出還須映像有效、未 @@3@@、未 @@4@@。",
+      "en": "Start a valid @@0@@ unless @@1@@ was requested.@@2@@Idle exit additionally requires a valid image, not @@3@@ and not @@4@@."
+    },
+    "4d4acd30c64b982a": {
+      "source": "更新生命週期相同。",
+      "en": "The lifecycle is shared."
+    },
+    "28ea0069c6051475": {
+      "source": "初始化順序、停留條件與 @@0@@ 交接仍以所選工程為準。",
+      "en": "Startup order, stay conditions and the @@0@@ handoff remain project-specific."
+    },
+    "9c40f007ded8e3a6": {
+      "source": "由 @@0@@ 交接。@@1@@@@2@@ 成功後先 @@3@@ 再重新驗證。@@4@@失敗或無效映像保持復原狀態。",
+      "en": "@@0@@ performs handoff.@@1@@Successful @@2@@ @@3@@s before revalidation.@@4@@Failure or an invalid image retains recovery state."
+    },
+    "8cafcb1a2d88eb9f": {
+      "source": "@@0@@ 初始化避開交接區。@@1@@讀取 @@2@@，初始化周邊後驗證映像。",
+      "en": "Keep the handoff area outside @@0@@ initialization.@@1@@Read the @@2@@, initialize peripherals and validate the image."
     }
   }
 }

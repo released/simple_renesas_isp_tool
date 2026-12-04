@@ -14,7 +14,7 @@ static unsigned short test_tick;
 static unsigned char test_rx[512],test_tx[512];
 static unsigned short test_rx_size,test_rx_at,test_tx_size;
 static unsigned long test_resets,test_request;
-static unsigned char test_complete,test_send_ok;
+static unsigned char test_complete,test_send_ok,test_idle;
 unsigned short IspTick(void){return test_tick;}
 unsigned char IspBusGet(unsigned char *byte)
 {
@@ -28,6 +28,7 @@ unsigned char IspBusSend(const unsigned char *bytes,unsigned short size)
 }
 void IspBusPoll(void){}
 unsigned char IspBusReplyComplete(void){return test_complete;}
+unsigned char IspBusReplyIdle(void){return test_idle;}
 void Device_RequestReset(unsigned long request){++test_resets;test_request=request;}
 void IspBusDiagnostics(unsigned char *bytes)
 {
@@ -38,6 +39,10 @@ unsigned char Device_FlashInit(void);
 unsigned char Device_FlashErase(unsigned long address);
 unsigned char Device_FlashWritePage(unsigned long address,const unsigned char *bytes);
 unsigned char Device_FlashRead(unsigned long address,unsigned char *bytes,unsigned short size);
+#if defined(ISP_TEST_CONSOLE)
+#define ISP_TEST_RH850 1
+#include "isp_console_runtime_mock.inc"
+#endif
 #include "actual_runtime.inc"
 
 void RhRuntimeInit(unsigned long version,unsigned long build,unsigned long size)
@@ -68,7 +73,10 @@ void RhRuntimeInit(unsigned long version,unsigned long build,unsigned long size)
     memset(&g_x,0,sizeof(g_x));g_x_active=0U;
 #endif
     test_rx_at=test_rx_size=test_tx_size=0U;test_resets=test_request=0UL;
-    test_complete=test_send_ok=1U;
+    test_complete=test_send_ok=1U;test_idle=0U;
+#if defined(ISP_TEST_CONSOLE)
+    ConsoleTestInit();
+#endif
 }
 unsigned short RhRuntimeExchange(const unsigned char *bytes,unsigned short size,
     unsigned short advance,unsigned char *reply)
@@ -81,6 +89,7 @@ unsigned short RhRuntimeExchange(const unsigned char *bytes,unsigned short size,
     return test_tx_size;
 }
 void RhRuntimeCompletion(unsigned char complete){test_complete=complete;}
+void RhRuntimeAbandonReply(void){test_complete=0U;test_idle=1U;}
 void RhRuntimeSendResult(unsigned char okay){test_send_ok=okay;}
 unsigned long RhRuntimeResets(void){return test_resets;}
 unsigned long RhRuntimeResetRequest(void){return test_request;}

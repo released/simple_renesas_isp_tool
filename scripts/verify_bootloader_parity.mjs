@@ -25,6 +25,13 @@ export async function verifyBootloaderParity(web){
   const contract=JSON.parse(await read(join(tool,'scripts/bootloader_guide_contract.json')));
   const layout=JSON.parse(await read(join(tool,'scripts/web_guide_layout.json')));
   const sites=['slide_boot_loader_for_RL78','slide_boot_loader_for_RH850'];
+  const flowProfiles=JSON.parse(await read(join(tool,'docs/data/device_upgrade_paths.json')));
+  for(const profile of flowProfiles){
+    for(const suffix of ['.md','.en.md']){
+      const architecture=await read(join(web,'slide_boot_loader_for_'+profile.platform,'architecture'+suffix));
+      assert.equal(architecture.split('id="boot-flow-'+profile.key+'"').length-1,1,'Selected model Boot-flow entry '+profile.key);
+    }
+  }
   let topics=0;
   for(const [index,site] of sites.entries()){
     assert.deepEqual(Object.keys(layout[site].pages),['index',...Object.keys(contract)],'same chapter order');

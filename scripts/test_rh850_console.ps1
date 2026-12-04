@@ -30,6 +30,13 @@ foreach($project in $projects){
         if(@($xml.SelectNodes('//Instance[Type="File"]')|Where-Object {$_.RelativePath -ceq $file}).Count -ne 1){throw ('Missing/duplicate CS+ console binding: '+$project.Name)}
     }
     $body=(Get-ConsoleFunction $source SendChar).Replace("`r`n","`n")
+    if($source.Contains('#include "isp_console.h"')){
+        $capture="    int captured;`n    captured = IspConsoleCapture(value);`n    if (captured != -2)`n    {`n        return captured;`n    }`n"
+        if(!$body.Contains($capture)){throw 'Missing bounded foreground formatter-capture hook.'}
+        # The new atom capture precedes the unchanged physical UART wait guard.
+        # Both formatter modes/capture are exercised by test_isp_console_runtime.
+        $body=$body.Replace($capture,'')
+    }
     if($send -and $send -cne $body){throw 'UART console guard differs between projects.'}
     $send=$body
 }
@@ -81,11 +88,16 @@ try {
         if($LASTEXITCODE){throw 'Actual full formatter compile failed.'}
         & cl /nologo /TC /Za /W4 /WX /c ('/I'+$classic) ('/I'+$hal) ('/I'+(Join-Path $classic 'hal\device')) (Join-Path $hal 'can_transfer_protocol.c')
         if($LASTEXITCODE){throw 'Actual C90 protocol compile failed.'}
-        $referenceSource=Join-Path $DeviceRoot 'Sample_Project_RH850_S1_UART_printf\retarget.c'
+        $referenceSource=Join-Path $DeviceRoot 'Sample_Project_RH850_S1_ADC_MultiCh\retarget.c'
         $originalFolder=Join-Path $scope.Path reference
         [IO.Directory]::CreateDirectory($originalFolder)|Out-Null
         Copy-Item -LiteralPath $referenceSource -Destination (Join-Path $originalFolder 'reference_retarget.c')
         Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $referenceSource) 'retarget.h') -Destination (Join-Path $originalFolder 'retarget.h')
+        # The unchanged ADC header includes board headers unused by its formatter.
+        # Stub only that native register boundary; target builds use real headers.
+        foreach($header in @('iodefine.h','r_cg_macrodriver.h')){
+            [IO.File]::WriteAllText((Join-Path $originalFolder $header),'/* Native formatter-only register boundary. */')
+        }
         & cl /nologo /TC /std:c11 /W3 /c /Dtiny_printf=OriginalTinyPrintf /Dputchar=OriginalPutchar /DSendChar=OriginalSendChar (Join-Path $originalFolder 'reference_retarget.c')
         if($LASTEXITCODE){throw 'Original formatter comparison compile failed.'}
         foreach($trace in @(0,1)){
