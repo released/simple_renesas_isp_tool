@@ -229,7 +229,8 @@
     "tests/test_boot_flash_usage.py",
     "tests/test_guide_topic_ownership.py",
     "tests/test_tool_ui_field_guide.py",
-    "tests/uart0_console_tests.c"
+    "tests/uart0_console_tests.c",
+    "scripts/guide_reader_content.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

@@ -18,6 +18,28 @@ class GuideTopicOwnershipTests(unittest.TestCase):
     def read(self, site, page):
         return (WEB/site/(page+'.md')).read_text(encoding='utf-8-sig')
 
+    def test_app_enter_mechanism_is_directly_reachable_for_each_platform(self):
+        targets = {'RL78': 'architecture', 'RH850': 'architecture', 'RA6': 'app-development'}
+        for platform, page in targets.items():
+            site = 'slide_boot_loader_for_' + platform
+            if platform != 'RA6':
+                routes = json.loads((WEB/site/'guide-map.json').read_text(encoding='utf-8'))
+                self.assertEqual(routes['aliases']['app-enter-boot'], {'page': page + '.html', 'anchor': 'app-enter-boot'})
+            for suffix in ('', '.en'):
+                home = self.read(site, 'index' + suffix)
+                detail = self.read(site, page + suffix)
+                self.assertIn(page + '.html', home)
+                self.assertIn('#app-enter-boot)', home)
+                self.assertEqual(detail.count('<a id="app-enter-boot"></a>'), 1)
+                self.assertIn('ENTER', detail)
+                self.assertIn('STOP', detail)
+            for suffix in ('', '.en'):
+                tool = self.read('slide_simple_renesas_isp_tool', 'index' + suffix)
+                serial = self.read('slide_simple_renesas_isp_tool', 'serial-isp' + suffix)
+                link = '../' + site + '/' + page + '.html#app-enter-boot'
+                self.assertIn(link, tool)
+                self.assertIn(link, serial)
+
     def test_all_three_entries_offer_each_interface_without_model_benchmarks(self):
         for site in ('slide_simple_renesas_isp_tool', 'slide_boot_loader_for_RL78',
                      'slide_boot_loader_for_RH850'):

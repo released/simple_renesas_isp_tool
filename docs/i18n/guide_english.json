@@ -23649,6 +23649,122 @@
     "5a7505f74d1d14b6": {
       "source": "區段合計：@@0@@ @@1@@@@2@@位址占用：@@3@@／@@4@@ @@5@@@@6@@尾端連續餘裕：@@7@@ @@8@@@@9@@[計算方式@@10@@",
       "en": "Allocated sections: @@0@@ @@1@@@@2@@Address span: @@3@@ / @@4@@ @@5@@@@6@@Contiguous tail: @@7@@ @@8@@@@9@@[Calculation basis@@10@@"
+    },
+    "41e6bcc6ab666704": {
+      "source": "@@0@@ 返回 @@1@@ 的機制",
+      "en": "@@0@@-to-@@1@@ return mechanism"
+    },
+    "9fe11f0200e8d7e6": {
+      "source": "[@@0@@、回覆完成與重置@@1@@",
+      "en": "[@@0@@, reply completion and reset@@1@@"
+    },
+    "0a5f71ec5e63700c": {
+      "source": "已安裝的 @@0@@ 需要保留 @@1@@ 命令服務，才能回應 @@2@@ 的 **@@3@@ @@4@@**。這項功能由 @@5@@ 與配對 @@6@@ 共同實作。",
+      "en": "The installed @@0@@ retains an @@1@@ command service to respond to the @@2@@'s **@@3@@ @@4@@** action. @@5@@ and its paired @@6@@ implement this mechanism together."
+    },
+    "5d14c481e446ac58": {
+      "source": "@@0@@ 的前景迴圈持續處理資料介面的封包，回覆 @@1@@ 與目前安裝映像的資料。",
+      "en": "The @@0@@ foreground loop keeps processing data-interface packets and returns @@1@@ and installed-image data."
+    },
+    "86e852b61caeeaaf": {
+      "source": "@@0@@ 發送 @@1@@。@@2@@ 驗證請求後回覆，將返回 @@3@@ 動作保留為待執行狀態。",
+      "en": "The @@0@@ sends @@1@@. @@2@@ validates and replies to the request, leaving the return-to-@@3@@ action pending."
+    },
+    "64c5640a585181f3": {
+      "source": "回覆完成後才執行返回動作。@@0@@ 必須確認完整傳送，@@1@@ 必須確認完整 @@2@@ 回覆已被讀取，並以 @@3@@ 與 @@4@@ 結束。",
+      "en": "The return action runs only after reply completion. @@0@@ confirms complete transmission; @@1@@ confirms that the full @@2@@ reply was read and ended with @@3@@ and @@4@@."
+    },
+    "183b9fc853cd41ca": {
+      "source": "@@0@@ 寫入保留 @@1@@ 的返回要求，再執行 @@2@@ @@3@@。這一步沒有擦寫 @@4@@ @@5@@。",
+      "en": "@@0@@ writes the return request to reserved @@1@@, then requests an @@2@@ @@3@@. This step does not erase or program @@4@@ @@5@@."
+    },
+    "17d2a2734ab2967f": {
+      "source": "@@0@@ 的啟動程式讀取並消費返回要求，驗證安裝映像，再依要求停留於更新服務。",
+      "en": "@@0@@ startup reads and consumes the return request, validates the installed image and remains in the update service as requested."
+    },
+    "777b21541af629ca": {
+      "source": "@@0@@ 確認同一目標已在 @@1@@，並核對通訊與映像契約，才開放後續更新。",
+      "en": "The @@0@@ confirms that the same target is in @@1@@ and checks the communication and image contracts before enabling updates."
+    },
+    "60dbc6a1e80d6d09": {
+      "source": "導入位置與平台條件",
+      "en": "Integration points and platform conditions"
+    },
+    "39f9478217a0d8a0": {
+      "source": "@@0@@ 的 @@1@@ 與 @@2@@ 保留所選介面的初始化及前景服務。",
+      "en": "In @@0@@, @@1@@ and @@2@@ retain initialization and foreground services for the selected interface."
+    },
+    "00cfac43b953ddf4": {
+      "source": "各工程的 @@0@@ 定義保留 @@1@@ 與返回要求。@@2@@、@@3@@、@@4@@ 與資料清除範圍須使用同一份契約。",
+      "en": "Each project's @@0@@ defines reserved @@1@@ and return requests. @@2@@, @@3@@, @@4@@ and data-clearing ranges must share that contract."
+    },
+    "752cf766c9a9fc60": {
+      "source": "@@0@@、@@1@@、@@2@@、@@3@@ 的保留位址及啟動 @@4@@ 依工程而異，見[型號與介面流程@@5@@。",
+      "en": "@@0@@, @@1@@, @@2@@ and @@3@@ use project-specific reserved addresses and startup @@4@@ implementations. See [flows by model and interface@@5@@."
+    },
+    "ac94efb8377ef9ff": {
+      "source": "@@0@@／@@1@@ @@2@@ 的控制命令與串列封包分別定義於[封包入口@@3@@。回覆完成的判斷使用所選介面的實作。",
+      "en": "@@0@@/@@1@@ @@2@@ control commands and serial packets have separate definitions in the [packet index@@3@@. Reply completion uses the selected interface implementation."
+    },
+    "e10bd7ee2ddfad50": {
+      "source": "@@0@@／@@1@@／@@2@@ 的回覆失敗、逾時或放棄會取消待執行的返回動作。",
+      "en": "@@0@@/@@1@@/@@2@@ reply failure, expiry or abandonment cancels the pending return action."
+    },
+    "4832c51fd6c769af": {
+      "source": "@@0@@ 的 @@1@@ 是正常重置，未建立 @@2@@ 的停留要求。@@3@@ @@4@@ 也不屬於配對 @@5@@ 的返回流程。",
+      "en": "@@0@@ @@1@@ requests a normal reset without creating an @@2@@ stay request. @@3@@ @@4@@ is also outside the paired @@5@@ return flow."
+    },
+    "918bee58e6083e5d": {
+      "source": "@@0@@ 回覆不明時，@@1@@ 保留原始錯誤並使用有時間上限的唯讀查詢確認狀態，不自動重送 @@2@@ 或擦寫命令。詳[操作與確認條件@@3@@。",
+      "en": "For an unconfirmed @@0@@ reply, the @@1@@ preserves the original error and uses bounded read-only queries to confirm state. It does not automatically resend @@2@@ or erase/program commands. See [operation and confirmation conditions@@3@@."
+    },
+    "1389993f7acfd244": {
+      "source": "[@@0@@ 實作@@1@@ · [@@2@@ 實作@@3@@",
+      "en": "[@@0@@ implementation@@1@@ · [@@2@@ implementation@@3@@"
+    },
+    "96499f76fad11534": {
+      "source": "[共用返回流程@@0@@說明 @@1@@、回覆完成與重置的順序。@@2@@ 使用自己的保留 @@3@@ 與啟動契約。",
+      "en": "The [shared return flow@@0@@ explains @@1@@, reply completion and reset ordering. @@2@@ uses its own reserved @@3@@ and startup contract."
+    },
+    "aa789b46919379a5": {
+      "source": "@@0@@ 的 @@1@@ 持續呼叫所選介面的前景服務。串列工程由 @@2@@ 處理命令及待執行動作。",
+      "en": "The @@0@@'s @@1@@ keeps calling the selected interface's foreground service. Serial projects use @@2@@ for commands and pending actions."
+    },
+    "95fe3cf00a88d82a": {
+      "source": "串列回覆完成後，@@0@@ 呼叫 @@1@@，寫入返回要求並觸發 @@2@@。",
+      "en": "After serial reply completion, @@0@@ calls @@1@@ to write the request and trigger @@2@@."
+    },
+    "191fa64281496e60": {
+      "source": "@@0@@ 讀取返回要求，驗證映像並停留於更新服務。正常啟動及後續交接仍使用 @@1@@ 的 @@2@@／@@3@@ 契約。",
+      "en": "@@0@@ reads the return request, validates the image and remains in the update service. Normal startup and subsequent handoff retain the @@1@@ @@2@@/@@3@@ contract."
+    },
+    "2c585c72eb6f981c": {
+      "source": "保留區為 @@0@@。@@1@@、@@2@@ 與 @@3@@／@@4@@ 初始化均須避開此區。",
+      "en": "The reserved area is @@0@@. @@1@@, @@2@@ and @@3@@/@@4@@ initialization must exclude this area."
+    },
+    "c2e784ea7d6b8be0": {
+      "source": "@@0@@／@@1@@ 的資料介面是 @@2@@，@@3@@ 使用獨立 @@4@@。@@5@@ 使用 @@6@@。",
+      "en": "@@0@@/@@1@@ data uses @@2@@; @@3@@ uses independent @@4@@. @@5@@ uses @@6@@."
+    },
+    "530c4f019603b892": {
+      "source": "@@0@@ 的完整回覆還需要最後 @@1@@／@@2@@ 與預取資料計數，不能以放入傳送暫存器當作完成。",
+      "en": "@@0@@ reply completion also requires final @@1@@/@@2@@ and accounting for prefetched bytes. Loading the transmit register alone is insufficient."
+    },
+    "6d10f29c16d00465": {
+      "source": "回覆失敗、逾時或放棄會取消串列待執行動作。@@0@@ 的 @@1@@ 是獨立正常重置。",
+      "en": "Reply failure, expiry or abandonment cancels the pending serial action. @@0@@ @@1@@ is an independent normal reset."
+    },
+    "538b9a1145c9b2df": {
+      "source": "@@0@@／@@1@@ @@2@@ 保留各自的控制命令與回覆路徑，見[介面流程@@3@@。",
+      "en": "@@0@@/@@1@@ @@2@@ retain their own control commands and reply paths. See the [interface flow@@3@@."
+    },
+    "5cbefeff5cff28d3": {
+      "source": "[@@0@@ 操作與狀態確認@@1@@ · [啟動與移植@@2@@",
+      "en": "[@@0@@ operation and state confirmation@@1@@ · [Startup and porting@@2@@"
+    },
+    "678aa7242ed38508": {
+      "source": "**@@0@@ 返回 @@1@@ 的機制：** [@@2@@@@3@@／[@@4@@@@5@@／[@@6@@@@7@@。",
+      "en": "**@@0@@-to-@@1@@ return mechanism:** [@@2@@@@3@@ / [@@4@@@@5@@ / [@@6@@@@7@@."
     }
   }
 }
