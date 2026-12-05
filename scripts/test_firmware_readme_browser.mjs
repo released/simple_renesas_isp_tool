@@ -95,7 +95,9 @@ try{
     assert.equal(zh.headings,en.headings,name+' headings');assert.deepEqual(zh.tables,en.tables,name+' complete table rows');assert.equal(zh.code,en.code,name+' complete code samples');
   }
   // Exercise the real relative language links in a representative repository.
-  const route='/RL78_F24_ISP_Boot_loader_UART/README.md';
+  const [representative,spec]=Object.entries(catalog.projects)[0];
+  const files=spec.languages||catalog.languages;
+  const route='/'+representative+'/'+files.en;
   await call('Page.navigate',{url:base+route});await wait(()=>evaluate('window.ready===true'),'English entry');
   await evaluate(`document.querySelector('#content p a').click()`);await wait(()=>evaluate('window.ready===true&&document.documentElement.lang==="zh-Hant"'),'Chinese switch');
   await evaluate(`document.querySelectorAll('#content p a')[1].click()`);await wait(()=>evaluate('window.ready===true&&document.documentElement.lang==="en"'),'English switch');
