@@ -18,6 +18,11 @@ export const ra6UartPublicRepositories = Object.freeze({
   boot: 'Sample_Project_RA6M3_ISP_Boot_loader_UART',
   app: 'Sample_Project_RA6M3_ISP_Boot_loader_UART_app',
 });
+export const ra6XmodemPublicRepositories = Object.freeze({
+  transfer: 'Sample_Project_RA6M3_Xmodem_Transfer',
+  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_Xmodem',
+  app: 'Sample_Project_RA6M3_ISP_Boot_loader_Xmodem_app',
+});
 
 // Guide acceptance and GitHub availability are separate, explicit facts.
 export function sampleRepositoryCatalog(profiles) {
@@ -65,7 +70,10 @@ export function sampleRepositoryCatalog(profiles) {
     '| 介面 | Custom Transfer | Boot | App | 工程與接線 |', '| --- | --- | --- | --- | --- |',
     '| UART | ' + ['transfer', 'boot', 'app'].map(role =>
       `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6UartPublicRepositories[role]})`).join(' | ') +
-    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html#upgrade-ra6m3-uart) |', '',
+    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html#upgrade-ra6m3-uart) |',
+    '| Xmodem | ' + ['transfer', 'boot', 'app'].map(role =>
+      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6XmodemPublicRepositories[role]})`).join(' | ') +
+    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/xmodem-device.html#upgrade-ra6m3-xmodem) |', '',
     '<!-- SAMPLE_REPOSITORIES_END -->');
   return rows.join('\n');
 }
