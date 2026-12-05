@@ -12,6 +12,13 @@ assert.equal(scope.schema, 1, 'known public guide scope schema');
 assert.equal(new Set(scope.keys).size, scope.keys.length, 'unique explicitly accepted guide keys');
 export const publicUpgradeKeys = Object.freeze(scope.keys);
 
+// Independently published UART projects; other RA6 interfaces remain separate.
+export const ra6UartPublicRepositories = Object.freeze({
+  transfer: 'Sample_Project_RA6M3_UART_Transfer',
+  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_UART',
+  app: 'Sample_Project_RA6M3_ISP_Boot_loader_UART_app',
+});
+
 // Guide acceptance and GitHub availability are separate, explicit facts.
 export function sampleRepositoryCatalog(profiles) {
   const names = new Set();
@@ -28,7 +35,8 @@ export function sampleRepositoryCatalog(profiles) {
     '### MCU 範例 GitHub 入口', '',
     '依 MCU 與介面選擇獨立的 Custom Transfer、Boot 或 App repository。', '',
     '- [RL78](#sample-repositories-rl78)：[F13](#sample-repositories-f13)／[F24](#sample-repositories-f24)／[G16](#sample-repositories-g16)／[G22](#sample-repositories-g22)',
-    '- [RH850](#sample-repositories-rh850)', '',
+    '- [RH850](#sample-repositories-rh850)',
+    '- [RA6M3](#sample-repositories-ra6)', '',
     '- Custom Transfer 使用自己的燒錄器映像，執行通訊測試。',
     '- Boot 使用燒錄器初次安裝。',
     '- App repository 提供來源碼與配對的更新 BIN。',
@@ -53,7 +61,12 @@ export function sampleRepositoryCatalog(profiles) {
       rows.push('');
     }
   }
-  rows.push('<!-- SAMPLE_REPOSITORIES_END -->');
+  rows.push('<a id="sample-repositories-ra6"></a>', '', '#### RA6M3', '',
+    '| 介面 | Custom Transfer | Boot | App | 工程與接線 |', '| --- | --- | --- | --- | --- |',
+    '| UART | ' + ['transfer', 'boot', 'app'].map(role =>
+      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6UartPublicRepositories[role]})`).join(' | ') +
+    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html#upgrade-ra6m3-uart) |', '',
+    '<!-- SAMPLE_REPOSITORIES_END -->');
   return rows.join('\n');
 }
 
