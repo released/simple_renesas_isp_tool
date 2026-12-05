@@ -22,6 +22,20 @@
 指南核准與 MCU 專案發布各自驗證。
 這份文件範圍不新增韌體 repository、不放行共用串列 runtime，也不代替各範例對應映像的實板依據。
 
+### 已驗證共用檔案的指定維護
+
+- 已完成實板驗證的 RL78／RH850 串列共用副本，依明列的檔案範圍維護。
+- `scripts/github_repository.json` 的 `shared_firmware_paths` 是 Tool 入口的逐檔允許清單。
+- 每個共用檔案也須列在 `allowed_paths`，並通過發布分類器。
+- 使用 `-ScopeFile` 限定本次提交，其他本機變更保留原狀。
+- PC 映像檢查所需的 RA6M3 映像契約與分區標頭獨立列入。
+- 上述兩份標頭不包含 RA6M3 driver、Flash、startup 或 runtime 實作。
+- 未列入的韌體、尚未驗證的實作與工程紀錄繼續保留本機。
+- 這項維護不新增 MCU repository，也不擴大整批韌體 repository 的範圍。
+
+`scripts/test_tool_publication_scope.ps1` 檢查允許清單與未知韌體的拒絕條件。
+分類檢查不代替實板驗證。
+
 ### MCU 韌體與整批交付
 
 未經實板驗證的 MCU 韌體相關內容一律暫不公開，不限 MCU、角色、repository 或目錄。
@@ -77,7 +91,8 @@ F24 device App 根目錄的 `boot_app.hex` 保留作 Boot／App 合併初裝，�
 二十四個 DefaultBuild 韌體交付檔及 Tool EXE 取自 `scripts/github_publish_catalog.ps1`；入口依選取項目核對固定範圍；F13／F24 I2C 擴充見下節。
 Tool firmware 只選取 F24 Bridge Boot／App、`f24_board`、`f24_bridge_common` 及列出的 Host 共用檔。
 另納入 RH850 CAN 共用 driver mirror、CAN 專用文件與明列的 CAN 建置／同步入口。
-其餘韌體目錄、串列 MCU 文件／腳本／測試保留在本機，不以 RH850 名稱整批放行。
+未明列的韌體目錄與專用支援檔案保留在本機，不以 MCU 名稱整批放行。
+已驗證串列共用檔案的指定維護範圍見前節。
 檔名分類只用於界定候選範圍，實際發布仍需對應版本的實板依據及完整檔案清單確認。
 工程交接、檢查清單及產生式驗證資料保留在本機；忽略規則與逐檔發布清單共同限定交付範圍。
 這個入口不重新編譯、不調整版號，也不納入 web repository。
