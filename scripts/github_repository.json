@@ -243,5 +243,8 @@
     "firmware/common/isp_small/post_build.ps1",
     "firmware/common/rl78_serial_scfg/validate_scfg.ps1",
     "firmware/common/uart0_reset_console.inc"
-  ]
+  ],
+  "reviewed_content_sha256": {
+    "docs/i18n/firmware_readme_zh_tw.json": "f56861c77938eeb3e29502a3cf150cc683b147a1055ac5990c9ed9771a9aed62"
+  }
 }

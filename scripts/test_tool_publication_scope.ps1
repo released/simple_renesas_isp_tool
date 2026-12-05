@@ -31,4 +31,20 @@ foreach($path in @('docs/ARCHITECTURE_V2.md','docs/internal/private.json',
     if($path -cin $config.allowed_paths){throw ('Local-only content entered the pinned scope: '+$path)}
     $checks++
 }
+$catalog='docs/i18n/firmware_readme_zh_tw.json'
+$expected=$config.reviewed_content_sha256.$catalog
+$accepted=(Invoke-PublishGit $root @('show',('HEAD:'+$catalog))).Text
+Assert-PublishReviewedText $catalog $accepted $expected
+$checks++
+Assert-PublishReviewedText $catalog ($accepted.Replace("`n","`r`n")+"`r`n") $expected
+$checks++
+foreach($text in @(($accepted+"`nUnreviewed content"),
+    ([IO.File]::ReadAllText((Join-Path $root $catalog))))) {
+    if ((Get-PublishReviewedTextHash $text) -ceq $expected) { continue }
+    $rejected=$false
+    try { Assert-PublishReviewedText $catalog $text $expected }
+    catch { $rejected=$_.Exception.Message.StartsWith('Reviewed publication content changed:') }
+    if(!$rejected){throw 'Unreviewed mixed catalog was not rejected.'}
+    $checks++
+}
 Write-Output ('PASS '+$checks+' Tool publication scope checks; no Git writes, device access or fixture outputs.')

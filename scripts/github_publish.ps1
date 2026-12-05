@@ -42,6 +42,13 @@ try {
             if ($relative -notin $config.allowed_paths) { throw 'Requested path is outside the pinned Tool publication scope.' }
         }
     } else { $target.ScopePaths=@($config.allowed_paths) }
+    foreach ($binding in $config.reviewed_content_sha256.PSObject.Properties) {
+        if ($binding.Name -cnotin $config.allowed_paths) { throw 'Reviewed content binding is outside the pinned publication scope.' }
+        if ($binding.Name -cin $target.ScopePaths) {
+            $full=Assert-PublishPath $root $binding.Name
+            Assert-PublishReviewedText $binding.Name ([IO.File]::ReadAllText($full)) $binding.Value
+        }
+    }
     $plan=New-PublishPlan $target -LocalOnly:$CheckLocal
     Show-PublishPlan $plan
     if ($DryRun -or $CheckLocal) { exit 0 }

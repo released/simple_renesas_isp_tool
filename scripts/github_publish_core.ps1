@@ -13,6 +13,19 @@ function Test-PublishHostWithheld($Target,[string]$Path) {
     return !($Target.ContainsKey('ReviewedFirmwarePaths') -and
         $Path -cin $Target.ReviewedFirmwarePaths)
 }
+function Get-PublishReviewedTextHash([string]$Text) {
+    # Ignore checkout newline conversion, retaining all substantive content.
+    $normalized=$Text.Replace("`r`n","`n").Replace("`r","`n").TrimEnd([char[]]"`n")
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($normalized))).Replace('-','').ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+function Assert-PublishReviewedText([string]$Path,[string]$Text,[string]$Expected) {
+    if ($Expected -cnotmatch '^[0-9a-f]{64}$') { throw ('Invalid reviewed content binding: '+$Path) }
+    if ((Get-PublishReviewedTextHash $Text) -cne $Expected) {
+        throw ('Reviewed publication content changed: '+$Path+'. Retain local material and review the intended public projection before updating its binding.')
+    }
+}
 # Project-local Git publication. No build, device access or repository creation.
 function Test-PublishConfirmation([string]$Answer) {
     return $Answer -ceq 'PUSH'

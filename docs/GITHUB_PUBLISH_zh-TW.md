@@ -31,6 +31,9 @@
 - PC 映像檢查所需的 RA6M3 映像契約與分區標頭獨立列入。
 - 上述兩份標頭不包含 RA6M3 driver、Flash、startup 或 runtime 實作。
 - 未列入的韌體、尚未驗證的實作與工程紀錄繼續保留本機。
+- 混合範例字典的公開內容另以 `reviewed_content_sha256` 綁定。
+- 本機字典若包含尚未發布的範例，需保留本機版本，改以已審核的公開內容發布。
+- 內容與雜湊不符時，入口會在預覽與提交前停止。
 - 這項維護不新增 MCU repository，也不擴大整批韌體 repository 的範圍。
 
 `scripts/test_tool_publication_scope.ps1` 檢查允許清單與未知韌體的拒絕條件。
