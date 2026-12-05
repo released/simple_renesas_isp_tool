@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {verifyDeviceUpgradePaths} from './verify_device_upgrade_paths.mjs';
 import {verifyReaderJourneys} from './verify_guide_reader_journeys.mjs';
 import {verifyGuideCopy} from './verify_guide_copy.mjs';
+import {verifyBootFlashUsage} from './verify_boot_flash_usage.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replaceAll('\r\n','\n'));
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -19,6 +20,7 @@ export function withoutCanonicalWiring(text,source){
   return text.replace(pattern,'');
 }
 export async function verifyBootloaderParity(web){
+  await verifyBootFlashUsage(tool,web);
   await verifyGuideCopy(web);
   await verifyReaderJourneys(web);
   await verifyDeviceUpgradePaths(web);

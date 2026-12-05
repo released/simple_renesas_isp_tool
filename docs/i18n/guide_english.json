@@ -23593,6 +23593,62 @@
     "8cafcb1a2d88eb9f": {
       "source": "@@0@@ 初始化避開交接區。@@1@@讀取 @@2@@，初始化周邊後驗證映像。",
       "en": "Keep the handoff area outside @@0@@ initialization.@@1@@Read the @@2@@, initialize peripherals and validate the image."
+    },
+    "8cf3fe1f4a21f5d9": {
+      "source": "@@0@@ @@1@@ 保留與實際用量",
+      "en": "@@0@@ @@1@@ usage"
+    },
+    "d7509f663cc07ad2": {
+      "source": "數值取自各工程的 @@0@@ @@1@@ @@2@@ 或 @@3@@ @@4@@ 載入區段。",
+      "en": "Figures come from each project's @@0@@ @@1@@ @@2@@ or @@3@@ @@4@@ load sections."
+    },
+    "90f52f9ddcc73981": {
+      "source": "位址占用從 @@0@@ 起點計至最後使用位址，包含間隙與對齊。",
+      "en": "Address span includes gaps and alignment from @@0@@ start to its final used address."
+    },
+    "c3e28adadf91c666": {
+      "source": "尾端連續餘裕為保留空間減去位址占用。",
+      "en": "Contiguous tail is reserved space minus address span."
+    },
+    "9ab750c1ec7272e3": {
+      "source": "@@0@@ 執行程式的 @@1@@ 初始化資料計入用量，@@2@@ 與 @@3@@ 外的 @@4@@／@@5@@ 區域不計入。",
+      "en": "@@1@@ initializers for @@0@@ execution are included. @@2@@ and @@4@@ / @@5@@ regions outside @@3@@ are excluded."
+    },
+    "10f079c9b3953188": {
+      "source": "@@0@@ 文字檔長度與補滿分區的填充 @@1@@ 不代表程式用量。",
+      "en": "@@0@@ text length and partition-filling @@1@@ do not represent code usage."
+    },
+    "66f477d39df8fa4c": {
+      "source": "編譯器與建置選項會影響數值，原有工程的容量保護條件仍適用。",
+      "en": "Compiler and build options can change these figures. Existing project budget guards still apply."
+    },
+    "4b2f0a2cbd9e2b49": {
+      "source": "單位：@@0@@。[建置來源識別@@1@@。",
+      "en": "Unit: @@0@@. [Build-source identities@@1@@."
+    },
+    "05808665e8983059": {
+      "source": "@@0@@ 保留",
+      "en": "@@0@@ reserve"
+    },
+    "ee824811c26d662e": {
+      "source": "區段合計",
+      "en": "Allocated sections"
+    },
+    "bc4cf5c42e4e1754": {
+      "source": "位址占用",
+      "en": "Address span"
+    },
+    "cd742e3fc45c9f01": {
+      "source": "尾端連續餘裕",
+      "en": "Contiguous tail"
+    },
+    "41b82502d8270a07": {
+      "source": "@@0@@ @@1@@ 用量",
+      "en": "@@0@@ @@1@@ usage"
+    },
+    "5a7505f74d1d14b6": {
+      "source": "區段合計：@@0@@ @@1@@@@2@@位址占用：@@3@@／@@4@@ @@5@@@@6@@尾端連續餘裕：@@7@@ @@8@@@@9@@[計算方式@@10@@",
+      "en": "Allocated sections: @@0@@ @@1@@@@2@@Address span: @@3@@ / @@4@@ @@5@@@@6@@Contiguous tail: @@7@@ @@8@@@@9@@[Calculation basis@@10@@"
     }
   }
 }

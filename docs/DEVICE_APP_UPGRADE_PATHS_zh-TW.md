@@ -41,6 +41,7 @@
 | --- | --- |
 | Device／target | R5F10BMG／`0xF13B` |
 | Boot 工程 | `RL78_F13_Boot_loader_CAN` |
+| Boot Flash 用量 | 區段合計：`7,310` bytes<br>位址占用：`7,386`／`8,192` bytes<br>尾端連續餘裕：`806` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F13_Boot_loader_CAN_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F13_Boot_loader_CAN_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -67,6 +68,7 @@
 | --- | --- |
 | Device／target | R5F10BMG／`0xF13B` |
 | Boot 工程 | `RL78_F13_ISP_Boot_loader_UART` |
+| Boot Flash 用量 | 區段合計：`6,761` bytes<br>位址占用：`6,836`／`8,192` bytes<br>尾端連續餘裕：`1,356` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F13_ISP_Boot_loader_UART_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F13_ISP_Boot_loader_UART_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -93,6 +95,7 @@
 | --- | --- |
 | Device／target | R5F10BMG／`0xF13B` |
 | Boot 工程 | `RL78_F13_ISP_Boot_loader_I2C` |
+| Boot Flash 用量 | 區段合計：`7,146` bytes<br>位址占用：`7,222`／`8,192` bytes<br>尾端連續餘裕：`970` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F13_ISP_Boot_loader_I2C_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F13_ISP_Boot_loader_I2C_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -119,6 +122,7 @@
 | --- | --- |
 | Device／target | R5F10BMG／`0xF13B` |
 | Boot 工程 | `RL78_F13_ISP_Boot_loader_Xmodem` |
+| Boot Flash 用量 | 區段合計：`7,257` bytes<br>位址占用：`7,332`／`8,192` bytes<br>尾端連續餘裕：`860` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F13_ISP_Boot_loader_Xmodem_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F13_ISP_Boot_loader_Xmodem_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -145,6 +149,7 @@
 | --- | --- |
 | Device／target | R7F124FPJ5xFB／`0xF24B` |
 | Boot 工程 | `RL78_F24_Boot_loader_CAN` |
+| Boot Flash 用量 | 區段合計：`7,609` bytes<br>位址占用：`7,674`／`8,192` bytes<br>尾端連續餘裕：`518` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F24_Boot_loader_CAN_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F24_Boot_loader_CAN_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -171,6 +176,7 @@
 | --- | --- |
 | Device／target | R7F124FPJ5xFB／`0xF24B` |
 | Boot 工程 | `RL78_F24_Boot_loader_CAN_FD` |
+| Boot Flash 用量 | 區段合計：`7,570` bytes<br>位址占用：`7,636`／`8,192` bytes<br>尾端連續餘裕：`556` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F24_Boot_loader_CAN_FD_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F24_Boot_loader_CAN_FD_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -197,6 +203,7 @@
 | --- | --- |
 | Device／target | R7F124FPJ5xFB／`0xF24B` |
 | Boot 工程 | `RL78_F24_ISP_Boot_loader_UART` |
+| Boot Flash 用量 | 區段合計：`7,051` bytes<br>位址占用：`7,116`／`8,192` bytes<br>尾端連續餘裕：`1,076` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F24_ISP_Boot_loader_UART_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F24_ISP_Boot_loader_UART_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -223,6 +230,7 @@
 | --- | --- |
 | Device／target | R7F124FPJ5xFB／`0xF24B` |
 | Boot 工程 | `RL78_F24_ISP_Boot_loader_I2C` |
+| Boot Flash 用量 | 區段合計：`7,459` bytes<br>位址占用：`7,524`／`8,192` bytes<br>尾端連續餘裕：`668` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F24_ISP_Boot_loader_I2C_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F24_ISP_Boot_loader_I2C_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -249,6 +257,7 @@
 | --- | --- |
 | Device／target | R7F124FPJ5xFB／`0xF24B` |
 | Boot 工程 | `RL78_F24_ISP_Boot_loader_Xmodem` |
+| Boot Flash 用量 | 區段合計：`7,547` bytes<br>位址占用：`7,612`／`8,192` bytes<br>尾端連續餘裕：`580` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_F24_ISP_Boot_loader_Xmodem_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_F24_ISP_Boot_loader_Xmodem_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -275,6 +284,7 @@
 | --- | --- |
 | Device／target | R5F121BCAFP／`0x016B` |
 | Boot 工程 | `RL78_G16_ISP_Boot_loader_UART` |
+| Boot Flash 用量 | 區段合計：`6,854` bytes<br>位址占用：`6,918`／`8,192` bytes<br>尾端連續餘裕：`1,274` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_G16_ISP_Boot_loader_UART_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_G16_ISP_Boot_loader_UART_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -304,6 +314,7 @@
 | --- | --- |
 | Device／target | R5F121BCAFP／`0x016B` |
 | Boot 工程 | `RL78_G16_ISP_Boot_loader_I2C` |
+| Boot Flash 用量 | 區段合計：`6,530` bytes<br>位址占用：`6,594`／`8,192` bytes<br>尾端連續餘裕：`1,598` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_G16_ISP_Boot_loader_I2C_app` |
 | CC-RL option bytes | User `EEF7F9`／OCD `85`<br>停用 WDT，G16 OCD 低 7 位固定為 `0000101` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
@@ -331,6 +342,7 @@
 | --- | --- |
 | Device／target | R5F121BCAFP／`0x016B` |
 | Boot 工程 | `RL78_G16_ISP_Boot_loader_Xmodem` |
+| Boot Flash 用量 | 區段合計：`7,342` bytes<br>位址占用：`7,406`／`8,192` bytes<br>尾端連續餘裕：`786` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_G16_ISP_Boot_loader_Xmodem_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_G16_ISP_Boot_loader_Xmodem_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -360,6 +372,7 @@
 | --- | --- |
 | Device／target | R7F102GGE2DFB／`0x022B` |
 | Boot 工程 | `RL78_G22_ISP_Boot_loader_UART` |
+| Boot Flash 用量 | 區段合計：`7,203` bytes<br>位址占用：`7,267`／`8,192` bytes<br>尾端連續餘裕：`925` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_G22_ISP_Boot_loader_UART_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_G22_ISP_Boot_loader_UART_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -386,6 +399,7 @@
 | --- | --- |
 | Device／target | R7F102GGE2DFB／`0x022B` |
 | Boot 工程 | [`RL78_G22_ISP_Boot_loader_I2C`](https://github.com/released/RL78_G22_ISP_Boot_loader_I2C) |
+| Boot Flash 用量 | 區段合計：`6,885` bytes<br>位址占用：`6,949`／`8,192` bytes<br>尾端連續餘裕：`1,243` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | [`RL78_G22_ISP_Boot_loader_I2C_app`](https://github.com/released/RL78_G22_ISP_Boot_loader_I2C_app) |
 | Transfer 工程 | [`RL78_G22_I2C_Slave_Transfer`](https://github.com/released/RL78_G22_I2C_Slave_Transfer)，用於 PING／ECHO／計數器測試 |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
@@ -413,6 +427,7 @@
 | --- | --- |
 | Device／target | R7F102GGE2DFB／`0x022B` |
 | Boot 工程 | `RL78_G22_ISP_Boot_loader_Xmodem` |
+| Boot Flash 用量 | 區段合計：`7,602` bytes<br>位址占用：`7,667`／`8,192` bytes<br>尾端連續餘裕：`525` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `RL78_G22_ISP_Boot_loader_Xmodem_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_1FFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/RL78_G22_ISP_Boot_loader_Xmodem_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -439,6 +454,7 @@
 | --- | --- |
 | Device／target | R7F701684／`0x8501` |
 | Boot 工程 | `Sample_Project_RH850_S1_Boot_loader_CAN` |
+| Boot Flash 用量 | 區段合計：`46,724` bytes<br>位址占用：`48,272`／`65,536` bytes<br>尾端連續餘裕：`17,264` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `Sample_Project_RH850_S1_Boot_loader_CAN_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_FFFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/Sample_Project_RH850_S1_Boot_loader_CAN_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -465,6 +481,7 @@
 | --- | --- |
 | Device／target | R7F701684／`0x8501` |
 | Boot 工程 | `Sample_Project_RH850_S1_Boot_loader_CAN_FD` |
+| Boot Flash 用量 | 區段合計：`46,704` bytes<br>位址占用：`48,252`／`65,536` bytes<br>尾端連續餘裕：`17,284` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | `Sample_Project_RH850_S1_Boot_loader_CAN_FD_app` |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_FFFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
 | Tool 更新檔 | App 工程的 `DefaultBuild/Sample_Project_RH850_S1_Boot_loader_CAN_FD_app_update.bin`<br>HEX、boot_app 合併檔與 Transfer HEX 不放入 App 更新欄 |
@@ -491,6 +508,7 @@
 | --- | --- |
 | Device／target | R7F701684／`0x8501` |
 | Boot 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_UART`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_UART) |
+| Boot Flash 用量 | 區段合計：`32,042` bytes<br>位址占用：`33,592`／`65,536` bytes<br>尾端連續餘裕：`31,944` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_UART_app`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_UART_app) |
 | Standalone Transfer | [`Sample_Project_RH850_S1_UART_Transfer`](https://github.com/released/Sample_Project_RH850_S1_UART_Transfer)<br>使用自己的 HEX，PING／ECHO／counter 測試不載入 App BIN、不擦寫 Flash |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_FFFF.hex`，以 programmer 安裝<br>MCU 與映像角色須相符 |
@@ -520,6 +538,7 @@
 | --- | --- |
 | Device／target | R7F701684／`0x8501` |
 | Boot 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_I2C`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C) |
+| Boot Flash 用量 | 區段合計：`33,670` bytes<br>位址占用：`35,220`／`65,536` bytes<br>尾端連續餘裕：`30,316` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app) |
 | Transfer 工程 | [`Sample_Project_RH850_S1_I2C_Slave_Transfer`](https://github.com/released/Sample_Project_RH850_S1_I2C_Slave_Transfer)，使用自己的 HEX 執行 PING／ECHO／計數器測試 |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_FFFF.hex`，由 programmer 安裝<br>確認 MCU 與擦除範圍 |
@@ -549,6 +568,7 @@
 | --- | --- |
 | Device／target | R7F701684／`0x8501` |
 | Boot 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem) |
+| Boot Flash 用量 | 區段合計：`33,002` bytes<br>位址占用：`34,552`／`65,536` bytes<br>尾端連續餘裕：`30,984` bytes<br>[計算方式](architecture.html#boot-flash-usage) |
 | App 工程 | [`Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem_app`](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem_app) |
 | Standalone Transfer | [`Sample_Project_RH850_S1_Xmodem_Transfer`](https://github.com/released/Sample_Project_RH850_S1_Xmodem_Transfer)<br>使用自己的 HEX，RAM 串流測試不載入 App BIN、不擦寫 Flash |
 | 初次安裝 | Boot 工程的 `DefaultBuild/boot0000_FFFF.hex`，以 programmer 安裝<br>MCU 與映像角色須相符 |

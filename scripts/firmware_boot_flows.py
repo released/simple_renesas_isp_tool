@@ -1,6 +1,7 @@
 """Reviewed role/Boot-flow links and platform-specific documentation profiles."""
 import json
 from pathlib import Path
+from boot_flash_usage import section as boot_flash_section
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,7 +60,7 @@ def section(platform, english=False):
                      " | ".join(pair[language] for pair in values) + " |")
     lines += ["", ("Source entry: each project's `custom_func.c` (`src/custom_func.c` on RA6M3), startup adapter and local handoff/Flash modules. Transfer never enters this Boot/App path." if english else
                   "原始碼入口為各工程的 `custom_func.c`（RA6M3 為 `src/custom_func.c`）、啟動 adapter 與本機 handoff／Flash 模組。Transfer 不進入這條 Boot／App 交接路徑。"), ""]
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n" + boot_flash_section(platform, english)
 
 
 def readme_entry(name, english=False):
