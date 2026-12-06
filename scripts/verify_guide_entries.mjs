@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {entryCatalog,guidePlatforms,rootPlatformRows,rootPurposeTable,taskTable,taskDestination,platformMatrix,platformShortcuts,deviceLinks,wiringLinks} from './guide_entry_content.mjs';
+import {verifyBootPartitionGuides} from './verify_boot_partition_guide.mjs';
 const read=path=>readFile(path,'utf8').then(s=>s.replace(/\r\n/g,'\n'));
 export function checkRootEntries(source){
   for(const row of rootPlatformRows())assert.ok(source.includes(row),'Equal platform coverage in the root entry');
@@ -40,6 +41,7 @@ export async function verifyGuideEntries(web){
   const ra=await read(join(web,'slide_boot_loader_for_RA6/index.md'));
   assert.match(ra,/\| CAN \| 此套 RA6M3 工程未提供/);
   assert.match(ra,/\| CAN FD \| 此套 RA6M3 工程未提供/);
+  await verifyBootPartitionGuides(web);
   console.log('PASS equal MCU guide coverage, '+targets+' real topic destinations, bilingual chapters and RA6 support limits');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await verifyGuideEntries(resolve(process.argv[2]));

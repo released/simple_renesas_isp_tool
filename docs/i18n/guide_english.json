@@ -25117,6 +25117,586 @@
     "d2b82a7fb8ee5040": {
       "source": "依下表 @@0@@／@@1@@ 接線完成資料 @@2@@ 接線，再執行 [@@3@@ + @@4@@ @@5@@@@6@@。@@7@@ 使用同一個 **@@8@@ / @@9@@** @@10@@，不另開 @@11@@。",
       "en": "Follow the @@0@@/@@1@@ wiring entries below for the data @@2@@, then run [@@3@@ + @@4@@ @@5@@@@6@@. @@7@@ uses the same **@@8@@ / @@9@@** @@10@@ without opening another @@11@@."
+    },
+    "06d822853d2c2b23": {
+      "source": "調整 @@0@@ @@1@@ 分區",
+      "en": "Resize the @@0@@ @@1@@ partition"
+    },
+    "a63b3b92dbe72b02": {
+      "source": "@@0@@ 預留量是分區上限，實際占用量由 @@1@@ @@2@@ 決定。變更分區會同時影響 @@3@@ 起點、向量轉送、@@4@@、擦寫保護與映像封裝，不能只改一個長度。",
+      "en": "@@0@@ reservation is a partition limit; actual usage comes from the @@1@@ @@2@@. A partition change affects the @@3@@ start, vector dispatch, @@4@@, erase/write protection and image packaging together. Changing a length alone is insufficient."
+    },
+    "cfdf91f49613bbe0": {
+      "source": "以下主範例使用 @@0@@ @@1@@ @@2@@／@@3@@：現行 @@4@@ @@5@@，改為 @@6@@／@@7@@ @@8@@。",
+      "en": "The main example uses @@0@@ @@1@@ @@2@@/@@3@@, moving from the current @@4@@ @@5@@ to @@6@@/@@7@@ @@8@@."
+    },
+    "2f61c4df715a65db": {
+      "source": "兩個新分區是移植設計範例，尚未代表已通過編譯或實板驗證。",
+      "en": "These two partitions are porting designs. They do not establish successful compilation or board acceptance."
+    },
+    "ce693f714be402c0": {
+      "source": "@@0@@／@@1@@／@@2@@ 使用相同檢查流程，容量依實際型號計算。",
+      "en": "@@0@@/@@1@@/@@2@@ use the same checking process, with capacity calculated for the actual part."
+    },
+    "8d891bdd16da4cf3": {
+      "source": "@@0@@ 範例的固定分區、手動 @@1@@ 與校驗流程有自己的設定，不直接套用本節 @@2@@ @@3@@ 工程的檔名或數值。",
+      "en": "@@0@@ examples own their fixed partitions, manual @@1@@ and checksum flows. Their filenames and values differ from the @@2@@ @@3@@ projects in this section."
+    },
+    "add419a080f2ebda": {
+      "source": "檔案與設定位置",
+      "en": "Files and configuration"
+    },
+    "c4d5b1098a809911": {
+      "source": "路徑相對於所選 @@0@@ 與其 @@1@@ 工程。每個介面的 @@2@@／@@3@@ 都要保持一致，各自生成自己的產物。",
+      "en": "Paths are relative to the selected @@0@@ and its @@1@@ project. Each interface keeps its @@2@@/@@3@@ pair consistent and generates its own outputs."
+    },
+    "a7859c0a3a709bd8": {
+      "source": "調整內容",
+      "en": "Required changes"
+    },
+    "3a6b2d10d01d8af0": {
+      "source": "@@0@@、@@1@@、@@2@@@@3@@實體 @@4@@ 與 @@5@@ @@6@@ 依 @@7@@ 保持正確",
+      "en": "@@0@@, @@1@@, @@2@@@@3@@Keep the physical @@4@@ and @@5@@ @@6@@ correct for the @@7@@"
+    },
+    "f3455daa3e4244c5": {
+      "source": "@@0@@／@@1@@／@@2@@ 配對",
+      "en": "@@0@@/@@1@@/@@2@@ pairs"
+    },
+    "b6a64498b2931f34": {
+      "source": "現行固定 @@0@@ 的 @@1@@ @@2@@ 檢查@@3@@@@4@@ 的 @@5@@ @@6@@ 基底及各 @@7@@ @@8@@ 比較位址",
+      "en": "Current @@1@@ @@2@@ check fixing the start at @@0@@@@3@@@@5@@ @@6@@ base and @@7@@ @@8@@ comparison addresses in the @@4@@"
+    },
+    "8203afa433bd40b0": {
+      "source": "程式區由 @@0@@ 起點加 @@1@@ 開始@@2@@同步 @@3@@ 分割輸出範圍",
+      "en": "Code starts at @@0@@ base plus @@1@@@@2@@Update the split @@3@@ output range"
+    },
+    "b5487d8a5ab5d68e": {
+      "source": "@@0@@、@@1@@ 及 @@2@@ @@3@@ @@4@@",
+      "en": "@@0@@, @@1@@ and @@2@@ @@3@@ @@4@@"
+    },
+    "5f71ce9943872b98": {
+      "source": "產生檔",
+      "en": "Generated files"
+    },
+    "70a2f7f02cf55476": {
+      "source": "由設定重新生成@@0@@不手動修改後等待下一次 @@1@@ 覆寫",
+      "en": "Regenerate from configuration@@0@@Do not hand-edit files overwritten by the next @@1@@"
+    },
+    "a195521ecf0a5be8": {
+      "source": "輸入 @@0@@／輸出名稱、容量、@@1@@ 保護路徑與 @@2@@@@3@@不得將舊 @@4@@ @@5@@ 改 @@6@@ 後當成新分區映像",
+      "en": "Input @@0@@/output names, capacity, @@1@@ preservation paths and @@2@@@@3@@@@4@@lying @@6@@ to an old App @@5@@ does not create an image for the new partition"
+    },
+    "4a438238e7c453d9": {
+      "source": "新 @@0@@ 上限及至少 @@1@@ @@2@@@@3@@維持 @@4@@／@@5@@ 與封裝檢查",
+      "en": "New @@0@@ limit with at least @@1@@ @@2@@@@3@@Keep @@4@@/@@5@@ and packaging checks"
+    },
+    "2534b07b04622b61": {
+      "source": "核對 @@0@@／@@1@@ 來源@@2@@保留本 @@3@@ 的 @@4@@、擦除單位及尾端保護",
+      "en": "Check the sources of @@0@@/@@1@@@@2@@Retain the @@3@@'s @@4@@, erase unit and protected tail"
+    },
+    "c430859cfc4e5572": {
+      "source": "@@0@@ 配對",
+      "en": "@@0@@ pairs"
+    },
+    "5a6eaf52a2fe8fd6": {
+      "source": "@@0@@ 使用這組 @@1@@ 產生 @@2@@／@@3@@／映像@@4@@同步固定 @@5@@ @@6@@、@@7@@ 與輸出範圍",
+      "en": "These @@0@@ @@1@@s generate @@2@@/@@3@@/images@@4@@Update the fixed @@5@@ @@6@@, @@7@@ and output ranges"
+    },
+    "36b1d6514f06fa4c": {
+      "source": "核對 @@0@@ @@1@@ 是否仍被辨識@@2@@@@3@@ 與 @@4@@ @@5@@ 必須採相同分區",
+      "en": "Check that the @@0@@ @@1@@ remains recognized@@2@@@@3@@ and @@4@@ @@5@@ must use the same partition"
+    },
+    "6fad00f062d46096": {
+      "source": "@@0@@／@@1@@ @@2@@、@@3@@ @@4@@ 的同名工具內容可能與 @@5@@ 工程不同。以所選 @@6@@ 的 @@7@@ 命令確認 @@8@@，不跨工程套用生成檔。",
+      "en": "@@0@@/@@1@@ @@2@@ and @@3@@ @@4@@ tools with the same names may differ from the @@5@@ projects. Follow the selected @@6@@ @@7@@ commands to the @@8@@ rather than sharing generated files across projects."
+    },
+    "a9909781f56a6e14": {
+      "source": "兩種分區範例",
+      "en": "Two partition examples"
+    },
+    "a2ede02a2cd25125": {
+      "source": "@@0@@ 此例為 @@1@@ @@2@@ @@3@@，保護最後完整 @@4@@ @@5@@ @@6@@：@@7@@。@@8@@ 容量為保護區起點減去 @@9@@ 起點，包含向量、@@10@@、程式、填充與最後四個 @@11@@ @@12@@。",
+      "en": "This @@0@@ has @@1@@ @@2@@ @@3@@ and preserves the final complete @@4@@ @@5@@ @@6@@, @@7@@. @@8@@ capacity is the protected-region start minus the @@9@@ start, including vectors, @@10@@, code, padding and the final four @@11@@ @@12@@."
+    },
+    "b1c35d4a3a194750": {
+      "source": "@@0@@ 範圍",
+      "en": "@@0@@ range"
+    },
+    "347a4497e1ba6c25": {
+      "source": "@@0@@ 起點／@@1@@",
+      "en": "@@0@@ start/@@1@@"
+    },
+    "632d069d89f42c1a": {
+      "source": "@@0@@／程式區起點",
+      "en": "@@0@@/code start"
+    },
+    "41197019380f4fc7": {
+      "source": "@@0@@ 最高使用位址 @@1@@",
+      "en": "@@0@@ high-address @@1@@"
+    },
+    "eef180fc994b641c": {
+      "source": "@@0@@，保留 @@1@@ @@2@@",
+      "en": "@@0@@, @@1@@ @@2@@ spare"
+    },
+    "74983bb0a7137807": {
+      "source": "建議安裝 @@0@@ 範圍名稱",
+      "en": "Suggested installation @@0@@ range name"
+    },
+    "09a7c4aec7d8f29f": {
+      "source": "@@0@@ @@1@@ 的 @@2@@ 修改範例：",
+      "en": "@@0@@ @@1@@ @@2@@ example:"
+    },
+    "14adae0c605b929c": {
+      "source": "@@0@@ 的 @@1@@ 仍為 @@2@@。@@3@@ 的 @@4@@ 與 @@5@@ 尾端保護量是不同概念，不能把兩者混用。",
+      "en": "@@0@@ @@1@@ remains @@2@@. The @@3@@ @@4@@ and the @@5@@ protected-tail size represent different regions."
+    },
+    "b77374e2fa2848cf": {
+      "source": "現行 @@0@@ 範例",
+      "en": "Current @@0@@ example"
+    },
+    "95a53aa9b28fc4f5": {
+      "source": "@@0@@ @@1@@／尾端保護",
+      "en": "@@0@@ @@1@@/protected tail"
+    },
+    "e454c2538292d4d5": {
+      "source": "@@0@@ @@1@@ 的 @@2@@ 容量",
+      "en": "@@2@@ capacity with @@0@@ @@1@@"
+    },
+    "1c86d328a464889a": {
+      "source": "無有效 @@0@@ 空間，不適用",
+      "en": "No valid @@0@@ space; not applicable"
+    },
+    "53fc427c282e6217": {
+      "source": "表格只是區域算術，不保證目前 @@0@@／@@1@@ 可以放入新容量。@@2@@ 若需要第二個有效範例，可使用 @@3@@ @@4@@：@@5@@ 起點 @@6@@、容量 @@7@@／@@8@@ @@9@@，@@10@@ @@11@@、程式 @@12@@。",
+      "en": "This table is partition arithmetic, not a guarantee that the current @@0@@/@@1@@ fits. For a second valid @@2@@ layout, a @@3@@ @@4@@ gives @@5@@ start @@6@@, capacity @@7@@/@@8@@ @@9@@, @@10@@ @@11@@ and code @@12@@."
+    },
+    "186dc71ff34c2ea0": {
+      "source": "@@0@@ 修改、重建與安裝流程",
+      "en": "@@0@@ changes, rebuild and installation"
+    },
+    "09351a704bf6fec2": {
+      "source": "保留原配對與恢復映像。由同一 @@0@@／介面建立移植配對，確認新的 @@1@@ 完整容量足夠，@@2@@ 實際占用另保留至少 @@3@@ @@4@@。",
+      "en": "Preserve the original pair and recovery image. Create a porting pair for the same @@0@@/interface. Confirm the complete @@1@@ fits and actual @@2@@ usage leaves at least @@3@@ @@4@@ spare."
+    },
+    "05154fdbe4d32bcb": {
+      "source": "同步兩邊的三個分區巨集。維持 @@0@@ 的完整 @@1@@ @@2@@、@@3@@ 的程式起點及 @@4@@ 的尾端完整 @@5@@ @@6@@。",
+      "en": "Synchronize the three partition macros in both projects. Keep the complete @@1@@ @@2@@ at @@0@@, code at @@3@@ and the @@4@@'s complete protected-tail @@5@@ @@6@@."
+    },
+    "edb8a7c3632ce5ef": {
+      "source": "更新 @@0@@ 產生器中固定 @@1@@ 在 @@2@@ 的限制，使其驗證選定的新分區。同步 @@3@@ 的所有絕對比較位址，不直接刪除檢查。例：@@4@@ @@5@@ 的 @@6@@ 隨兩個範例改為 @@7@@／@@8@@。",
+      "en": "Update the @@0@@ generator's fixed @@1@@-at-@@2@@ restriction to validate the selected partition. Update every @@3@@ absolute comparison instead of deleting checks. For example, @@4@@ @@5@@ @@6@@ becomes @@7@@/@@8@@ for the two layouts."
+    },
+    "c2e2f8ce975ddb84": {
+      "source": "在 @@0@@ 的 @@1@@ 設定搬移 @@2@@ 程式區及分割輸出範圍。由生成器更新 @@3@@／@@4@@／@@5@@，核對跳轉目標與 @@6@@，不手改生成檔。",
+      "en": "In @@0@@ @@1@@ settings, move the @@2@@ code and split output range. Regenerate @@3@@/@@4@@/@@5@@ files and check jump targets/@@6@@ rather than editing generated files."
+    },
+    "f10c8b9c2deed238": {
+      "source": "同步 @@0@@ @@1@@ @@2@@、封裝器、@@3@@ 名稱、配對 @@4@@ 保護清單及 @@5@@ @@6@@ 上限。若原腳本仍只接受 @@7@@ @@8@@，先修改對應的範圍契約，保留 @@9@@、@@10@@、@@11@@ 與 @@12@@ 檢查。",
+      "en": "Update the @@0@@ @@1@@ @@2@@, packager, @@3@@ names, paired @@4@@ preservation list and @@5@@ @@6@@ limit. Scripts restricted to @@7@@ @@8@@ need the corresponding range contract updated while preserving @@9@@, @@10@@, @@11@@ and @@12@@ checks."
+    },
+    "10659ffda2a02123": {
+      "source": "在 @@0@@ 分別 @@1@@ 所選 @@2@@、@@3@@。核對 @@4@@、向量反組譯、@@5@@ 位址、@@6@@ 起點／容量及 @@7@@ @@8@@ @@9@@。@@10@@ @@11@@ 必須保留已建立的新 @@12@@。",
+      "en": "@@1@@ the selected @@2@@ and @@3@@ separately in @@0@@. Check @@4@@, vector disassembly, @@5@@ addresses, @@6@@ start/capacity and @@7@@ @@8@@ @@9@@. @@10@@ @@11@@ must preserve the newly built @@12@@."
+    },
+    "0a6263cdb84096a7": {
+      "source": "以適用燒錄器重新安裝新 @@0@@，再由 @@1@@ @@2@@ 確認分區。新 @@3@@ 只接受相容的新 @@4@@ @@5@@，原先 @@6@@ 的 @@7@@ 不能直接沿用。",
+      "en": "Reinstall the new @@0@@ with a suitable programmer, then confirm the partition through @@1@@ @@2@@. The new @@3@@ accepts only compatible new @@4@@ @@5@@s. An @@7@@ linked at the old @@6@@ cannot be reused directly."
+    },
+    "da413c725cc2fa2c": {
+      "source": "若改變 @@0@@ @@1@@ 結構、@@2@@ 或 @@3@@ 語意，需重新定義並支援相應 @@4@@。單改 @@5@@ 常數不會自動生成新向量，也不能跳過 @@6@@ 的已知 @@7@@ 檢查。",
+      "en": "Changing @@0@@ @@1@@ structure, @@2@@ or @@3@@ semantics requires defining and supporting the corresponding @@4@@. Changing the @@5@@ constant alone does not generate vectors or bypass the @@6@@'s known-@@7@@ check."
+    },
+    "d9d89398bbe882f3": {
+      "source": "分區變更驗收",
+      "en": "Partition-change acceptance"
+    },
+    "fe4a4b2ebd279e15": {
+      "source": "以下流程亦適用 [@@0@@@@1@@及 [@@2@@@@3@@，實際地址以各平台範例為準。",
+      "en": "This process also applies to [@@0@@@@1@@ and [@@2@@@@3@@, using each platform's actual addresses."
+    },
+    "9090a1595ecc5658": {
+      "source": "分區設計",
+      "en": "Partition design"
+    },
+    "3a3944b79431438a": {
+      "source": "@@0@@／@@1@@ 邊界對齊擦除單位@@2@@扣除該 @@3@@ 的完整尾端保護，無重疊",
+      "en": "@@0@@/@@1@@ boundaries align with erase units@@2@@Deduct the @@3@@'s complete protected tail, with no overlap"
+    },
+    "c812b06d17961d8a": {
+      "source": "修正幾何與容量，不縮小實體保護區",
+      "en": "Correct geometry/capacity while preserving physical protection"
+    },
+    "544243f8f39a06fa": {
+      "source": "建置產物",
+      "en": "Build output"
+    },
+    "c4fa2954d5d43c86": {
+      "source": "@@0@@ @@1@@／@@2@@ 載入來源符合分區與 @@3@@@@4@@@@5@@ @@6@@、@@7@@、@@8@@、程式及 @@9@@ 位址一致",
+      "en": "@@0@@ @@1@@/@@2@@ load source fits partition and @@3@@@@4@@@@5@@ @@6@@, @@7@@, @@8@@, code and @@9@@ addresses agree"
+    },
+    "1a41da5a2dc2ecae": {
+      "source": "回查輸入、生成器與 @@0@@，不放寬 @@1@@",
+      "en": "Recheck inputs, generators and @@0@@ without relaxing @@1@@s"
+    },
+    "3ad1df371275ab11": {
+      "source": "安裝與探索",
+      "en": "Installation/discovery"
+    },
+    "6e7951f291414818": {
+      "source": "@@0@@ 安裝／@@1@@ 新 @@2@@@@3@@@@4@@ @@5@@ 與 @@6@@ 的 @@7@@、@@8@@、@@9@@ @@10@@、@@11@@／@@12@@ 一致",
+      "en": "@@0@@ installs/@@1@@s the new @@2@@@@3@@@@4@@ @@5@@ and @@6@@ agree on @@7@@, @@8@@, @@9@@ @@10@@, @@11@@/@@12@@"
+    },
+    "02587c67be2a7b60": {
+      "source": "保留恢復映像，修正配對或 @@0@@ @@1@@",
+      "en": "Keep the recovery image and fix the pair or @@0@@ @@1@@"
+    },
+    "d8600b14dd93c9e1": {
+      "source": "更新與執行",
+      "en": "Update/execution"
+    },
+    "34d40769407f4f33": {
+      "source": "@@0@@／接近新上限／新上限 @@1@@@@2@@@@3@@、@@4@@、@@5@@ @@6@@ @@7@@、冷啟動及 @@8@@",
+      "en": "@@0@@/near-limit/limit @@1@@s@@2@@@@3@@, @@4@@, @@5@@ @@6@@ @@7@@, cold start and @@8@@"
+    },
+    "fa553506e8ac6c09": {
+      "source": "保存結果與最後確認階段，不自動重送 @@0@@／@@1@@",
+      "en": "Save results and the last confirmed stage without automatic @@0@@/@@1@@ replay"
+    },
+    "ca270d581da25629": {
+      "source": "負向與保護",
+      "en": "Negative/protection"
+    },
+    "31d63c93da9c6cad": {
+      "source": "舊分區 @@0@@、超限及不對齊輸入被拒絕@@1@@@@2@@ @@3@@／更新不改 @@4@@，尾端保護不被擦寫",
+      "en": "Old-partition @@0@@s, oversize and unaligned inputs reject@@1@@@@2@@ @@3@@/updates preserve @@4@@ and the protected tail"
+    },
+    "7db5812334d5c868": {
+      "source": "停止發布，回查範圍與拒絕路徑",
+      "en": "Stop publication and inspect range/rejection paths"
+    },
+    "bd82963f011e0d34": {
+      "source": "擴大 @@0@@ 可能覆蓋舊 @@1@@，縮小 @@2@@ 則讓 @@3@@ 搬到更前方。兩種情況都需要重新規劃初次安裝範圍，不能把分區變更當成既有 @@4@@ 的一般版本更新。",
+      "en": "Growing @@0@@ can overwrite the old @@1@@; shrinking @@2@@ moves the @@3@@ earlier. Both cases require a new initial-installation plan rather than treating the partition change as an ordinary @@4@@ version update."
+    },
+    "292c5a914613e5bc": {
+      "source": "以下以 @@0@@ 的 @@1@@ 與其 @@2@@ 為例。@@3@@／@@4@@ @@5@@／@@6@@／@@7@@ 依自己的工程檔名與建置工具核對同一組契約。",
+      "en": "This example uses @@1@@ and its @@2@@ on @@0@@. @@3@@/@@4@@ @@5@@/@@6@@/@@7@@ check the same contracts through their own project names and build tools."
+    },
+    "98841597b4fc8935": {
+      "source": "現行 @@0@@ 預留 @@1@@ @@2@@，@@3@@ 起點為 @@4@@。",
+      "en": "The current @@0@@ reservation is @@1@@ @@2@@ and @@3@@ starts at @@4@@."
+    },
+    "110fe2f5bcaa6577": {
+      "source": "@@0@@／@@1@@ @@2@@ 是移植設計範例，尚未代表這兩種分區已通過編譯或實板驗證。",
+      "en": "The @@0@@/@@1@@ @@2@@ layouts are porting designs. They do not establish successful compilation or board acceptance for either layout."
+    },
+    "100a2d86eb81c4c7": {
+      "source": "修改分區需要重建並重新安裝 @@0@@，再使用相容的 @@1@@。單次 @@2@@ 更新不會改寫 @@3@@ 分區。",
+      "en": "A partition change requires rebuilding and reinstalling @@0@@ before using a compatible @@1@@. An @@2@@ update does not rewrite the @@3@@ partition."
+    },
+    "0773500353423ae7": {
+      "source": "@@0@@、@@1@@、@@2@@@@3@@保留器件 @@4@@ 大小與相對 @@5@@ @@6@@",
+      "en": "@@0@@, @@1@@, @@2@@@@3@@Keep the device @@4@@ size and relative @@5@@ @@6@@"
+    },
+    "cbb9da7b873f340f": {
+      "source": "@@0@@、@@1@@、@@2@@、@@3@@、程式區的位址",
+      "en": "Addresses for @@0@@, @@1@@, @@2@@, @@3@@ and code"
+    },
+    "14667c7ce720005c": {
+      "source": "@@0@@／@@1@@ 本地副本",
+      "en": "@@0@@/@@1@@ local copies"
+    },
+    "35f03357a3c1d408": {
+      "source": "@@0@@ 內的 @@1@@ @@2@@、@@3@@、@@4@@ 絕對位址",
+      "en": "Absolute @@1@@ @@2@@, @@3@@ and @@4@@ addresses in @@0@@"
+    },
+    "4860342a248db24b": {
+      "source": "串列 @@0@@／@@1@@",
+      "en": "Serial @@0@@/@@1@@"
+    },
+    "842eb50520bb4314": {
+      "source": "@@0@@ 的 @@1@@、@@2@@、@@3@@、@@4@@ 位址@@5@@@@6@@ 上限／@@7@@ @@8@@、輸出長度及 @@9@@ 名稱",
+      "en": "@@0@@ @@1@@, @@2@@, @@3@@ and @@4@@ addresses@@5@@@@6@@ limit/@@7@@ @@8@@, output length and @@9@@ name"
+    },
+    "b40ecefa264a25a9": {
+      "source": "實體 @@0@@ 編號、全器件區塊數、邏輯擦除對應",
+      "en": "Physical @@0@@ indices, whole-device block count and logical erase mapping"
+    },
+    "1eb52f5b818a00ff": {
+      "source": "@@0@@ 的邊界查詢、@@1@@ 的 @@2@@@@3@@保留 @@4@@ @@5@@ @@6@@ 與錯誤檢查",
+      "en": "Boundary query in @@0@@ and @@2@@ in @@1@@@@3@@Keep @@4@@ @@5@@ @@6@@ and error checks"
+    },
+    "292bc2ef08b649d7": {
+      "source": "@@0@@、@@1@@ 相關產生端",
+      "en": "@@0@@, @@1@@ producers"
+    },
+    "e736bbdcbb6d7829": {
+      "source": "新容量上限、每個映像的 @@0@@ @@1@@／@@2@@ 與報告",
+      "en": "New capacity limit and each image's @@0@@ @@1@@/@@2@@ and report"
+    },
+    "7c754a9321a0fc5e": {
+      "source": "@@0@@ 以 @@1@@ 相對偏移驗證向量@@2@@仍須確認 @@3@@ 與 @@4@@ @@5@@ 的分區完全相符",
+      "en": "@@0@@ validates vectors using @@1@@-relative offsets@@2@@@@3@@ and @@4@@ @@5@@ still require identical partitions"
+    },
+    "94dde001c1ca85e9": {
+      "source": "@@0@@／@@1@@ @@2@@ 的建置入口可能使用 @@3@@、@@4@@、@@5@@。依所選工程的 @@6@@ @@7@@ 命令追到實際 @@8@@，不把串列腳本名稱硬套到其他工程。",
+      "en": "@@0@@/@@1@@ @@2@@ build entries may use @@3@@, @@4@@ and @@5@@. Follow the selected project's @@6@@ @@7@@ commands to the actual @@8@@ rather than applying serial script names to other projects."
+    },
+    "65f4048f7665d6c9": {
+      "source": "此 @@0@@ 器件範例的 @@1@@ 上限為 @@2@@，不另扣除 @@3@@ 或 @@4@@ 的尾端保留量。@@5@@ 表示 @@6@@ 預留量。",
+      "en": "The @@1@@ limit for this @@0@@ device example is @@2@@. Do not subtract the @@3@@ or @@4@@ protected-tail size. @@5@@ is the @@6@@ reservation."
+    },
+    "d84ed7d5b31a9d46": {
+      "source": "@@0@@ 起點／@@1@@ 預留量",
+      "en": "@@0@@ start/@@1@@ reservation"
+    },
+    "c474149683558c7e": {
+      "source": "@@0@@ 完整容量",
+      "en": "Complete @@0@@ capacity"
+    },
+    "caed4842c04a60d0": {
+      "source": "@@0@@／程式起點",
+      "en": "@@0@@/code start"
+    },
+    "21d3fd34dda2bc69": {
+      "source": "@@0@@、@@1@@、@@2@@ @@3@@ 及 @@4@@ 維持原相對契約。@@5@@ @@6@@、@@7@@ @@8@@、@@9@@／@@10@@ @@11@@ 保護不隨 @@12@@ 容量搬動。",
+      "en": "Keep the relative contract: @@0@@, @@1@@, the @@2@@ @@3@@ and @@4@@. @@5@@ @@6@@, @@7@@ @@8@@, @@9@@/@@10@@ @@11@@ protection do not move with @@12@@ capacity."
+    },
+    "9695a52b60abbdce": {
+      "source": "實體 @@0@@ 與邊界查詢",
+      "en": "Physical @@0@@s and boundary queries"
+    },
+    "cd65b252e7c2630d": {
+      "source": "器件的 @@0@@ @@1@@–@@2@@ 各為 @@3@@ @@4@@，其後為 @@5@@ @@6@@。@@7@@ @@8@@ @@9@@ @@10@@ 共 @@11@@ 個實體區塊，不能用新的 @@12@@ 容量重新推算整顆器件的區塊數。",
+      "en": "Device @@0@@s @@1@@–@@2@@ are @@3@@ @@4@@ each, followed by @@5@@ @@6@@ blocks. The @@7@@ @@8@@ @@9@@ @@10@@ has @@11@@ physical blocks. The new @@12@@ capacity must not determine the whole-device block count."
+    },
+    "26635e777538d1bd": {
+      "source": "現行 @@0@@ @@1@@",
+      "en": "Current @@0@@ @@1@@"
+    },
+    "fc059c24eb2c5c15": {
+      "source": "第一個 @@0@@ 實體 @@1@@",
+      "en": "First @@0@@ physical @@1@@"
+    },
+    "115cec44bc8f66d1": {
+      "source": "@@0@@ 最後一個實體 @@1@@",
+      "en": "Last @@0@@ physical @@1@@"
+    },
+    "c2dbe83455594604": {
+      "source": "第一段 @@0@@ 邏輯擦除所需實體數",
+      "en": "Physical count for the first @@0@@ logical erase"
+    },
+    "f803097fa59ed2b0": {
+      "source": "現行 @@0@@ 使用 @@1@@，只適用現行起點，不能直接沿用到兩個新範例。",
+      "en": "Current @@0@@ uses @@1@@. This is tied to the current start and cannot be reused unchanged for either new example."
+    },
+    "ca68ff65e4bfdb43": {
+      "source": "映射需依器件的絕對區域計算：@@0@@ 使用 @@1@@，其餘使用 @@2@@。",
+      "en": "Map from the absolute device region: @@0@@ uses @@1@@; otherwise use @@2@@."
+    },
+    "dc90f60f526cbc56": {
+      "source": "保留 @@0@@ 作為邏輯單位時，@@1@@ 對應四個 @@2@@ @@3@@。從 @@4@@ 開始才是一個 @@5@@ @@6@@。",
+      "en": "When keeping @@0@@ as the logical unit, @@1@@ maps to four @@2@@ @@3@@s. One @@5@@ @@6@@ per logical unit starts at @@4@@."
+    },
+    "ae83b8590b440dcf": {
+      "source": "現行 @@0@@ 查詢 @@1@@ @@2@@ 並要求其尾端等於 @@3@@ 起點減一。新範例分別改查 @@4@@ @@5@@／@@6@@，保留查詢與相等檢查。",
+      "en": "Current @@0@@ queries @@1@@ @@2@@ and requires its end to equal @@3@@ start minus one. The new examples query @@4@@ @@5@@/@@6@@, retaining the query and equality check."
+    },
+    "8394c5e5ce285844": {
+      "source": "@@0@@ 應維持實際器件的 @@1@@，而非繼續使用 @@2@@。",
+      "en": "@@0@@ must remain the actual device count @@1@@, rather than continuing to use @@2@@."
+    },
+    "4c22604520b9265d": {
+      "source": "保留原 @@0@@／@@1@@ 及恢復映像。為同一 @@2@@／介面建立移植配對，選定上述分區並檢查 @@3@@ 實際 @@4@@ 與至少 @@5@@ @@6@@。",
+      "en": "Preserve the original @@0@@/@@1@@ pair and recovery image. Create a porting pair for the same @@2@@/interface, choose the partition above and check actual @@3@@ @@4@@ with at least @@5@@ @@6@@."
+    },
+    "0f9ea1eca4d7ea10": {
+      "source": "同步兩邊 @@0@@。修改 @@1@@ @@2@@ 的五個 @@3@@ 入口，保留原有 @@4@@、@@5@@、@@6@@ 及 @@7@@ 區域。",
+      "en": "Synchronize @@0@@ in both projects. Move the five @@1@@ @@2@@ @@3@@ entries while retaining existing @@4@@, @@5@@, @@6@@ and @@7@@ regions."
+    },
+    "dc9732706de563d1": {
+      "source": "修改 @@0@@ 的三個絕對位址。以 @@1@@ 與反組譯核對 @@2@@、@@3@@、@@4@@，不只核對 @@5@@。",
+      "en": "Update the three absolute addresses in @@0@@. Check @@2@@, @@3@@ and @@4@@ through the @@1@@ and disassembly, not the @@5@@ alone."
+    },
+    "dccd7ed502053eec": {
+      "source": "修改 @@0@@ @@1@@、整顆器件的 @@2@@ @@3@@、@@4@@ 邊界查詢及每段實體擦除 @@5@@。保留所有失敗回傳與 @@6@@ 執行條件。",
+      "en": "Update @@0@@ @@1@@, whole-device @@2@@ @@3@@, @@4@@ boundary query and physical erase @@5@@ per logical range. Preserve every failure return and @@6@@ execution condition."
+    },
+    "9721cf5241df15a8": {
+      "source": "同步 @@0@@ 的硬編碼位址、@@1@@ @@2@@ @@3@@、填充長度、@@4@@ 輸出名稱及 @@5@@ @@6@@ @@7@@ 上限。依實際 @@8@@ 重新生成 @@9@@、向量與 @@10@@。",
+      "en": "Update @@0@@ address constants, the @@1@@ @@2@@ @@3@@, padded length, @@4@@ output name and @@5@@ @@6@@ @@7@@ limit. Regenerate @@9@@, vectors and @@10@@ from the actual @@8@@s."
+    },
+    "0c2ec3d234506ba1": {
+      "source": "在 @@0@@ 分別 @@1@@ 所選 @@2@@、@@3@@。核對 @@4@@／@@5@@／@@6@@、@@7@@ @@8@@ 目的地及報告。@@9@@ @@10@@ 仍保留配對的新 @@11@@。",
+      "en": "@@1@@ the selected @@2@@ and @@3@@ separately in @@0@@. Check @@4@@/@@5@@/@@6@@, all @@7@@ @@8@@ destinations and reports. @@9@@ @@10@@ must preserve the new paired @@11@@."
+    },
+    "14e18ea9ae017151": {
+      "source": "以適用燒錄器重新安裝新 @@0@@，再以 @@1@@ @@2@@ 核對新的分區與 @@3@@ @@4@@。現行 @@5@@ @@6@@ 向量驗證使用相對位址，仍不能跳過 @@7@@／@@8@@ 配對與容量檢查。",
+      "en": "Reinstall the new @@0@@ with a suitable programmer, then use @@1@@ @@2@@ to check its new partition and @@3@@ @@4@@. Current @@5@@ @@6@@ vector checks are relative; @@7@@/@@8@@ pairing and capacity checks remain required."
+    },
+    "1b097d5db2b610e5": {
+      "source": "驗收項目見[分區變更驗收@@0@@。@@1@@ 範例另測 @@2@@ @@3@@–@@4@@ 與 @@5@@ @@6@@ 的轉換，@@7@@ 範例確認 @@8@@ @@9@@–@@10@@ 均不受 @@11@@ 更新擦寫。",
+      "en": "See [partition-change acceptance@@0@@. For the @@1@@ example, also test the transition from @@2@@s @@3@@–@@4@@ to @@5@@ @@6@@. For @@7@@ Boot, verify @@11@@ updates cannot erase @@8@@s @@9@@–@@10@@."
+    },
+    "0d618de212bcdd8b": {
+      "source": "以下以 @@0@@ @@1@@／@@2@@ 的 @@3@@ @@4@@／@@5@@ 為例。@@6@@、@@7@@ 使用同一套分區概念，各工程持有自己的設定。",
+      "en": "This example uses the @@3@@ @@4@@/@@5@@ pair on @@0@@ @@1@@/@@2@@. @@6@@ and @@7@@ use the same partition concepts, with settings owned by each project."
+    },
+    "cf6d413d235915b7": {
+      "source": "現行 @@0@@ 預留 @@1@@ @@2@@，@@3@@ 從 @@4@@ 開始。",
+      "en": "The current @@0@@ reservation is @@1@@ @@2@@, with @@3@@ starting at @@4@@."
+    },
+    "380cc3f43e53403a": {
+      "source": "分區變更需要配對 @@0@@、@@1@@、映像工具及 @@2@@ 驗證器同步修改，再以燒錄器安裝新 @@3@@。",
+      "en": "A partition change requires coordinated @@0@@, @@1@@, image tools and @@2@@ validator changes, followed by programmer installation of the new @@3@@."
+    },
+    "52051b002d2a8750": {
+      "source": "完整 @@0@@ @@1@@ 包含入口、@@2@@、@@3@@、向量、程式、填充與 @@4@@。容量不是單指使用者程式。",
+      "en": "The complete @@0@@ @@1@@ includes entry, @@2@@, @@3@@, vectors, code, padding and @@4@@. Capacity is larger in scope than application code alone."
+    },
+    "79ad3ca86dc2f6ff": {
+      "source": "以下路徑相對於所選 @@0@@ 及其 @@1@@ 工程。其他介面替換工程名稱，保留其資料與 @@2@@ 配置。",
+      "en": "Paths are relative to the selected @@0@@ and its @@1@@ project. Other interfaces substitute their project names while retaining data and @@2@@ configuration."
+    },
+    "fe627aeb59e6227c": {
+      "source": "@@0@@、@@1@@@@2@@容量由保留區起點減去 @@3@@ 起點",
+      "en": "@@0@@, @@1@@@@2@@Capacity is the reserved-region start minus the @@3@@ start"
+    },
+    "fe0d4b2b2dd16fcf": {
+      "source": "現行陣列內的 @@0@@ 起點、容量、@@1@@ 預留量是數值常數@@2@@更新 @@3@@，@@4@@ 另更新 @@5@@",
+      "en": "The existing arrays contain numeric @@0@@ start, capacity and @@1@@ reservation constants@@2@@Update @@3@@ and the @@4@@'s @@5@@"
+    },
+    "76cbf572106d5d8b": {
+      "source": "核對容量別名與最低映像長度@@0@@@@1@@ 是版本，不能當分區位址替換",
+      "en": "Check the capacity alias and minimum image length@@0@@@@1@@ is a version, not a partition address"
+    },
+    "e536bdd36bbdbc0d": {
+      "source": "各工程本地副本",
+      "en": "Each project's local copy"
+    },
+    "b390d4f9e2833b9c": {
+      "source": "@@0@@ @@1@@ 上限、@@2@@ 程式的載入來源上限@@3@@@@4@@ @@5@@、@@6@@ @@7@@、程式區起點與長度",
+      "en": "@@0@@ @@1@@ limit and @@2@@-code load-source limit@@3@@@@4@@ @@5@@, @@6@@ @@7@@, code start and length"
+    },
+    "5a0d70570e4786dc": {
+      "source": "@@0@@ 基底、@@1@@ 長度上限、容量測試清單@@2@@重新封裝 @@3@@／@@4@@ 與 @@5@@ 位址",
+      "en": "@@0@@ base, @@1@@ length limit and capacity-test list@@2@@Repackage @@3@@/@@4@@ and @@5@@ addresses"
+    },
+    "0b2be772844fcc38": {
+      "source": "將 @@0@@／@@1@@ 的有效範圍改為新 @@2@@ 上限@@3@@保留先搬 @@4@@ 再呼叫 @@5@@ 的檢查",
+      "en": "Move the @@0@@/@@1@@ range check to the new @@2@@ limit@@3@@Keep the @@4@@-copy-before-@@5@@ check"
+    },
+    "28c62f0cfe78f8a2": {
+      "source": "@@0@@ 的實體區塊數與範圍@@1@@保留 @@2@@ @@3@@、@@4@@ 保護及 @@5@@ @@6@@",
+      "en": "Physical block count and range in @@0@@@@1@@Preserve the @@2@@ @@3@@, @@4@@ protection and @@5@@ @@6@@"
+    },
+    "f9e39edc2c3094cd": {
+      "source": "核對既有 @@0@@／@@1@@ 綁定@@2@@@@3@@ 是產物，不直接修改",
+      "en": "Check existing @@0@@/@@1@@ bindings@@2@@@@3@@ is generated output and is not edited directly"
+    },
+    "4093a1a7c55db6f0": {
+      "source": "@@0@@ 驗證器",
+      "en": "@@0@@ validator"
+    },
+    "9ca9cb1f0d44622a": {
+      "source": "現行 @@0@@ 驗證固定 @@1@@ @@2@@ 幾何@@3@@新增可辨識的分區設定及配對檢查，保留現行設定",
+      "en": "Current @@0@@ validation fixes the @@1@@ @@2@@ geometry@@3@@Add a recognized partition configuration and pair checks while retaining the current configuration"
+    },
+    "672bfd9355199093": {
+      "source": "保留 @@0@@ @@1@@ @@2@@ @@3@@、最後 @@4@@ @@5@@ 保護區與既有 @@6@@ 相對偏移。保護區起點固定為 @@7@@。",
+      "en": "Keep the @@0@@ @@1@@ @@2@@ @@3@@, final @@4@@ @@5@@ protected region and existing @@6@@ relative offsets. The protected region still starts at @@7@@."
+    },
+    "1ae99d80472280b9": {
+      "source": "@@0@@ 向量／程式起點",
+      "en": "@@0@@ vectors/code start"
+    },
+    "2ea275246e0fa71a": {
+      "source": "@@0@@ @@1@@／長度",
+      "en": "@@0@@ @@1@@/length"
+    },
+    "457f5ef3cdfe55c4": {
+      "source": "@@0@@ @@1@@ 起點／長度",
+      "en": "@@0@@ @@1@@ start/length"
+    },
+    "d5997f87ea73975a": {
+      "source": "@@0@@ 是 @@1@@ 區域長度，不等於整個 @@2@@ 或 @@3@@ 容量。現行 @@4@@ @@5@@ 程式區從 @@6@@ 開始，因此 @@7@@ 長度為分區上限減 @@8@@。@@9@@ 程式區則從 @@10@@ 起點加 @@11@@ 開始。",
+      "en": "@@0@@ is a @@1@@-region length, not the whole @@2@@ or @@3@@ capacity. The current @@4@@ @@5@@ code region starts at @@6@@, so the @@7@@ length is the partition limit minus @@8@@. The @@9@@ code region starts at the @@10@@ base plus @@11@@."
+    },
+    "e223f7ac1fe45b9a": {
+      "source": "@@0@@ 保留既有相減公式。@@1@@、@@2@@ @@3@@、@@4@@ @@5@@ 及 @@6@@ 的實體區域定義維持原來的意義。",
+      "en": "Keep the existing subtraction formula for @@0@@. @@1@@, the @@2@@ @@3@@, @@4@@ @@5@@ and @@6@@ physical-region definitions keep their original meanings."
+    },
+    "3c22be53a578b645": {
+      "source": "@@0@@ @@1@@ 範例的擦除差異",
+      "en": "Erase differences in the @@0@@ @@1@@ example"
+    },
+    "c6ba17df6a9121e5": {
+      "source": "@@0@@ 的 @@1@@ 表示實體區塊數，不是 @@2@@ 邏輯範圍的大小。",
+      "en": "@@0@@ @@1@@ counts physical blocks, not the size of an @@2@@ logical range."
+    },
+    "07298a5642fb7137": {
+      "source": "@@0@@ 的實體區塊為 @@1@@ @@2@@，@@3@@ 之後為 @@4@@ @@5@@。",
+      "en": "Physical blocks in @@0@@ are @@1@@ @@2@@, with @@4@@ @@5@@ blocks from @@3@@ onward."
+    },
+    "7f46e88a7beba33c": {
+      "source": "保留 @@0@@ 的 @@1@@ 邏輯擦除單位時，第一段 @@2@@ 必須擦除四個 @@3@@ 區塊。",
+      "en": "When retaining the @@0@@ @@1@@ logical erase unit, the first range @@2@@ requires four @@3@@ blocks."
+    },
+    "716031121289e8f4": {
+      "source": "現行 @@0@@ 呼叫 @@1@@，在 @@2@@ 只擦除 @@3@@ @@4@@。需要修改 @@5@@ 的區塊數，不能只修改 @@6@@。",
+      "en": "Current @@0@@ calls @@1@@, which erases only @@3@@ @@4@@ at @@2@@. The @@5@@ block count must change along with the @@6@@."
+    },
+    "5dd10571b5f2c1d5": {
+      "source": "從 @@0@@ 開始，每段 @@1@@ @@2@@ 仍對應一個實體區塊。@@3@@ @@4@@ 的 @@5@@ 起點已在此區域。",
+      "en": "From @@0@@, each @@1@@ @@2@@ range still maps to one physical block. The @@5@@ base for a @@3@@ @@4@@ already lies in this region."
+    },
+    "a0f3bfa759f81da6": {
+      "source": "依據：[@@0@@ @@1@@ @@2@@ @@3@@@@4@@及專案內 @@5@@。以實際器件幾何為準，不修改 @@6@@ 原廠區域定義來遷就分區。",
+      "en": "Sources: [@@0@@ @@1@@ @@2@@ @@3@@@@4@@ and the project's @@5@@. Follow the actual device geometry rather than changing the vendor @@6@@ region definitions to fit the partition."
+    },
+    "b847e4f58635d4dc": {
+      "source": "保留原 @@0@@／@@1@@ 與恢復映像。由同一介面的獨立工程建立移植版本，列出新的 @@2@@ 上限、@@3@@ 起點與尾端保護區。",
+      "en": "Preserve the original @@0@@/@@1@@ pair and recovery image. Create a porting pair for the same interface and list the new @@2@@ limit, @@3@@ start and protected tail."
+    },
+    "4cb1085ec7e2c37b": {
+      "source": "更新兩邊 @@0@@ @@1@@ 與 @@2@@ 陣列。維持 @@3@@ 的 @@4@@、@@5@@ 的 @@6@@、向量的 @@7@@ 及程式的 @@8@@ 相對偏移。",
+      "en": "Update both @@0@@ @@1@@s and @@2@@ arrays. Keep the relative @@3@@ @@4@@, @@5@@ @@6@@, vector @@7@@ and code @@8@@ offsets."
+    },
+    "b4b1b7f280f04f04": {
+      "source": "更新 @@0@@ 的 @@1@@／@@2@@／程式區及各項 @@3@@。@@4@@ 的 @@5@@ 上限與 @@6@@ 載入來源上限均使用新分區，不能直接停用檢查。",
+      "en": "Update @@1@@/@@2@@/code regions and @@3@@ checks in @@0@@. Both the @@4@@ @@5@@ limit and @@6@@ load-source limit use the new partition. Preserve the checks."
+    },
+    "989e0a3e8d55963a": {
+      "source": "同步修改 @@0@@ @@1@@、封裝上限、@@2@@ 基底與 @@3@@ @@4@@ 容量清單。@@5@@ 範例不能再保留超過 @@6@@ @@7@@ 的有效容量測試映像。",
+      "en": "Update the @@0@@ @@1@@, packaging limit, @@2@@ base and @@3@@ @@4@@ size list together. The @@5@@ example must exclude valid capacity-test images larger than @@6@@ @@7@@."
+    },
+    "354d502ecd207c98": {
+      "source": "更新 @@0@@ 的 @@1@@ 分區識別與向量驗證。現行 @@2@@ 沒有把 @@3@@ @@4@@ 改為任意大小的選項，單改韌體會被既有 @@5@@ 拒絕。",
+      "en": "Extend @@0@@ @@1@@ partition recognition and vector validation. The current @@2@@ has no option to turn @@3@@ @@4@@ into an arbitrary size. Firmware-only changes are rejected by the current @@5@@."
+    },
+    "c8a78ea9260d0bfa": {
+      "source": "在 @@0@@² @@1@@ 分別選定 @@2@@、@@3@@ 專案執行 @@4@@。核對實際 @@5@@／@@6@@、產生的 @@7@@、@@8@@、完整向量、@@9@@ @@10@@ @@11@@ 及 @@12@@。",
+      "en": "S@@0@@lect the @@2@@ and @@3@@ projects separately in e² @@1@@ and @@4@@ each. Check the actual @@5@@/@@6@@, generated @@7@@, @@8@@, complete vectors, @@9@@ @@10@@ @@11@@ and @@12@@."
+    },
+    "8bcefe453a92a221": {
+      "source": "以板載 @@0@@ 或適用燒錄器安裝新的 @@1@@，再使用配對 @@2@@／@@3@@ @@4@@ 更新。@@5@@ @@6@@ 仍須保留已建立的新 @@7@@，不能拿舊 @@8@@ 的保護清單作為配對證據。",
+      "en": "Install the new @@1@@ with the on-board @@0@@ or a suitable programmer, then update with the matching @@2@@/@@3@@ @@4@@. @@5@@ @@6@@ must preserve the newly built @@7@@. A preservation list for the old @@8@@ is not pairing evidence."
+    },
+    "f07851afc38fce2c": {
+      "source": "驗收項目見[分區變更驗收@@0@@。另確認 @@1@@ 範例的第一段四區塊擦除，以及 @@2@@ 邊界兩側的連續寫入。",
+      "en": "See [partition-change acceptance@@0@@. Also check the initial four-block erase in the @@1@@ example and continuous writes on both sides of @@2@@."
+    },
+    "7880c8ea7c9e9d64": {
+      "source": "[@@0@@ @@1@@ 分區調整範例@@2@@",
+      "en": "[@@0@@ @@1@@ partition resize examples@@2@@"
+    },
+    "2212f5067f462bbe": {
+      "source": "現行 @@0@@ @@1@@ 的位址占用為 @@2@@ @@3@@，無法放進 @@4@@ @@5@@。保留 @@6@@ @@7@@ 後，新映像的位址占用上限為 @@8@@ @@9@@，必須先縮減映像或重排配置再驗證，不能直接改值燒錄。",
+      "en": "Current @@0@@ @@1@@ has an address span of @@2@@ @@3@@ and cannot fit @@4@@ @@5@@. With @@6@@ @@7@@ retained, the new image must occupy at most @@8@@ @@9@@. Reduce the image or reorganize placement and validate before programming, as changing values alone is insufficient."
+    },
+    "138ae7a3111aa5d4": {
+      "source": "[現行各介面 @@0@@ 用量@@1@@同時列出載入量與位址占用。僅看到較小的載入量，不代表中間間隙與 @@2@@ 都已符合分區。",
+      "en": "[Current @@0@@ usage by interface@@1@@ lists both load bytes and address span. A smaller load count alone does not establish that gaps and @@2@@ fit the partition."
     }
   }
 }
