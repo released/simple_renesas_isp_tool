@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {rl78ExperimentTables} from './experiment_measurements.mjs';
 import {readerTasks} from './guide_reader_content.mjs';
+import {entryCatalog,guidePlatforms,guideRoot,platformMatrix} from './guide_entry_content.mjs';
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export const interfaces=[['CAN','can-update','can-device'],['CAN FD','can-fd','can-fd-device'],['I2C','i2c','i2c-device'],['UART','uart','uart-device'],['Xmodem','xmodem','xmodem-device']];
 export function marked(source,name){
@@ -66,9 +67,8 @@ export async function topicBodies(tool,platform,bodies,web,output){
   return bodies;
 }
 export function bootOverview(platform,config,rhProjection){
-  const peer=platform==='RL78'?'RH850':'RL78';
-  const rows=['<!-- GUIDE_OVERVIEW -->',`[知識庫首頁](https://released.github.io/) · [${peer} Bootloader](../slide_boot_loader_for_${peer}/)`,'','<a id="article_top"></a>','',
-    '# '+config.pages.index.title,'','本指南說明 Device Boot／App 的架構、通訊機制、映像與移植。使用 Tool 更新 App 見 [ISP Tool 操作](../slide_simple_renesas_isp_tool/)。','',
+  const rows=['<!-- GUIDE_OVERVIEW -->','[知識庫首頁](https://released.github.io/) · '+guidePlatforms.filter(p=>p.id!==platform).map(p=>`[${p.id} Bootloader](${guideRoot(p.id)})`).join(' · '),'','<a id="article_top"></a>','',
+    '# '+config.pages.index.title,'',entryCatalog.introduction.zh,'','使用 Tool 更新 App 見 [ISP Tool 操作](../slide_simple_renesas_isp_tool/)。','',
     '**接線速查：** '+(platform==='RH850'
       ?'[UART／Xmodem](serial-device.html#rh850-uart-wiring) · [I2C](serial-device.html#rh850-i2c-wiring) · [UART0 Log](serial-device.html#rh850-uart0-wiring) · [CAN／CAN FD](can-device.html#rh850-evm-can-ports)'
       :'[RL78：F13／F24／G16／G22](../slide_simple_renesas_isp_tool/serial-isp.html#serial-rl78-wiring) · [RH850](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)'), '',
@@ -111,12 +111,12 @@ export async function toolTopicPages(tool,web,output,layout){
   await output(canPath,(await read(canPath)).replace(/<!-- FD_UPDATE_BEGIN -->[^]*?<!-- FD_UPDATE_END -->/,'[CAN FD 操作](can-fd.html)。').replace(/^# [^\n]+$/m,'# '+layout.pages['can-update'].title));
   const serialPath=join(root,'serial-isp.md');
   await output(serialPath,(await read(serialPath)).replace(/^# [^\n]+$/m,'# '+layout.pages['serial-isp'].title));
-  const home=['<!-- GUIDE_OVERVIEW -->','[知識庫首頁](https://released.github.io/) · [RL78 Bootloader](../slide_boot_loader_for_RL78/) · [RH850 Bootloader](../slide_boot_loader_for_RH850/)','','<a id="article_top"></a>','','# Simple Renesas ISP Tool 操作指南','',
+  const home=['<!-- GUIDE_OVERVIEW -->','[知識庫首頁](https://released.github.io/) · '+guidePlatforms.map(p=>`[${p.id} Bootloader](${guideRoot(p.id)})`).join(' · '),'','<a id="article_top"></a>','','# Simple Renesas ISP Tool 操作指南','',
     '透過 MCU bridge 使用 CAN、CAN FD、I2C、UART 或 Xmodem 更新 Device App，並執行各介面的通訊測試。','',
     '[第一次使用：下載](downloads.html) → [連接並識別 Host](operation.html#tool-operation) → 選擇下列介面。','',
-    '**接線速查：** [RL78：F13／F24／G16／G22](serial-isp.html#serial-rl78-wiring) · [RH850：UART／Xmodem、I2C 與 Log](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)','',
+    '**接線速查：** [RL78：F13／F24／G16／G22](serial-isp.html#serial-rl78-wiring) · [RH850：UART／Xmodem、I2C 與 Log](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring) · [RA6：EK-RA6M3](../slide_boot_loader_for_RA6/serial-device.html#ra6m3-evm-wiring)','',
     readerTasks('Tool'),'<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
-  for(const [label,page,device] of interfaces)home.push(`| ${label} | [設定、更新與通訊測試](${page}.html) | [RL78](../slide_boot_loader_for_RL78/${device}.html)／[RH850](../slide_boot_loader_for_RH850/${device}.html) |`);
+  for(const [label,page,device] of interfaces)home.push(`| ${label} | [設定、更新與通訊測試](${page}.html) | `+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)+device}.html)`).join('／')+' |');
   home.push('<!-- ISP_MODE_NAV_END -->','','## 共用功能','','| 主題 | 直接入口 |','| --- | --- |',
     '| BIN／live 欄位、完成與錯誤判讀 | [欄位與報告](status-and-reports.html) |',
     '| I2C／UART／Xmodem 接線與共用更新流程 | [串列共用操作](serial-isp.html) |',
@@ -127,4 +127,9 @@ export async function toolTopicPages(tool,web,output,layout){
     '','工程存在、支援的更新介面與實板驗證範圍分開判讀；各型號的配置與紀錄由 MCU 指南集中說明。','',
     '<!-- RH850_DEVICE_BEGIN -->','<a id="rh850-can-device"></a>','','## '+rh.title,'',`[${rh.title}](https://released.github.io/${rh.owner}/${rh.entry})`,'<!-- RH850_DEVICE_END -->');
   await output(join(root,'index.md'),home.join('\n')+'\n');
+  const devicePath=join(root,'device-guides.md');
+  const device=await read(devicePath);
+  const matrix=/(\n## Device firmware 與工程說明\n\n)\|[^]*?(?=\n\n)/;
+  assert.match(device,matrix);
+  await output(devicePath,device.replace(matrix,(_,heading)=>heading+platformMatrix()));
 }

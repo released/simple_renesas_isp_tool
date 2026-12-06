@@ -244,5 +244,7 @@ if(!check){
  const result=spawnSync(process.execPath,[join(tool,'scripts/split_web_guides.mjs'),web,'--refresh'],{encoding:'utf8',windowsHide:true});
  assert.equal(result.status,0,result.stdout+result.stderr);
 }
+const entryCheck=spawnSync(process.execPath,[join(tool,'scripts/sync_guide_entries.mjs'),web,...(check?['--check']:[])],{encoding:'utf8',windowsHide:true});
+assert.equal(entryCheck.status,0,entryCheck.stdout+entryCheck.stderr);
 await syncGuideLanguages(web,{check});
 console.log(`PASS RH850 canonical chapters/report summaries/256 metadata bytes: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

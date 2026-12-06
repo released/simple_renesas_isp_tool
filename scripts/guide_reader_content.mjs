@@ -1,18 +1,7 @@
 // Reader routes contain links; protocol, configuration and evidence keep one owner.
+import {taskTable} from './guide_entry_content.mjs';
 export function readerTasks(platform) {
-  const tool = platform === 'Tool';
-  const pair = (page, label) => tool
-    ? `[RL78](../slide_boot_loader_for_RL78/${page})／[RH850](../slide_boot_loader_for_RH850/${page})`
-    : `[${label}](${page})`;
-  return ['<a id="reader-tasks"></a>', '', '## 依目的開始', '',
-    '| 想了解的內容 | 直接入口 |', '| --- | --- |',
-    '| ISP 流程與平台差異 | '+pair('architecture.html', 'Boot／App 生命週期')+' |',
-    '| App 返回 Boot 的機制 | '+(tool ? '[RL78](../slide_boot_loader_for_RL78/architecture.html#app-enter-boot)／[RH850](../slide_boot_loader_for_RH850/architecture.html#app-enter-boot)／[RA6](../slide_boot_loader_for_RA6/app-development.html#app-enter-boot)' : '[ENTER、回覆完成與重置](architecture.html#app-enter-boot)')+' |',
-    '| ISP 封包格式 | '+pair('protocols.html', 'Host Link／Device 協定／映像格式')+' |',
-    '| ISP Tool 操作 | '+(tool ? '[選擇操作介面](#tool-interfaces)' : '[選擇操作介面](../slide_simple_renesas_isp_tool/index.html#tool-interfaces)')+' |',
-    '| 導入自己的專案 | '+pair('porting.html#porting-start', '移植起步路徑')+' |',
-    '| MCU 與周邊範例 | '+pair('examples.html#device-upgrade-paths', '依型號選擇介面')+' |',
-    '| MCU／板卡接線 | '+pair('examples.html#example-wiring', '資料、Log 與板卡設定')+' |', ''].join('\n');
+  return ['<a id="reader-tasks"></a>', '', '## 依目的開始', '', taskTable(platform), ''].join('\n');
 }
 
 export function readerPages(platform, upgrades) {

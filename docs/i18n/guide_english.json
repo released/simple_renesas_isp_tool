@@ -5636,7 +5636,7 @@
     },
     "624dc2aed497f137": {
       "source": "[移植起步路徑@@0@@",
-      "en": "[Porting starting path@@0@@"
+      "en": "[Porting starting point@@0@@"
     },
     "1115fef7efc475c4": {
       "source": "@@0@@ 與周邊範例",
@@ -5652,7 +5652,7 @@
     },
     "a97942412ea67a6a": {
       "source": "[資料、@@0@@ 與板卡設定@@1@@",
-      "en": "[Data, @@0@@, and board settings@@1@@"
+      "en": "[Data, @@0@@ and board settings@@1@@"
     },
     "49a5c0ef57d05b0e": {
       "source": "依介面進入主題",
@@ -5704,7 +5704,7 @@
     },
     "577999c44641c9e4": {
       "source": "[各介面實驗資料@@0@@",
-      "en": "[Experiment data by interface@@0@@"
+      "en": "[Experiments by interface@@0@@"
     },
     "2048591bb319fe79": {
       "source": "使用 @@0@@、安裝映像或確認結果",
@@ -23765,6 +23765,66 @@
     "678aa7242ed38508": {
       "source": "**@@0@@ 返回 @@1@@ 的機制：** [@@2@@@@3@@／[@@4@@@@5@@／[@@6@@@@7@@。",
       "en": "**@@0@@-to-@@1@@ return mechanism:** [@@2@@@@3@@ / [@@4@@@@5@@ / [@@6@@@@7@@."
+    },
+    "0fdd693a15bd8646": {
+      "source": "本指南說明 @@0@@／@@1@@ 架構與更新流程、@@2@@／@@3@@、封包格式、@@4@@ 配置、@@5@@ 移植及實驗資料。",
+      "en": "This guide covers @@0@@/@@1@@ architecture and update flow, @@2@@/@@3@@, packet formats, @@4@@ configuration, @@5@@ porting and experiments."
+    },
+    "fd039918b097708d": {
+      "source": "閱讀目的",
+      "en": "Reading task"
+    },
+    "ceb74ec9e0b31acf": {
+      "source": "@@0@@ 架構與更新流程",
+      "en": "@@0@@ architecture and update flow"
+    },
+    "81473a812e77cbeb": {
+      "source": "[映像與中斷設定@@0@@",
+      "en": "[Image and interrupt configuration@@0@@"
+    },
+    "02fff9ce1a04c2b8": {
+      "source": "各介面 @@0@@ 封包格式",
+      "en": "@@0@@ packet formats by interface"
+    },
+    "c5812c446d886cd2": {
+      "source": "[通訊層與封包格式@@0@@",
+      "en": "[Communication layers and packet formats@@0@@"
+    },
+    "1d3e8e9905e4afe3": {
+      "source": "[設定、更新、通訊測試與結果@@0@@",
+      "en": "[Settings, updates, transfer tests and results@@0@@"
+    },
+    "3a158134c2b74c3a": {
+      "source": "導入自己的專案與 @@0@@ 移植",
+      "en": "Project integration and @@0@@ porting"
+    },
+    "ac2ebc4e0bdad3ab": {
+      "source": "@@0@@、介面與角色範例",
+      "en": "@@0@@, interface and role examples"
+    },
+    "cec2f163b62ff551": {
+      "source": "[工程與範例索引@@0@@",
+      "en": "[Project and example index@@0@@"
+    },
+    "fa682f22137cbb79": {
+      "source": "@@0@@／@@1@@ 配置與接線",
+      "en": "@@0@@/@@1@@ configuration and wiring"
+    },
+    "aff48ef9bef24135": {
+      "source": "更新耗時、量測與來源報告",
+      "en": "Update timings, measurements and source reports"
+    },
+    "9906f4991214aef6": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [@@4@@ @@5@@@@6@@ · [@@7@@ @@8@@@@9@@",
+      "en": "[Knowledge base home@@0@@ · [@@1@@ @@2@@@@3@@ · [@@4@@ @@5@@@@6@@ · [@@7@@ @@8@@@@9@@"
+    },
+    "2367e95b715d866e": {
+      "source": "使用 @@0@@ 更新 @@1@@ 見 [@@2@@ @@3@@ 操作@@4@@。",
+      "en": "Use @@0@@ to update @@1@@. See [@@2@@ @@3@@ operation@@4@@."
+    },
+    "cf9b973e77212d99": {
+      "source": "**接線速查：** [@@0@@：@@1@@／@@2@@／@@3@@／@@4@@@@5@@ · [@@6@@：@@7@@／@@8@@、@@9@@ 與 @@10@@@@11@@ · [@@12@@：@@13@@@@14@@",
+      "en": "**Wiring quick links:** [@@0@@: @@1@@/@@2@@/@@3@@/@@4@@@@5@@ · [@@6@@: @@7@@/@@8@@, @@9@@ and @@10@@@@11@@ · [@@12@@: @@13@@@@14@@"
     }
   }
 }

@@ -230,7 +230,14 @@
     "tests/test_guide_topic_ownership.py",
     "tests/test_tool_ui_field_guide.py",
     "tests/uart0_console_tests.c",
-    "scripts/guide_reader_content.mjs"
+    "scripts/guide_reader_content.mjs",
+    "scripts/guide_topic_content.mjs",
+    "scripts/verify_guide_reader_journeys.mjs",
+    "scripts/guide_entry_catalog.json",
+    "scripts/guide_entry_content.mjs",
+    "scripts/sync_guide_entries.mjs",
+    "scripts/verify_guide_entries.mjs",
+    "tests/guide_entry_tests.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readerJourneys,readerSupportJourneys} from './guide_reader_journeys.mjs';
+import {entryCatalog} from './guide_entry_content.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const origin='https://released.github.io';
 const read=path=>readFile(path,'utf8').then(text=>text.replace(/^\uFEFF/,'').replaceAll('\r\n','\n'));
@@ -56,7 +57,7 @@ export async function verifyReaderJourneys(web){
   for(const site of ['slide_boot_loader_for_RL78','slide_boot_loader_for_RH850','slide_simple_renesas_isp_tool']){
     const home=await read(join(web,site,'index.md'));
     assert.ok(home.indexOf('id="reader-tasks"')<home.indexOf('MODE_NAV_BEGIN'),'task choices precede interface categories');
-    for(const label of ['ISP 流程','ISP 封包','ISP Tool','導入自己的','MCU 與周邊','MCU／板卡'])assert.ok(home.includes(label),'six reader goals '+site+' '+label);
+    for(const task of entryCatalog.tasks)assert.ok(home.includes('| '+task.zh+' |'),'common reader goal '+site+' '+task.id);
   }
   const rl=await read(join(web,'slide_boot_loader_for_RL78/serial-device.md'));
   for(const fact of ['| G22 | 32MHz','| G22 | 0x26','F24、G16、G22'])assert.ok(rl.includes(fact),'G22 shared platform configuration '+fact);
@@ -65,7 +66,7 @@ export async function verifyReaderJourneys(web){
   const fd=await read(join(web,'slide_boot_loader_for_RL78/can-fd-device.md'));
   assert.equal(fd.split('id="can-fd-wire-format"').length,2,'one FD wire owner');
   assert.ok(!(await read(join(web,'slide_simple_renesas_isp_tool/can-fd.md'))).includes('| 0x700 BEGIN'),'operation page links wire instead of copying it');
-  console.log('PASS 33 core + '+(cases.length-33)+' support journeys, six goals, 20 model destinations, precise CAN FD flows, G22 completeness and single packet owners');
+  console.log('PASS 33 core + '+(cases.length-33)+' support journeys, nine common goals, 20 model destinations, precise CAN FD flows, G22 completeness and single packet owners');
   return cases;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -7,6 +7,7 @@ import {verifyDeviceUpgradePaths} from './verify_device_upgrade_paths.mjs';
 import {verifyReaderJourneys} from './verify_guide_reader_journeys.mjs';
 import {verifyGuideCopy} from './verify_guide_copy.mjs';
 import {verifyBootFlashUsage} from './verify_boot_flash_usage.mjs';
+import {verifyGuideEntries} from './verify_guide_entries.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replaceAll('\r\n','\n'));
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -87,6 +88,7 @@ export async function verifyBootloaderParity(web){
     if(i2cPublished)for(const pin of ['P8_1','P8_0','P0_2','P0_3','J14']) assert.ok(rhSerial.includes(pin),'RH850 I2C wiring '+pin);
   }
   assert.ok(rhSerial.includes('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5'),'shared wire owner');
+  await verifyGuideEntries(web);
   console.log(`PASS Bootloader parity:${Object.keys(contract).length} equal chapters /${topics/2} paired topics /${topics} real body anchors /same theme /direct timing and protocol shortcuts and platform specs`);
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

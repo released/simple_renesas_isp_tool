@@ -41,8 +41,9 @@ class GuideTopicOwnershipTests(unittest.TestCase):
                 self.assertIn(link, serial)
 
     def test_all_three_entries_offer_each_interface_without_model_benchmarks(self):
-        for site in ('slide_simple_renesas_isp_tool', 'slide_boot_loader_for_RL78',
-                     'slide_boot_loader_for_RH850'):
+        catalog = json.loads((ROOT/'scripts/guide_entry_catalog.json').read_text(encoding='utf-8'))
+        sites = ['slide_simple_renesas_isp_tool'] + ['slide_boot_loader_for_' + row['id'] for row in catalog['platforms']]
+        for site in sites:
             home = self.read(site, 'index')
             for label, operation, engineering in BUSES:
                 page = operation if site.endswith('isp_tool') else engineering

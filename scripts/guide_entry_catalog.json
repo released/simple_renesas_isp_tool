@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "platforms": [
+    {"id": "RL78", "enter": "architecture.html#app-enter-boot", "wiring": "examples.html#example-wiring"},
+    {"id": "RH850", "enter": "architecture.html#app-enter-boot", "wiring": "examples.html#example-wiring"},
+    {"id": "RA6", "enter": "app-development.html#app-enter-boot", "wiring": "serial-device.html#ra6m3-evm-wiring"}
+  ],
+  "introduction": {
+    "zh": "本指南說明 Boot／App 架構與更新流程、Metadata／IRQ、封包格式、MCU 配置、Flash 移植及實驗資料。",
+    "en": "This guide covers Boot/App architecture and update flow, Metadata/IRQ, packet formats, MCU configuration, Flash porting and experiments."
+  },
+  "tasks": [
+    {"id": "flow", "zh": "ISP 架構與更新流程", "en": "ISP architecture and update flow", "link_zh": "Boot／App 生命週期", "link_en": "Boot/App lifecycle", "page": "architecture.html"},
+    {"id": "enter", "zh": "App 返回 Boot 的機制", "en": "App-to-Boot return mechanism", "link_zh": "ENTER、回覆完成與重置", "link_en": "ENTER, reply completion and reset"},
+    {"id": "metadata", "zh": "App Metadata 與 IRQ", "en": "App Metadata and IRQ", "link_zh": "映像與中斷設定", "link_en": "Image and interrupt configuration", "page": "app-development.html"},
+    {"id": "packets", "zh": "各介面 ISP 封包格式", "en": "ISP packet formats by interface", "link_zh": "通訊層與封包格式", "link_en": "Communication layers and packet formats", "page": "protocols.html"},
+    {"id": "operation", "zh": "ISP Tool 操作", "en": "ISP Tool operation", "link_zh": "設定、更新、通訊測試與結果", "link_en": "Settings, updates, transfer tests and results", "page": "../slide_simple_renesas_isp_tool/index.html#tool-interfaces"},
+    {"id": "porting", "zh": "導入自己的專案與 Flash 移植", "en": "Project integration and Flash porting", "link_zh": "移植起步路徑", "link_en": "Porting starting point", "page": "porting.html#porting-start"},
+    {"id": "examples", "zh": "MCU、介面與角色範例", "en": "MCU, interface and role examples", "link_zh": "工程與範例索引", "link_en": "Project and example index", "page": "examples.html#device-upgrade-paths"},
+    {"id": "wiring", "zh": "MCU／EVM 配置與接線", "en": "MCU/EVM configuration and wiring", "link_zh": "資料、Log 與板卡設定", "link_en": "Data, Log and board settings"},
+    {"id": "experiments", "zh": "更新耗時、量測與來源報告", "en": "Update timings, measurements and source reports", "link_zh": "各介面實驗資料", "link_en": "Experiments by interface", "page": "experiments.html#experiment-scope"}
+  ]
+}
