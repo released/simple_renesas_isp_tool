@@ -6,6 +6,7 @@ import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {topicBodies,bootOverview,toolTopicPages,marked} from './guide_topic_content.mjs';
 import {readerPages} from './guide_reader_content.mjs';
 import {prepareLanguageShell} from './guide_localization.mjs';
+import {guideEntryHints} from './guide_entry_content.mjs';
 // A fresh Windows checkout may use CRLF; chapter separators are parsed as LF.
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={}){
@@ -95,6 +96,7 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
       else if(expanded[page]){body=expanded[page];}
       else {
         let old=await read(join(web,site,page+'.md'));
+        old=old.replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g,'');
         old=old.replace(/<!-- BOOTLOADER_TOPICS_BEGIN -->[^]*?<!-- BOOTLOADER_TOPICS_END -->\s*/,'');
         const title=/^# [^\n]+\n\s*/m.exec(old);assert.ok(title);
         body=old.slice(title.index+title[0].length);
@@ -120,6 +122,7 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
               '[診斷欄位與計數範圍](../slide_boot_loader_for_RL78/uart-device.html#serial-uart-diagnostics)依對應公開工程判讀。');
         }
       }
+      body = body.replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g, '');
       body = body.replace(/<!-- DEVICE_UPGRADE_PATHS_BEGIN -->[^]*?<!-- DEVICE_UPGRADE_PATHS_END -->\s*/g, '');
       body = body.replace(/<!-- MODEL_DETAILS_BEGIN -->[^]*?<!-- MODEL_DETAILS_END -->\s*/g, '');
       const upgradeBody = upgrades.chapter(platform, page,'index');
@@ -129,7 +132,8 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
       const footer=[previous?`[上一主題：${contract[previous].title}](${previous}.html)`:null,'[指南入口](index.html)',next?`[下一主題：${contract[next].title}](${next}.html)`:null].filter(Boolean).join(' · ');
       const wiringEntry=index&&['uart-device','i2c-device','xmodem-device'].includes(page)
         ? `**接線速查：** [${page==='i2c-device'?'I2C':'UART／Xmodem'} 資料腳位](serial-device.html#rh850-${page==='i2c-device'?'i2c':'uart'}-wiring) · [UART0 Log](serial-device.html#rh850-uart0-wiring)\n\n` : '';
-      const md=`[知識庫首頁](https://released.github.io/) · [${platform} Bootloader](index.html)\n\n<a id="article_top"></a>\n\n# ${contract[page].title}\n\n${config.pages[page].description}\n\n${wiringEntry}${topics(page,index,peer)}\n\n${body.trim()}\n\n---\n\n${footer}\n`;
+      const hints=['porting','app-development','can-device','can-fd-device','i2c-device','uart-device','xmodem-device'].includes(page)?guideEntryHints(platform)+'\n\n':'';
+      const md=`[知識庫首頁](https://released.github.io/) · [${platform} Bootloader](index.html)\n\n<a id="article_top"></a>\n\n# ${contract[page].title}\n\n${config.pages[page].description}\n\n${hints}${wiringEntry}${topics(page,index,peer)}\n\n${body.trim()}\n\n---\n\n${footer}\n`;
       await output(join(web,site,page+'.md'),md);
     }
     for(const page of ['index',...pages]){

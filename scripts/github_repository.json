@@ -269,7 +269,8 @@
     "tests/test_tool_ui_field_guide.py",
     "tests/uart0_console_tests.c",
     "docs/RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf",
-    "scripts/verify_boot_partition_guide.mjs"
+    "scripts/verify_boot_partition_guide.mjs",
+    "scripts/verify_guide_integration.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

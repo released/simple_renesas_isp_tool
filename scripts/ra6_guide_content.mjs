@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {taskTable} from './guide_entry_content.mjs';
+import {taskTable,guideEntryHints} from './guide_entry_content.mjs';
 import {prepareLanguageShell} from './guide_localization.mjs';
 import {ra6EvidenceProjection} from './ra6_guide_measurements.mjs';
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n'));
@@ -26,6 +26,7 @@ export async function projectRa6Guide(tool,web,output){
  const bodies=new Map();
  for(const key of keys){
   let body=await read(join(tool,'docs/ra6',key+'.md'));
+  if(['index','porting','app-development','can-device','can-fd-device','i2c-device','uart-device','xmodem-device'].includes(key))body=body.replace(/^# [^\n]+\n/m,heading=>heading+'\n'+guideEntryHints('RA6')+'\n');
   body=body.replace('<!-- GUIDE_READER_TASKS -->',taskTable('RA6'))
    .replace('<!-- GUIDE_BOOT_FOOTPRINT_TABLE -->',footprintTable)
    .replace(/<!-- GUIDE_BOOT_FOOTPRINT_ROW:([a-z0-9-]+) -->/g,(_,id)=>footprintRow(id))
@@ -36,7 +37,7 @@ export async function projectRa6Guide(tool,web,output){
  }
  const print=['<a id="article_top"></a>'];
  for(const [index,key] of keys.entries()){
-  let body=bodies.get(key).replace(/<a id="([^"]+)">/g,(_,id)=>'<a id="'+key+'__'+id+'">')
+  let body=bodies.get(key).replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g,'').replace(/<a id="([^"]+)">/g,(_,id)=>'<a id="'+key+'__'+id+'">')
    .replace(/\]\(#([^)]*)\)/g,(_,id)=>'](#'+key+'__'+id+')')
    .replace(/\]\(([a-z0-9-]+)\.html(?:#([^)]*))?\)/g,(_,page,id)=>'](#'+page+'__'+(id||'article_top')+')');
   print.push((index?'<div class="chapter-start"></div>\n\n':'')+body);

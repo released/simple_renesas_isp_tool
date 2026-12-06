@@ -25697,6 +25697,538 @@
     "138ae7a3111aa5d4": {
       "source": "[現行各介面 @@0@@ 用量@@1@@同時列出載入量與位址占用。僅看到較小的載入量，不代表中間間隙與 @@2@@ 都已符合分區。",
       "en": "[Current @@0@@ usage by interface@@1@@ lists both load bytes and address span. A smaller load count alone does not establish that gaps and @@2@@ fit the partition."
+    },
+    "d10ae5ad265cb7d6": {
+      "source": "@@0@@：逐步修改範例",
+      "en": "@@0@@: step-by-step resize examples"
+    },
+    "5ae48350144d46c7": {
+      "source": "配對工程為 @@0@@ 與 @@1@@。先保留原本可正常更新的 @@2@@ 配對，再建立自己的移植配對。",
+      "en": "The pair is @@0@@ and @@1@@. Preserve the working @@2@@ pair before creating the porting pair."
+    },
+    "af3388d4d1ec054e": {
+      "source": "以下兩例都需要同步修改 @@0@@／@@1@@、生成器、@@2@@ 與封裝。數值是修改範例，沒有宣稱新分區已完成編譯或實板驗證。",
+      "en": "Both examples require coordinated @@0@@/@@1@@, generator, @@2@@ and packaging changes. They describe edits and do not claim compilation or board acceptance of the new partitions."
+    },
+    "c1149a18725f0f6a": {
+      "source": "@@0@@ @@1@@ 比較位址",
+      "en": "@@0@@ @@1@@ comparison address"
+    },
+    "c8ee978ac6570007": {
+      "source": "最高使用位址 @@0@@",
+      "en": "High-address @@0@@"
+    },
+    "7947abe0ec8e6127": {
+      "source": "@@0@@ 安裝檔範圍名稱",
+      "en": "@@0@@ installation range name"
+    },
+    "4e99235669397f7d": {
+      "source": "@@0@@ @@1@@ 分割範圍",
+      "en": "@@0@@ @@1@@ split range"
+    },
+    "c0d97241c1a6d548": {
+      "source": "@@0@@ @@1@@：修改兩份 @@2@@",
+      "en": "@@0@@ @@1@@: update both @@2@@s"
+    },
+    "ce2dda1c1c8578e3": {
+      "source": "編輯位置",
+      "en": "Edit location"
+    },
+    "eb99cbab126636de": {
+      "source": "@@0@@／@@1@@ 的 @@2@@",
+      "en": "@@0@@/@@1@@ @@2@@"
+    },
+    "ec54df21679dbd68": {
+      "source": "使用上面選定的一組三個數值@@0@@實體 @@1@@、@@2@@ @@3@@、@@4@@ 與協定設定維持本型號",
+      "en": "Use one selected set of the three values above@@0@@Keep this part's physical @@1@@, @@2@@ @@3@@, @@4@@ and protocol configuration"
+    },
+    "d20827fa373c3a6b": {
+      "source": "兩邊 @@0@@",
+      "en": "Both @@0@@ copies"
+    },
+    "a2844ec6cd0d3698": {
+      "source": "固定 @@0@@ 的判斷改為驗證所選新起點@@1@@@@2@@ 比較位址與 @@3@@ 比較式都指向新 @@4@@",
+      "en": "Change the fixed @@0@@ check to validate the selected new base@@1@@Point the @@2@@ comparison and @@3@@ expression at the new @@4@@"
+    },
+    "533024c4f8addb3d": {
+      "source": "@@0@@ 的程式區搬到表中位置@@1@@@@2@@／@@3@@ 由 @@4@@ 生成，不能只手改 @@5@@",
+      "en": "Move the @@0@@ code region to the @@2@@ address@@1@@Generate table/@@3@@ in @@4@@ rather than only editing @@5@@"
+    },
+    "ec4e5d2aaf5bebbb": {
+      "source": "@@0@@ 上限改為新起點減 @@1@@ @@2@@@@3@@封裝輸入 @@4@@、@@5@@ 名稱／保護路徑及 @@6@@ 上限同步修改",
+      "en": "Set the @@0@@ limit to the new base minus @@1@@ @@2@@@@3@@Update input @@4@@, @@5@@ name/preservation paths and @@6@@ capacity together"
+    },
+    "b564d3ffca3da8ca": {
+      "source": "@@0@@ 操作與預期結果",
+      "en": "@@0@@ actions and expected results"
+    },
+    "8f0887f138d5821e": {
+      "source": "在 @@0@@ 分別開啟 @@1@@ 與 @@2@@，確認正在編輯所選配對的本地檔案。",
+      "en": "Open @@1@@ and @@2@@ separately in @@0@@ and confirm edits belong to this selected pair."
+    },
+    "050bcb4ef67dc3fd": {
+      "source": "依上面檔案表完成 @@0@@ 與生成／檢查程式修改，保留本型號的 @@1@@ @@2@@ 及完整尾端保護區。",
+      "en": "Apply the @@0@@ and generation/check edits listed above, retaining this part's @@1@@ @@2@@ and complete protected tail."
+    },
+    "2ed511736bf19786": {
+      "source": "在 @@0@@ 的 @@1@@ 建置工具屬性中，使用 **@@2@@ @@3@@ → @@4@@ → @@5@@ @@6@@ @@7@@** 修改程式區。儲存後核對 @@8@@ 的 @@9@@，以及 @@10@@ 輸出的 @@11@@ 範圍。",
+      "en": "In the @@0@@ @@1@@ build-tool properties, set code placement through **@@2@@ @@3@@ → @@4@@ → @@5@@ @@6@@ @@7@@**. Save and check @@8@@ @@9@@ and the @@11@@ @@10@@ output range."
+    },
+    "f6fc3dcb187a86de": {
+      "source": "先 @@0@@ @@1@@，再 @@2@@ @@3@@。核對 @@4@@ 最高使用位址低於表中 @@5@@、@@6@@ 起點／@@7@@／程式位址一致，且完整 @@8@@ 未超過新容量。",
+      "en": "@@0@@ @@1@@, then @@2@@ @@3@@. Check the @@4@@ high address against the table @@5@@, matching @@6@@/@@7@@/code addresses and a complete @@8@@ within the new capacity."
+    },
+    "cae5fd7e2c76b581": {
+      "source": "用 @@0@@ 安裝這次新 @@1@@，重新 @@2@@ 後核對 @@3@@ 分區，再選新 @@4@@ 的 @@5@@ @@6@@。原起點為 @@7@@ 的 @@8@@ 不適用此配對。",
+      "en": "Install this new @@1@@ with a @@0@@, @@2@@ again to confirm the @@3@@ partition, then select the new @@4@@ @@5@@ @@6@@. A @@8@@ linked at the original @@7@@ does not match this pair."
+    },
+    "c1ed668428bfe580": {
+      "source": "更新成功後驗證 @@0@@ 執行、冷啟動及 @@1@@ @@2@@。依[分區變更驗收@@3@@保存 @@4@@／@@5@@／@@6@@ 保護結果。",
+      "en": "After updating, check @@0@@ execution, cold start and @@1@@ @@2@@. Record @@4@@/@@5@@/@@6@@-protection results following [partition-change acceptance@@3@@."
+    },
+    "95beb3eb3b281243": {
+      "source": "@@0@@ 是 @@1@@ 預留量。最後保護區維持 @@2@@，不納入 @@3@@ 可寫容量。",
+      "en": "@@0@@ is the @@1@@ reservation. Keep @@2@@ protected and outside writable @@3@@ capacity."
+    },
+    "ce302f3e053917b4": {
+      "source": "核對 @@0@@ 使用新的 @@1@@ 基底@@2@@@@3@@ 比較值從 @@4@@ 改為表中的新值",
+      "en": "Check the @@0@@ uses the new @@1@@ base@@2@@Move the @@3@@ comparison from @@4@@ to the new table value"
+    },
+    "a317b5e72845d631": {
+      "source": "@@0@@ 的固定 @@1@@ 分區判斷同步新起點@@2@@保留 @@3@@、@@4@@／@@5@@ 檢查及真實映像驗證",
+      "en": "Update the fixed @@1@@ partition check in @@0@@ for the new base@@2@@Keep @@3@@, @@4@@/@@5@@ checks and actual-image validation"
+    },
+    "a6fcbc6c44786c57": {
+      "source": "@@0@@ 位於 @@1@@ 起點，程式區位於 @@2@@@@3@@由本機 @@4@@ 重新生成 @@5@@／@@6@@，核對保存的 @@7@@ 設定",
+      "en": "@@0@@ starts at the @@1@@ base, with code at @@2@@@@3@@Regenerate @@5@@/@@6@@ from local @@4@@s and check saved @@7@@ settings"
+    },
+    "37258a6b82f0c6a7": {
+      "source": "更新 @@0@@ 名稱與其配對保護引用@@1@@@@2@@ 輸出範圍及 @@3@@ @@4@@ 使用新的容量",
+      "en": "Update the @@0@@ name and paired preservation references@@1@@Use the new capacity for @@2@@ output ranges and @@3@@ @@4@@ files"
+    },
+    "c1cfba32f3e6a72a": {
+      "source": "從配對範例導入自己的應用",
+      "en": "Integrate an application from the paired example"
+    },
+    "9778a232e9774e98": {
+      "source": "本流程以目前列出的 @@0@@ 與已驗證 @@1@@ 配對為起點。建議先沿用範例的 @@2@@／@@3@@ 架構與預設分區，把自己的應用功能加入 @@4@@，再分別調整板卡、介面或分區。",
+      "en": "This process starts with the listed @@0@@ and a board-validated @@1@@ pair. Keep the sample @@2@@/@@3@@ architecture and default partition first, add application functions to @@4@@, then change the board, interface or partition separately."
+    },
+    "924abff94b984b9e": {
+      "source": "先辨識工程與檔案",
+      "en": "Identify projects and files"
+    },
+    "7256eae9171c2526": {
+      "source": "負責工作",
+      "en": "Responsibility"
+    },
+    "5f95c0b45feb4547": {
+      "source": "@@0@@ 與 @@1@@ 之間的通訊橋接",
+      "en": "Connects the @@0@@ to the @@1@@"
+    },
+    "53d5106b0d48164f": {
+      "source": "使用既有 @@0@@@@1@@@@2@@ @@3@@ @@4@@ 與 @@5@@ @@6@@ @@7@@ 是不同工程",
+      "en": "Use the existing @@0@@@@1@@@@2@@ @@3@@ @@4@@ and @@5@@ @@6@@ @@7@@ are separate projects"
+    },
+    "527eb6b6b9797c46": {
+      "source": "獨立通訊測試，確認資料接線與收送",
+      "en": "Standalone data-link/wiring test"
+    },
+    "475ec592e17890c1": {
+      "source": "以 @@0@@ 安裝自己的 @@1@@@@2@@不接收 @@3@@ 更新 @@4@@、不擦寫 @@5@@ 區",
+      "en": "Install its own @@1@@ with a @@0@@@@2@@No @@3@@ update @@4@@ and no @@5@@-region erase"
+    },
+    "7caf235af20dd703": {
+      "source": "上電啟動、驗證 @@0@@、接收更新及交接",
+      "en": "Reset entry, @@0@@ validation, updates and handoff"
+    },
+    "1b865809e6014ae2": {
+      "source": "以 @@0@@ 初次安裝 @@1@@ @@2@@@@3@@改分區或平台契約時重新安裝",
+      "en": "Initially install @@1@@ @@2@@ with a @@0@@@@3@@Reinstall when the partition or platform contract changes"
+    },
+    "07585769d3195fa1": {
+      "source": "自有功能與 @@0@@ 查詢／@@1@@ 服務",
+      "en": "Application functions and @@0@@ query/@@1@@ service"
+    },
+    "3e9eaaa92ab0b51c": {
+      "source": "由配對工程產生 @@0@@ @@1@@@@2@@由 @@3@@ @@4@@ 更新，保留與 @@5@@ 相同的契約",
+      "en": "Generate the @@0@@ @@1@@ from its paired project@@2@@Update through @@3@@ @@4@@ with a contract matching @@5@@"
+    },
+    "258b4fdc1449cd0b": {
+      "source": "映像身分、範圍、@@0@@ 與實際配置位址",
+      "en": "Image identity, bounds, @@0@@ and actual placement"
+    },
+    "4a6e9bc15024c0f8": {
+      "source": "@@0@@、生成器、@@1@@、封裝與 @@2@@ 驗證須一致",
+      "en": "@@0@@, generators, @@1@@, packaging and @@2@@ validation must agree"
+    },
+    "eb11a9e7934fa5f6": {
+      "source": "配置與接線",
+      "en": "Configuration/wiring"
+    },
+    "b6b6c39dea395471": {
+      "source": "[@@0@@ 配對入口@@1@@",
+      "en": "[@@0@@ pair@@1@@"
+    },
+    "27e1405cc05a823b": {
+      "source": "其他資料介面由[@@0@@／介面範例@@1@@選取自己的配對。@@2@@ 的檔名、@@3@@ 及資料服務不直接替換 @@4@@／@@5@@ @@6@@／@@7@@／@@8@@ 的既有實作。",
+      "en": "Select other data interfaces from the [@@0@@/interface examples@@1@@. @@2@@ filenames, @@3@@ and data service do not replace the existing @@4@@/@@5@@ @@6@@/@@7@@/@@8@@ implementation."
+    },
+    "8b37b4609a243acf": {
+      "source": "逐步操作與通過條件",
+      "en": "Steps and acceptance checkpoints"
+    },
+    "867f9650910a80b2": {
+      "source": "操作位置與工作",
+      "en": "Location and action"
+    },
+    "4e53db0b02a58cd9": {
+      "source": "通過條件／下一步",
+      "en": "Checkpoint/next action"
+    },
+    "4436ee770311cd82": {
+      "source": "@@0@@．選定配對",
+      "en": "@@0@@. Select the pair"
+    },
+    "3158437cee56ba80": {
+      "source": "核對 @@0@@ 完整型號、板卡、資料介面與獨立 @@1@@@@2@@以 @@3@@ 開啟各自的 @@4@@，選 @@5@@ 工具",
+      "en": "Check the exact @@0@@, board, data interface and independent @@1@@@@2@@Open each @@4@@ in @@3@@ with @@5@@"
+    },
+    "194885f3648eaf53": {
+      "source": "@@0@@ 與 @@1@@ 都是同一 @@2@@／介面的工程@@3@@保留原始配對及可恢復映像",
+      "en": "@@0@@ and @@1@@ belong to the same @@2@@/interface@@3@@Preserve the original pair and recovery image"
+    },
+    "fbeb27cf7acf3bea": {
+      "source": "@@0@@．先完成原範例",
+      "en": "@@0@@. Establish the original example"
+    },
+    "55113d01db374c52": {
+      "source": "依[接線入口@@0@@接資料與 @@1@@@@2@@先用 @@3@@ 檢查，再安裝原 @@4@@、更新原 @@5@@",
+      "en": "Wire data and @@1@@ through the [wiring entry@@0@@@@2@@Check @@3@@ first, then install original @@4@@ and update original @@5@@"
+    },
+    "c82810da8342da8e": {
+      "source": "原 @@0@@ 可啟動、回覆 @@1@@ 及進入 @@2@@@@3@@操作依[@@4@@ 流程@@5@@",
+      "en": "Original @@0@@ starts, answers @@1@@ and enters @@2@@@@3@@Follow the [@@4@@ workflow@@5@@"
+    },
+    "5b4da3db6e901f18": {
+      "source": "@@0@@．加入自有功能",
+      "en": "@@0@@. Add application functions"
+    },
+    "283af38c9381f2d5": {
+      "source": "把自己的 @@0@@／@@1@@ 檔與相依來源加入 @@2@@ 工程@@3@@將應用初始化與週期工作併入既有 @@4@@／@@5@@",
+      "en": "Add application @@0@@/@@1@@ files and dependent sources to @@2@@@@3@@Merge application initialization/work into existing @@4@@/@@5@@"
+    },
+    "b4414227205398fb": {
+      "source": "先沿用原分區與硬體@@0@@不新增第二份 @@1@@、@@2@@、@@3@@ 或 @@4@@ 實作",
+      "en": "Keep the original partition/hardware first@@0@@Do not add a second @@1@@, @@2@@, @@3@@ or @@4@@ implementation"
+    },
+    "273e87baf3737eed": {
+      "source": "@@0@@．保留 @@1@@ 服務",
+      "en": "@@0@@. Retain @@1@@ service"
+    },
+    "cd881cf3c1d7004f": {
+      "source": "保留 @@0@@、@@1@@ 與 @@2@@@@3@@每次前景迴圈都讓命令與回覆動作有機會執行",
+      "en": "Retain @@0@@, @@1@@ and @@2@@@@3@@Allow commands and deferred reply actions to run on each foreground iteration"
+    },
+    "e8d9a184079e2ef6": {
+      "source": "@@0@@ 持續回覆 @@1@@／@@2@@，@@3@@ @@4@@ 有效@@5@@長時間阻塞工作改成分段或旗標驅動",
+      "en": "@@0@@ continues answering @@1@@/@@2@@ and @@3@@ @@4@@ works@@5@@Split blocking work into bounded stages or flags"
+    },
+    "4e51026e91e8e008": {
+      "source": "@@0@@．更換板卡與 @@1@@",
+      "en": "@@0@@. Adapt the board and @@1@@"
+    },
+    "2b769094340b7ddf": {
+      "source": "在本工程的原廠配置輸入修改 @@0@@、@@1@@、@@2@@、資料與 @@3@@ 周邊@@4@@重新生成後檢查實際 @@5@@／@@6@@ 與手寫 @@7@@",
+      "en": "Change @@0@@, @@1@@, @@2@@, data and @@3@@ peripherals through this project's vendor inputs@@4@@After generation, check actual @@5@@/@@6@@ and handwritten @@7@@s"
+    },
+    "3ba9f954f00dd9f5": {
+      "source": "初始化時鐘、資料腳位與 @@0@@ 通訊參數一致@@1@@@@2@@ @@3@@ 保留計數／舉旗標，前景處理工作",
+      "en": "Initialized clocks, data pins and @@0@@ link settings agree@@1@@@@2@@ @@3@@ counts/raises flags, with work in the foreground"
+    },
+    "b503e6b1a6b17cc8": {
+      "source": "@@0@@．建立 @@1@@ 映像",
+      "en": "@@0@@. Create the @@1@@ image"
+    },
+    "a607fe500bd01db3": {
+      "source": "版本／政策在 @@0@@，@@1@@ 依平台表設定@@2@@分區變更另依[逐型號範例@@3@@同步 @@4@@／@@5@@",
+      "en": "Set version/policy in @@0@@ and configure @@1@@ by the platform table@@2@@Partition edits coordinate @@4@@/@@5@@ through the [model examples@@3@@"
+    },
+    "a1a8821b769511a8": {
+      "source": "@@0@@ @@1@@ 後檢查 @@2@@／@@3@@ 或 @@4@@、@@5@@、完整向量及 @@6@@@@7@@使用本次產生的 @@8@@ @@9@@",
+      "en": "After @@0@@ @@1@@, check @@2@@/@@3@@ or @@4@@, @@5@@, full vectors and @@6@@@@7@@Use the newly generated @@8@@ @@9@@"
+    },
+    "19ed6366a3696635": {
+      "source": "@@0@@．安裝與更新",
+      "en": "@@0@@. Install and update"
+    },
+    "d0d7aed421cab1e4": {
+      "source": "契約變更時先以 @@0@@ 裝新 @@1@@@@2@@@@3@@ 已執行時，先 @@4@@，再 @@5@@ @@6@@，確認後更新 @@7@@",
+      "en": "If the contract changes, install new @@1@@ with a @@0@@ first@@2@@For a running @@3@@, @@4@@, @@5@@ @@6@@ and confirm before updating @@7@@"
+    },
+    "588f6cb1624b48d4": {
+      "source": "@@0@@ @@1@@ 與 @@2@@ 的 @@3@@、介面、分區與 @@4@@ 相符@@5@@等待 @@6@@ 及完整 @@7@@ @@8@@ 確認",
+      "en": "@@0@@ @@1@@ and @@2@@ agree on @@3@@, interface, partition and @@4@@@@5@@Wait for @@6@@ and complete @@7@@ @@8@@ confirmation"
+    },
+    "be55f7ad7e8d489c": {
+      "source": "@@0@@．驗收與恢復",
+      "en": "@@0@@. Accept and recover"
+    },
+    "d53df28692133d6e": {
+      "source": "依[分區與更新驗收@@0@@測試@@1@@記錄自有功能、冷啟動、返回 @@2@@ 及保護範圍",
+      "en": "Follow [partition/update acceptance@@0@@@@1@@Record application functions, cold start, return to @@2@@ and protected ranges"
+    },
+    "162563dd20d50715": {
+      "source": "超限／錯配映像被拒絕，@@0@@ 保持可恢復@@1@@結果不明時保存報告，不自動重送 @@2@@／@@3@@",
+      "en": "Oversized/mismatched images reject and @@0@@ remains recoverable@@1@@Save reports on unknown outcomes without automatic @@2@@/@@3@@ replay"
+    },
+    "2bffbed985ef72a9": {
+      "source": "同型號同板卡只加入一般 @@0@@ 功能時，步驟 @@1@@ 可沿用已核對設定。更換 @@2@@／板卡時，@@3@@ 能閃爍仍不足以證明 @@4@@ @@5@@、@@6@@／@@7@@ 交接或更新配置正確。",
+      "en": "For ordinary @@0@@ changes on the same part/board, step @@1@@ can retain checked settings. When replacing the @@2@@/board, a blinking @@3@@ does not validate the @@4@@ @@5@@, @@6@@/@@7@@ handoff or update configuration."
+    },
+    "ffc213717cb1b220": {
+      "source": "@@0@@ 需要留下哪些程式",
+      "en": "Programs retained in @@0@@"
+    },
+    "b7a71492b76cda3a": {
+      "source": "保留內容",
+      "en": "Retain"
+    },
+    "b922c45ca83bf72a": {
+      "source": "放入自有功能時",
+      "en": "Adding application work"
+    },
+    "d5623379eac757cb": {
+      "source": "保留原先初始化／錯誤處理@@0@@把自己的工作加入既有服務之後",
+      "en": "Keep original initialization/error handling@@0@@Add bounded application work after existing service"
+    },
+    "54283d282777d165": {
+      "source": "收包、解析、狀態、@@0@@／@@1@@、@@2@@ 與回覆完成閘門",
+      "en": "Reception, parser, state, @@0@@/@@1@@, @@2@@ and reply-completion gates"
+    },
+    "e3068b5dcdcf3f0b": {
+      "source": "保留本介面的實作@@0@@不只複製一個 @@1@@ 呼叫",
+      "en": "Keep the selected interface implementation@@0@@Copying a @@1@@ call alone is insufficient"
+    },
+    "626349ff2e533733": {
+      "source": "@@0@@、周邊生成檔",
+      "en": "@@0@@, generated peripherals"
+    },
+    "f6c806c50f2fb894": {
+      "source": "@@0@@／@@1@@／@@2@@、@@3@@、@@4@@ 與平台交接",
+      "en": "@@0@@/@@1@@/@@2@@, @@3@@, @@4@@ and platform handoff"
+    },
+    "b7a1dad87300a9b3": {
+      "source": "更換硬體時改本平台 @@0@@@@1@@核對生成與手寫來源的實際綁定",
+      "en": "Change this platform @@0@@ when hardware changes@@1@@Check actual generated/handwritten source bindings"
+    },
+    "c8dd64777254901b": {
+      "source": "@@0@@／@@1@@、@@2@@、@@3@@、@@4@@ 與保留要求",
+      "en": "@@0@@/@@1@@, @@2@@, @@3@@, @@4@@ and retained requests"
+    },
+    "8f984c9ee5c64bd6": {
+      "source": "一般 @@0@@ 功能先保留原契約@@1@@容量或平台變更再完整同步",
+      "en": "Keep the original contract for ordinary @@0@@ work@@1@@Coordinate the full change for capacity/platform edits"
+    },
+    "e79e20709bbbcde9": {
+      "source": "@@0@@ 已經有 @@1@@／@@2@@。自有程式若有同名函式，合併其中的應用工作，保留範例的初始化、命令服務及返回處理。",
+      "en": "@@0@@ already owns @@1@@/@@2@@. If the application has functions with the same names, merge its application work while preserving sample initialization, command service and return handling."
+    },
+    "7b305c78fb1cd5a9": {
+      "source": "保留本介面的 @@0@@、@@1@@、@@2@@、@@3@@、@@4@@、@@5@@ 與 @@6@@ 來源，以及專案內的 @@7@@／@@8@@ 綁定。",
+      "en": "Keep the selected interface's @@0@@, @@1@@, @@2@@, @@3@@, @@4@@, @@5@@ and @@6@@ sources, together with project-local @@7@@/@@8@@ bindings."
+    },
+    "29d83556d5874657": {
+      "source": "@@0@@ @@1@@／@@2@@ 的 @@3@@ 是 @@4@@。@@5@@ 使用既有查詢與 @@6@@ 路徑，不把整份 @@7@@ @@8@@／@@9@@ 更新流程搬入 @@10@@。",
+      "en": "@@4@@ is the @@3@@ of @@0@@ @@1@@/@@2@@. @@5@@ keeps its existing query/@@6@@ path rather than importing the entire @@7@@ @@8@@/@@9@@ update flow into @@10@@."
+    },
+    "2fabd55626689b33": {
+      "source": "@@0@@ 或平台 @@1@@ 設定、@@2@@、@@3@@、@@4@@ 與清除範圍使用同一份保留 @@5@@ 契約。",
+      "en": "@@0@@ or the platform @@1@@ settings, @@2@@, @@3@@, @@4@@ and initialization ranges share the same retained-@@5@@ contract."
+    },
+    "191b6384f9a006b8": {
+      "source": "一般 @@0@@ @@1@@ 依既有完整轉送契約新增。改 @@2@@ 結構、分區或交接語意時，再同步 @@3@@ 與驗證器。",
+      "en": "Add ordinary @@0@@ @@1@@ within the existing complete dispatch contract. Changes to @@2@@ structure, partition or handoff-semantic changes also update @@3@@ and validators."
+    },
+    "870cc6a55158c4b3": {
+      "source": "@@0@@ 為什麼能返回 @@1@@",
+      "en": "Why @@0@@ can return to @@1@@"
+    },
+    "eb60fdf8a0c7f7e3": {
+      "source": "**@@0@@ 必須保留命令服務。**@@1@@ 無法把任意正在執行、沒有 @@2@@ 服務的程式送回 @@3@@。既有範例已整合處理命令、確認回覆、保存返回要求及 @@4@@ 的程式。",
+      "en": "**@@0@@ must retain command service.** @@1@@ cannot send an arbitrary running program without @@2@@ service back to @@3@@. The samples already integrate command handling, reply confirmation, retained return requests and @@4@@."
+    },
+    "97d5a5810d34477b": {
+      "source": "完整順序為：接收 @@0@@、驗證與準備回覆、確認完整回覆完成、記錄保留 @@1@@ 要求、@@2@@ @@3@@、@@4@@ 消費要求並停留。這不是單純從 @@5@@ 呼叫 @@6@@ 的某個固定位址。",
+      "en": "The full sequence is @@0@@ reception, validation/reply preparation, complete-reply confirmation, retained @@1@@ request, @@2@@ @@3@@ and @@4@@ consumption/stay. It is not simply an @@5@@ call to a fixed @@6@@ address."
+    },
+    "ea0e3e45a1314223": {
+      "source": "[實際函式、保留 @@0@@ 與完整回覆條件@@1@@集中說明此機制。移植時先完成一次 @@2@@ → @@3@@ → @@4@@ @@5@@ 的檢查，再進行 @@6@@ 更新。",
+      "en": "[Actual functions, retained @@0@@ and complete-reply conditions@@1@@ own this mechanism. Check @@2@@ → @@3@@ → @@4@@ @@5@@ once before performing @@6@@ updates during integration."
+    },
+    "e62dbe0d49ea1031": {
+      "source": "常見停點與回查位置",
+      "en": "Common stopping points"
+    },
+    "61c1ead0d9d5d16b": {
+      "source": "回查位置",
+      "en": "Inspect"
+    },
+    "d295a1aead1f1e1b": {
+      "source": "處理方向",
+      "en": "Action"
+    },
+    "c25024dbe30bbc2e": {
+      "source": "@@0@@ 可執行但不回覆 @@1@@",
+      "en": "@@0@@ runs but does not answer @@1@@"
+    },
+    "c041f5a5bfad4a64": {
+      "source": "初始化與 @@0@@ 的資料服務、資料腳位與通訊設定",
+      "en": "Initialization, data service in @@0@@, pins and link settings"
+    },
+    "ce0768351be99b03": {
+      "source": "核對前景服務仍被呼叫@@0@@獨立 @@1@@ 正常不代表資料介面已就緒",
+      "en": "Confirm foreground service is still called@@0@@Working independent @@1@@ does not establish a ready data interface"
+    },
+    "1732c83698b99be0": {
+      "source": "@@0@@ 正常但 @@1@@ 不成功",
+      "en": "@@0@@ works but @@1@@ fails"
+    },
+    "7372af877fb1cd00": {
+      "source": "@@0@@ @@1@@、完整回覆閘門、保留 @@2@@／@@3@@ 與 @@4@@ 啟動讀取",
+      "en": "@@0@@ @@1@@, complete-reply gate, retained @@2@@/@@3@@ and @@4@@ startup read"
+    },
+    "89afbc95d8355187": {
+      "source": "保存原始錯誤並查 @@0@@ 狀態@@1@@不移除回覆完成條件來強行 @@2@@",
+      "en": "Preserve the original error and check @@0@@ state@@1@@Keep the complete-reply condition before @@2@@"
+    },
+    "d14db19098ae7bfb": {
+      "source": "@@0@@ @@1@@ 後仍使用舊映像",
+      "en": "An old image is used after @@0@@ @@1@@"
+    },
+    "f348ef6c4d286600": {
+      "source": "@@0@@ 選取工程、@@1@@ 與實際 @@2@@ 路徑",
+      "en": "Selected @@0@@ project, @@1@@ and actual @@2@@ path"
+    },
+    "f3ab9ce1357d659c": {
+      "source": "核對本次 @@0@@／@@1@@、@@2@@ 版本、@@3@@ 與載入路徑",
+      "en": "Check the current @@0@@/@@1@@, @@2@@ version, @@3@@ and loaded path"
+    },
+    "de5a3ea80c66704b": {
+      "source": "原範例正常，加入應用後異常",
+      "en": "Original sample works but application integration fails"
+    },
+    "68841d0c58cc5076": {
+      "source": "新增 @@0@@、阻塞迴圈、重複 @@1@@／@@2@@、@@3@@ 與 @@4@@",
+      "en": "Added @@0@@s, blocking loops, duplicate @@1@@/@@2@@, @@3@@ and @@4@@"
+    },
+    "c29ceeb206995b8b": {
+      "source": "一次加入一項功能並重新核對 @@0@@／@@1@@@@2@@保留最後可運行配對",
+      "en": "Add one function at a time and recheck @@0@@/@@1@@@@2@@Preserve the last working pair"
+    },
+    "451d0b6363a36db5": {
+      "source": "保留 @@0@@ 與 @@1@@，以及它們在 @@2@@ 的實作與狀態@@3@@每次前景迴圈都讓命令與回覆動作有機會執行",
+      "en": "Retain @@0@@ and @@1@@ together with their implementations/state in @@2@@@@3@@Allow commands and deferred reply actions to run on each foreground iteration"
+    },
+    "7bf57de3cc5b2eb3": {
+      "source": "核對 @@0@@ 完整型號、板卡、資料介面與獨立 @@1@@@@2@@在 @@3@@² @@4@@ 用 @@5@@ → @@6@@ → @@7@@ @@8@@ @@9@@ @@10@@ 匯入各工程，核對 @@11@@ @@12@@",
+      "en": "Ch@@3@@ck the exact @@0@@, board, data interface and independent @@1@@@@2@@@@6@@ each project in e² @@4@@ through @@5@@ → Import → @@7@@ @@8@@ @@9@@ @@10@@ and check @@11@@ @@12@@"
+    },
+    "571a463128db6e5b": {
+      "source": "@@0@@ @@1@@ 的實際保留點",
+      "en": "Actual retention points in @@0@@ @@1@@"
+    },
+    "754641379e637600": {
+      "source": "下表對應各型號的 @@0@@ @@1@@。每組本機 @@2@@ 都保留服務實作與狀態，不只保留呼叫名稱。其他介面依自己的完整回覆條件處理，不能把 @@3@@ 的完成判斷套到 @@4@@ 或 @@5@@。",
+      "en": "This table covers each part's @@0@@ @@1@@. Every local @@2@@ retains service implementation/state, not only call names. Other interfaces use their own complete-reply conditions rather than applying @@3@@ completion checks to @@4@@ or @@5@@."
+    },
+    "2e8d86cf4c6ae743": {
+      "source": "@@0@@ 初始化／前景服務",
+      "en": "@@0@@ initialization/foreground service"
+    },
+    "e2c83712186f72af": {
+      "source": "回覆完成後的返回程式",
+      "en": "Return after reply completion"
+    },
+    "afaf530db3df9c4a": {
+      "source": "@@0@@、@@1@@@@2@@@@3@@ 呼叫 @@4@@",
+      "en": "@@0@@, @@1@@@@2@@@@3@@ calls @@4@@"
+    },
+    "321a09571f73c642": {
+      "source": "@@0@@ 成功後，@@1@@ 動作寫入 @@2@@@@3@@接著呼叫 @@4@@",
+      "en": "After successful @@0@@, @@1@@ writes @@2@@@@3@@Then calls @@4@@"
+    },
+    "f659136f2bc0ab9f": {
+      "source": "@@0@@ 的 @@1@@ 讀取 @@2@@ 的 @@3@@，清除一次性要求，再依映像與返回要求判斷停留。保留 @@4@@ 地址使用所選工程的 @@5@@，不跨型號複製地址。",
+      "en": "@@0@@ @@1@@ reads the @@3@@ at @@2@@, clears the one-shot request and decides whether to stay based on the image/request. Use the selected project's retained @@4@@ @@5@@ rather than copying addresses between parts."
+    },
+    "b78447f5e0eb7037": {
+      "source": "刪掉前景服務、阻塞 @@0@@、改寫保留 @@1@@ 或省略回覆完成閘門，都會改變返回行為。[逐步導入與檢查點@@2@@列出加入自有功能時的保留項目。",
+      "en": "Removing foreground service, blocking @@0@@, overwriting retained @@1@@ or omitting reply-completion gates changes return behavior. [Integration steps and checkpoints@@2@@ identify the retained pieces when adding application functions."
+    },
+    "0f6e72b2d4898a4f": {
+      "source": "**@@0@@ 已在執行時：** [@@1@@ @@2@@ 為何有效、@@3@@ 要保留哪些程式@@4@@",
+      "en": "**@@0@@ is running:** [@@1@@ @@2@@ mechanism and @@3@@ integration requirements@@4@@"
+    },
+    "75323bbd83f09c3b": {
+      "source": "**導入自己的應用：** [從選工程到首次更新的移植步驟@@0@@",
+      "en": "**Integrate an application:** [Step-by-step integration from project selection to first update@@0@@"
+    },
+    "2699929fb06d6ffa": {
+      "source": "**依 @@0@@ 查分區修改範例：** [@@1@@@@2@@ · [@@3@@@@4@@ · [@@5@@@@6@@ · [@@7@@@@8@@",
+      "en": "**Partition resize examples by @@0@@:** [@@1@@@@2@@ · [@@3@@@@4@@ · [@@5@@@@6@@ · [@@7@@@@8@@"
+    },
+    "ebbb4848f78428aa": {
+      "source": "**依 @@0@@ 查分區修改範例：** [@@1@@@@2@@",
+      "en": "**Partition resize examples by @@0@@:** [@@1@@@@2@@"
+    },
+    "7e82c7194ba60ef6": {
+      "source": "**@@0@@ 已在執行時：** [@@1@@@@2@@／[@@3@@@@4@@／[@@5@@@@6@@",
+      "en": "**@@0@@ is running:** [@@1@@@@2@@／[@@3@@@@4@@／[@@5@@@@6@@"
+    },
+    "2803976cdfcf98f9": {
+      "source": "**導入自己的應用：** [@@0@@@@1@@／[@@2@@@@3@@／[@@4@@@@5@@",
+      "en": "**Integrate an application:** [@@0@@@@1@@／[@@2@@@@3@@／[@@4@@@@5@@"
+    },
+    "b3d48ddba31aea87": {
+      "source": "**依 @@0@@ 查分區修改範例：** [@@1@@@@2@@ · [@@3@@@@4@@ · [@@5@@@@6@@ · [@@7@@@@8@@ · [@@9@@@@10@@ · [@@11@@@@12@@",
+      "en": "**Partition resize examples by @@0@@:** [@@1@@@@2@@ · [@@3@@@@4@@ · [@@5@@@@6@@ · [@@7@@@@8@@ · [@@9@@@@10@@ · [@@11@@@@12@@"
+    },
+    "1be5afa4a3831c99": {
+      "source": "[從配對範例導入自己的應用@@0@@",
+      "en": "[Integrate an application from the paired example@@0@@"
+    },
+    "943deceb7adac317": {
+      "source": "@@0@@ 如何回到 @@1@@、需保留的程式",
+      "en": "How @@0@@ returns to @@1@@ and retained programs"
+    },
+    "74be2d196306aa08": {
+      "source": "自己的 @@0@@ 逐步移植",
+      "en": "Step-by-step @@0@@ integration"
+    },
+    "01caf02911f56265": {
+      "source": "@@0@@ 的 @@1@@ 在 @@2@@ 執行 @@3@@，並由 @@4@@ 持續呼叫 @@5@@，處理串列命令與待執行動作。",
+      "en": "@@0@@ @@1@@ runs @@3@@ in @@2@@ and repeatedly calls @@5@@ from @@4@@ to handle serial commands and pending actions."
+    },
+    "dc6a9672c11952ce": {
+      "source": "@@0@@ 如何回到 @@1@@、需保留哪些程式",
+      "en": "How @@0@@ returns to @@1@@ and retained programs"
+    },
+    "60fd06cb0f005659": {
+      "source": "導入自己的 @@0@@：逐步移植",
+      "en": "Step-by-step @@0@@ integration"
+    },
+    "7bafebcd70e0a830": {
+      "source": "**@@0@@ 必須保留命令服務。** @@1@@ 無法把任意正在執行、沒有 @@2@@ 服務的程式送回 @@3@@。既有範例已整合處理命令、確認回覆、保存返回要求及 @@4@@ 的程式。",
+      "en": "**@@0@@ must retain command service.** @@1@@ cannot send an arbitrary running program without @@2@@ service back to @@3@@. The samples already integrate command handling, reply confirmation, retained return requests and @@4@@."
+    },
+    "725bee81381879e9": {
+      "source": "工程角色與檔案用途",
+      "en": "Project roles and file purposes"
+    },
+    "311e654e6f067d5f": {
+      "source": "串列 @@0@@ 的 @@1@@ 在 @@2@@ 執行 @@3@@，並由 @@4@@ 持續呼叫 @@5@@，處理串列命令與待執行動作。",
+      "en": "Serial @@0@@ @@1@@ runs @@3@@ in @@2@@ and repeatedly calls @@5@@ from @@4@@ to handle serial commands and pending actions."
     }
   }
 }

@@ -5,6 +5,15 @@ export const entryCatalog=JSON.parse(await readFile(new URL('./guide_entry_catal
 assert.equal(entryCatalog.schema,1);
 export const guidePlatforms=entryCatalog.platforms;
 export const guideRoot=id=>'../slide_boot_loader_for_'+id+'/';
+export function enterMechanismLinks(){return guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)+p.enter})`).join('／');}
+export function integrationLinks(){return guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)}porting.html#project-integration-walkthrough)`).join('／');}
+export function guideEntryHints(id){
+ const tool=id==='Tool',p=guidePlatforms.find(p=>p.id===id);assert.ok(tool||p,'Registered reading hints');
+ const enter=tool?enterMechanismLinks():`[Enter Boot 為何有效、App 要保留哪些程式](${p.enter})`;
+ const porting=tool?integrationLinks():'[從選工程到首次更新的移植步驟](porting.html#project-integration-walkthrough)';
+ const models=(tool?entryCatalog.models:entryCatalog.models.filter(m=>m.platform===id)).map(m=>`[${m.label}](${tool?guideRoot(m.platform):''}porting.html#${m.partition})`).join(' · ');
+ return '<!-- GUIDE_ENTRY_HINTS_BEGIN -->\n**App 已在執行時：** '+enter+'\n\n**導入自己的應用：** '+porting+'\n\n**依 MCU 查分區修改範例：** '+models+'\n<!-- GUIDE_ENTRY_HINTS_END -->';
+}
 export function platformShortcuts(){
  return '**MCU 系列入口：** '+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)})`).join(' · ');
 }
@@ -43,8 +52,8 @@ export function rootPlatformRows(){
     const root='https://released.github.io/slide_boot_loader_for_'+p.id+'/';
     const link=(label,page)=>`[${label}](${root+page})`;
     return `| [${p.id} Bootloader](${root} "${p.id} Bootloader") | `+
-      link('架構與流程','architecture.html')+'<br>'+link('Metadata／IRQ','app-development.html')+' · '+link('封包格式','protocols.html')+'<br>'+
-      link('MCU／EVM 與範例','examples.html')+' · '+link('Flash 移植','porting.html')+'<br>'+link('耗時與來源報告','experiments.html')+' |';
+      link('架構與流程','architecture.html')+' · '+link('App 返回 Boot',p.enter)+'<br>'+link('Metadata／IRQ','app-development.html')+' · '+link('封包格式','protocols.html')+'<br>'+
+      link('MCU／EVM 與範例','examples.html')+' · '+link('逐步移植','porting.html#project-integration-walkthrough')+' · '+link('Flash 分區範例','porting.html#boot-partition-resize')+'<br>'+link('耗時與來源報告','experiments.html')+' |';
   });
 }
 export function rootPurposeTable(){

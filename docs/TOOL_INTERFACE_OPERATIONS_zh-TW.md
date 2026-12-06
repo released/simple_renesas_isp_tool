@@ -13,6 +13,8 @@
 | --- | --- |
 | MCU 工程、Boot／App 機制、實驗資料 | <!-- GUIDE_DEVICE_LINKS:i2c --> |
 | MCU／EVM 資料與獨立 Log 接線 | <!-- GUIDE_WIRING_LINKS --> |
+| App 如何回到 Boot、需保留哪些程式 | <!-- GUIDE_ENTER_LINKS --> |
+| 導入自己的 App：逐步移植 | <!-- GUIDE_INTEGRATION_LINKS --> |
 | 位址／速率與映像要求 | [通訊設定與更新必要條件](serial-isp.html#serial-update-requirements) |
 | NACK、timeout 或 App 未確認 | [錯誤與未知結果](status-and-reports.html#tool-error-guidance) |
 
@@ -32,6 +34,8 @@ G16 Reference 是另一個唯讀 workflow，不提供 ISP erase／write／jump�
 | --- | --- |
 | MCU 工程、Boot／App 機制、實驗資料 | <!-- GUIDE_DEVICE_LINKS:uart --> |
 | MCU／EVM 資料與獨立 Log 接線 | <!-- GUIDE_WIRING_LINKS --> |
+| App 如何回到 Boot、需保留哪些程式 | <!-- GUIDE_ENTER_LINKS --> |
+| 導入自己的 App：逐步移植 | <!-- GUIDE_INTEGRATION_LINKS --> |
 | 可選 baud 與映像條件 | [通訊設定與更新必要條件](serial-isp.html#serial-update-requirements) |
 | 獨立 Log、RX／TX 診斷及 z/Z | [Device 串列診斷](serial-isp.html#serial-device-diagnostics) |
 <!-- TOOL_UART_END -->
@@ -49,6 +53,8 @@ G16 Reference 是另一個唯讀 workflow，不提供 ISP erase／write／jump�
 | --- | --- |
 | MCU 工程、Boot／App 機制、實驗資料 | <!-- GUIDE_DEVICE_LINKS:xmodem --> |
 | MCU／EVM 資料與獨立 Log 接線 | <!-- GUIDE_WIRING_LINKS --> |
+| App 如何回到 Boot、需保留哪些程式 | <!-- GUIDE_ENTER_LINKS --> |
+| 導入自己的 App：逐步移植 | <!-- GUIDE_INTEGRATION_LINKS --> |
 | CRC16、block、EOT 與 ACK | [Xmodem 協定格式](../slide_boot_loader_for_RL78/xmodem-device.html#xmodem-protocol) |
 | 完成、取消與未知結果 | [共用報告與結果判讀](status-and-reports.html) |
 <!-- TOOL_XMODEM_END -->

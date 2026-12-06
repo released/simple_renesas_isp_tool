@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {rl78ExperimentTables} from './experiment_measurements.mjs';
 import {readerTasks} from './guide_reader_content.mjs';
-import {entryCatalog,guidePlatforms,guideRoot,platformMatrix,platformShortcuts,deviceLinks,wiringLinks} from './guide_entry_content.mjs';
+import {entryCatalog,guidePlatforms,guideRoot,platformMatrix,platformShortcuts,deviceLinks,wiringLinks,guideEntryHints,enterMechanismLinks,integrationLinks} from './guide_entry_content.mjs';
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export const interfaces=[['CAN','can-update','can-device'],['CAN FD','can-fd','can-fd-device'],['I2C','i2c','i2c-device'],['UART','uart','uart-device'],['Xmodem','xmodem','xmodem-device']];
 export function marked(source,name){
@@ -72,7 +72,7 @@ export function bootOverview(platform,config,rhProjection){
     '**接線速查：** '+(platform==='RH850'
       ?'[UART／Xmodem](serial-device.html#rh850-uart-wiring) · [I2C](serial-device.html#rh850-i2c-wiring) · [UART0 Log](serial-device.html#rh850-uart0-wiring) · [CAN／CAN FD](can-device.html#rh850-evm-can-ports)'
       :'[RL78：F13／F24／G16／G22](../slide_simple_renesas_isp_tool/serial-isp.html#serial-rl78-wiring) · [RH850](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)'), '',
-    readerTasks(platform),'<a id="boot-interfaces"></a>','','## 依介面進入主題','','各介面頁頂端提供 MCU 工程與實驗索引；可直接前往指定 MCU 的配置及對應紀錄。','',
+    guideEntryHints(platform),'',readerTasks(platform),'<a id="boot-interfaces"></a>','','## 依介面進入主題','','各介面頁頂端提供 MCU 工程與實驗索引；可直接前往指定 MCU 的配置及對應紀錄。','',
     '<!-- '+(platform==='RL78'?'DEVICE_MODE_NAV':'RH850_MODE_NAV')+'_BEGIN -->',
     '| 介面 | Bootloader、MCU 與實驗入口 | Tool 操作 |','| --- | --- | --- |'];
   for(const [label,operation,page] of interfaces){
@@ -99,10 +99,11 @@ export async function toolTopicPages(tool,web,output,layout){
   const rh=catalog.RH850_DEVICE;
   for(const bus of ['i2c','uart','xmodem','can-fd']){
     const body=bus==='can-fd'?fullMarked(allFd,'FD_UPDATE')+'\n\n[CAN FD 通訊測試](custom-transfer.html#can-fd-custom-transfer)／[RL78 工程與實驗索引](../slide_boot_loader_for_RL78/can-fd-device.html)／[RH850 工程與實驗索引](../slide_boot_loader_for_RH850/can-fd-device.html)。':marked(source,'TOOL_'+bus.toUpperCase()).replace(/^## [^\n]+\n/m,'')
-      .replace(/<!-- GUIDE_DEVICE_LINKS:([a-z0-9]+) -->/g,(_,bus)=>deviceLinks(bus)).replace('<!-- GUIDE_WIRING_LINKS -->',wiringLinks());
-    assert.ok(!/<!-- GUIDE_(?:DEVICE|WIRING)_LINKS/.test(body),'Resolved operation entries '+bus);
+      .replace(/<!-- GUIDE_DEVICE_LINKS:([a-z0-9]+) -->/g,(_,bus)=>deviceLinks(bus)).replace('<!-- GUIDE_WIRING_LINKS -->',wiringLinks())
+      .replace('<!-- GUIDE_ENTER_LINKS -->',enterMechanismLinks()).replace('<!-- GUIDE_INTEGRATION_LINKS -->',integrationLinks());
+    assert.ok(!/<!-- GUIDE_(?:DEVICE|WIRING|ENTER|INTEGRATION)_LINKS/.test(body),'Resolved operation entries '+bus);
     const config=layout.pages[bus];
-    await output(join(root,bus+'.md'),`[知識庫首頁](https://released.github.io/) · [ISP Tool](index.html)\n\n<a id="article_top"></a>\n\n# ${config.title}\n\n${config.description}\n\n${body}\n\n---\n\n[Tool 首頁](index.html) · [共用接線與更新流程](serial-isp.html) · [結果與報告](status-and-reports.html)\n`);
+    await output(join(root,bus+'.md'),`[知識庫首頁](https://released.github.io/) · [ISP Tool](index.html)\n\n<a id="article_top"></a>\n\n# ${config.title}\n\n${config.description}\n\n${guideEntryHints('Tool')}\n\n${body}\n\n---\n\n[Tool 首頁](index.html) · [共用接線與更新流程](serial-isp.html) · [結果與報告](status-and-reports.html)\n`);
     await output(join(root,bus+'.html'),template.replace(/<title>[^]*?<\/title>/,`<title>${config.title}｜Simple Renesas ISP Tool</title>`)
       .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${config.description}">`)
       .replace('<body for="html-export"',`<body for="html-export" data-markdown="${bus}.md"`)
@@ -110,14 +111,15 @@ export async function toolTopicPages(tool,web,output,layout){
   }
   // Existing CAN screenshots and workflow remain intact; FD has its own owner.
   const canPath=join(root,'can-update.md');
-  await output(canPath,(await read(canPath)).replace(/<!-- FD_UPDATE_BEGIN -->[^]*?<!-- FD_UPDATE_END -->/,'[CAN FD 操作](can-fd.html)。').replace(/^# [^\n]+$/m,'# '+layout.pages['can-update'].title));
+  const canBody=(await read(canPath)).replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g,'').replace(/<!-- FD_UPDATE_BEGIN -->[^]*?<!-- FD_UPDATE_END -->/,'[CAN FD 操作](can-fd.html)。').replace(/^# [^\n]+$/m,'# '+layout.pages['can-update'].title+'\n\n'+guideEntryHints('Tool'));
+  await output(canPath,canBody);
   const serialPath=join(root,'serial-isp.md');
   await output(serialPath,(await read(serialPath)).replace(/^# [^\n]+$/m,'# '+layout.pages['serial-isp'].title));
   const home=['<!-- GUIDE_OVERVIEW -->','[知識庫首頁](https://released.github.io/) · '+guidePlatforms.map(p=>`[${p.id} Bootloader](${guideRoot(p.id)})`).join(' · '),'','<a id="article_top"></a>','','# Simple Renesas ISP Tool 操作指南','',
     '透過 MCU bridge 使用 CAN、CAN FD、I2C、UART 或 Xmodem 更新 Device App，並執行各介面的通訊測試。','',
     '[第一次使用：下載](downloads.html) → [連接並識別 Host](operation.html#tool-operation) → 選擇下列介面。','',
     '**接線速查：** [RL78：F13／F24／G16／G22](serial-isp.html#serial-rl78-wiring) · [RH850：UART／Xmodem、I2C 與 Log](../slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring) · [RA6：EK-RA6M3](../slide_boot_loader_for_RA6/serial-device.html#ra6m3-evm-wiring)','',
-    readerTasks('Tool'),'<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
+    guideEntryHints('Tool'),'',readerTasks('Tool'),'<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
   for(const [label,page,device] of interfaces)home.push(`| ${label} | [設定、更新與通訊測試](${page}.html) | `+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)+device}.html)`).join('／')+' |');
   home.push('<!-- ISP_MODE_NAV_END -->','','## 共用功能','','| 主題 | 直接入口 |','| --- | --- |',
     '| BIN／live 欄位、完成與錯誤判讀 | [欄位與報告](status-and-reports.html) |',
@@ -125,7 +127,7 @@ export async function toolTopicPages(tool,web,output,layout){
     '| CAN 通訊測試 | [Custom Transfer](custom-transfer.html) |',
     '| Tool、Host、Device 的資料流 | [CAN 協定逐層導讀](can-protocol.html) |',
     '| 更新 bridge 自己的 Host App | [Misc／Host 自身更新](host-firmware.html) |',
-    '| Bootloader 架構、Metadata、IRQ 與移植 | [RL78](../slide_boot_loader_for_RL78/)／[RH850](../slide_boot_loader_for_RH850/) |',
+    '| Bootloader 架構、Metadata、IRQ 與移植 | '+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)})`).join('／')+' |',
     '','工程存在、支援的更新介面與實板驗證範圍分開判讀；各型號的配置與紀錄由 MCU 指南集中說明。','',
     '<!-- RH850_DEVICE_BEGIN -->','<a id="rh850-can-device"></a>','','## '+rh.title,'',`[${rh.title}](https://released.github.io/${rh.owner}/${rh.entry})`,'<!-- RH850_DEVICE_END -->');
   await output(join(root,'index.md'),home.join('\n')+'\n');
