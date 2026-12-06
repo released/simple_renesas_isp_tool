@@ -109,7 +109,7 @@ for(const [site,config] of Object.entries(layout)){
     assert.equal(route(hash),null,'unknown/malformed fragment does not redirect '+hash);
   }
   assert.equal(route('#'+Object.keys(map.aliases)[0],true),null,'existing local anchor wins');
-  if(site!=='slide_boot_loader_for_RH850'){
+  if(site==='slide_boot_loader_for_RL78'||site==='slide_simple_renesas_isp_tool'){
     const link=files.index.match(/<!-- RH850_DEVICE_BEGIN -->([^]*?)<!-- RH850_DEVICE_END -->/);
     assert.ok(link&&link[1].includes('slide_boot_loader_for_RH850/'),'independent RH850 navigation');
     assert.ok(link[1].length<700&&!link[1].includes('```mermaid'),'short RH850 navigation only');
@@ -121,7 +121,7 @@ assert.ok(app.includes('"guide:ready"'),'navigation ready event');
 const homeUrls=[];
 for(const file of ['README.md','README.html']){
   const source=await readFile(join(web,file),'utf8');
-  const urls=[...source.matchAll(/https:\/\/released\.github\.io\/(slide_(?:boot_loader_for_(?:RL78|RH850)|simple_renesas_isp_tool))\/[^\s)"<>]*/g)];
+  const urls=[...source.matchAll(/https:\/\/released\.github\.io\/(slide_(?:boot_loader_for_(?:RL78|RH850|RA6)|simple_renesas_isp_tool))\/[^\s)"<>]*/g)];
   homeUrls.push(urls.map(m=>m[0]).sort());
   for(const match of urls){
     const url=new URL(match[0]);const path=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;

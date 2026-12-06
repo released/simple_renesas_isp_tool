@@ -11,6 +11,7 @@ import {serialTransportBodies} from './serial_guide_content.mjs';
 import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 import {syncGuideLanguages} from './sync_guide_languages.mjs';
+import {projectRa6Guide} from './ra6_guide_content.mjs';
 import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer,rh850SerialTransfer} from './experiment_measurements.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 assert.ok(process.argv[2],'Supply the explicit WebRoot');
@@ -237,6 +238,7 @@ const bodies={
 };
 const pages=Object.keys(layout.pages).filter(n=>n!=='index');
 await bootloaderNavigation(tool,web,output,Object.fromEntries(Object.entries(bodies).map(([page,body])=>[page,localLinks(body)])),await serialTransportBodies(tool,'RL78'));
+await projectRa6Guide(tool,web,output);
 const mapPath=join(root,'guide-map.json');
 try{await stat(mapPath);}catch(e){if(e.code!=='ENOENT')throw e;if(check)throw e;pending.set(mapPath,JSON.stringify({version:1,pages:layout.pages,aliases:{}},null,2)+'\n');}
 if(!check){
@@ -247,4 +249,4 @@ if(!check){
 const entryCheck=spawnSync(process.execPath,[join(tool,'scripts/sync_guide_entries.mjs'),web,...(check?['--check']:[])],{encoding:'utf8',windowsHide:true});
 assert.equal(entryCheck.status,0,entryCheck.stdout+entryCheck.stderr);
 await syncGuideLanguages(web,{check});
-console.log(`PASS RH850 canonical chapters/report summaries/256 metadata bytes: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);
+console.log(`PASS common MCU/Tool projection; RH850 chapter/report/256-byte metadata controls: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

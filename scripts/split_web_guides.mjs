@@ -1,5 +1,5 @@
 // One-time mechanical migration; refresh only regenerates legacy routes from
-// the committed map. Canonical chapters continue to use their PowerShell syncs.
+// the committed map. Canonical chapters use the shared JavaScript projection.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
@@ -37,13 +37,17 @@ for(const [site,config] of Object.entries(layout)){
   if(mode==='--refresh'){
     const map=JSON.parse(await readFile(join(root,'guide-map.json'),'utf8'));
     map.pages=config.pages;
-    const seen=new Set(),owners=new Map();
+    const seen=new Set(),owners=new Map(),ambiguous=new Set();
     for(const page of Object.keys(config.pages)){
       const source=await readFile(join(root,page+'.md'),'utf8');
       for(const match of source.matchAll(/<a id="([^"]+)"><\/a>/g)){
         const id=match[1];if(id==='article_top')continue;
-        assert.ok(!seen.has(id),'duplicate stable anchor across chapters '+site+'/'+id);seen.add(id);
-        map.aliases[id]={page:page+'.html',anchor:id};
+        if(seen.has(id)){
+          assert.equal(config.anchorScope,'page','duplicate stable anchor across chapters '+site+'/'+id);
+          ambiguous.add(id);delete map.aliases[id];owners.delete(id);continue;
+        }
+        seen.add(id);
+        if(!ambiguous.has(id))map.aliases[id]={page:page+'.html',anchor:id};
         owners.set(id,page+'.html');
       }
     }

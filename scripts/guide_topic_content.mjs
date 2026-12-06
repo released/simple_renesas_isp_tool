@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {rl78ExperimentTables} from './experiment_measurements.mjs';
 import {readerTasks} from './guide_reader_content.mjs';
-import {entryCatalog,guidePlatforms,guideRoot,platformMatrix} from './guide_entry_content.mjs';
+import {entryCatalog,guidePlatforms,guideRoot,platformMatrix,platformShortcuts,deviceLinks,wiringLinks} from './guide_entry_content.mjs';
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export const interfaces=[['CAN','can-update','can-device'],['CAN FD','can-fd','can-fd-device'],['I2C','i2c','i2c-device'],['UART','uart','uart-device'],['Xmodem','xmodem','xmodem-device']];
 export function marked(source,name){
@@ -98,7 +98,9 @@ export async function toolTopicPages(tool,web,output,layout){
   const catalog=JSON.parse(await read(join(tool,'scripts/web_guide_sections.json')));
   const rh=catalog.RH850_DEVICE;
   for(const bus of ['i2c','uart','xmodem','can-fd']){
-    const body=bus==='can-fd'?fullMarked(allFd,'FD_UPDATE')+'\n\n[CAN FD 通訊測試](custom-transfer.html#can-fd-custom-transfer)／[RL78 工程與實驗索引](../slide_boot_loader_for_RL78/can-fd-device.html)／[RH850 工程與實驗索引](../slide_boot_loader_for_RH850/can-fd-device.html)。':marked(source,'TOOL_'+bus.toUpperCase()).replace(/^## [^\n]+\n/m,'');
+    const body=bus==='can-fd'?fullMarked(allFd,'FD_UPDATE')+'\n\n[CAN FD 通訊測試](custom-transfer.html#can-fd-custom-transfer)／[RL78 工程與實驗索引](../slide_boot_loader_for_RL78/can-fd-device.html)／[RH850 工程與實驗索引](../slide_boot_loader_for_RH850/can-fd-device.html)。':marked(source,'TOOL_'+bus.toUpperCase()).replace(/^## [^\n]+\n/m,'')
+      .replace(/<!-- GUIDE_DEVICE_LINKS:([a-z0-9]+) -->/g,(_,bus)=>deviceLinks(bus)).replace('<!-- GUIDE_WIRING_LINKS -->',wiringLinks());
+    assert.ok(!/<!-- GUIDE_(?:DEVICE|WIRING)_LINKS/.test(body),'Resolved operation entries '+bus);
     const config=layout.pages[bus];
     await output(join(root,bus+'.md'),`[知識庫首頁](https://released.github.io/) · [ISP Tool](index.html)\n\n<a id="article_top"></a>\n\n# ${config.title}\n\n${config.description}\n\n${body}\n\n---\n\n[Tool 首頁](index.html) · [共用接線與更新流程](serial-isp.html) · [結果與報告](status-and-reports.html)\n`);
     await output(join(root,bus+'.html'),template.replace(/<title>[^]*?<\/title>/,`<title>${config.title}｜Simple Renesas ISP Tool</title>`)
@@ -129,7 +131,7 @@ export async function toolTopicPages(tool,web,output,layout){
   await output(join(root,'index.md'),home.join('\n')+'\n');
   const devicePath=join(root,'device-guides.md');
   const device=await read(devicePath);
-  const matrix=/(\n## Device firmware 與工程說明\n\n)\|[^]*?(?=\n\n)/;
+  const matrix=/(\n## Device firmware 與工程說明\n\n)[^]*?(?=\n\n- 下列連結)/;
   assert.match(device,matrix);
-  await output(devicePath,device.replace(matrix,(_,heading)=>heading+platformMatrix()));
+  await output(devicePath,device.replace(matrix,(_,heading)=>heading+platformShortcuts()+'\n\n'+platformMatrix()));
 }

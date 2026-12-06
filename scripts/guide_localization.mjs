@@ -1,6 +1,7 @@
 // Authored English templates translate prose; technical literals stay source-owned.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {guidePlatforms} from './guide_entry_content.mjs';
 
 export const hasCjk=text=>/[\u3400-\u9fff]/u.test(text);
 const literal=/`+[^`]*`+|\]\([^\n)]*\)|<[^>\n]+>|https?:\/\/[^\s<>]+|[A-Za-z0-9_][A-Za-z0-9_./,:=+%()-]*/g;
@@ -10,7 +11,7 @@ export function templateFor(text){
   return {template,values,id:createHash('sha256').update(template).digest('hex').slice(0,16)};
 }
 export function prepareLanguageShell(html,site,key){
-  assert.match(site,/^slide_(?:boot_loader_for_(?:RL78|RH850)|simple_renesas_isp_tool)$/);
+  assert.ok(site==='slide_simple_renesas_isp_tool'||guidePlatforms.some(p=>site==='slide_boot_loader_for_'+p.id),'Registered guide site');
   assert.match(key,/^[A-Za-z0-9_./-]+\.md$/);
   if(!/<body[^>]*data-guide-runtime="2\.0"/.test(html))return html;
   html=html.replace(/\sdata-language-page="[^"]*"/g,'')

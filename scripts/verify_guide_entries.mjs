@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {entryCatalog,guidePlatforms,rootPlatformRows,rootPurposeTable,taskTable,taskDestination,platformMatrix} from './guide_entry_content.mjs';
+import {entryCatalog,guidePlatforms,rootPlatformRows,rootPurposeTable,taskTable,taskDestination,platformMatrix,platformShortcuts,deviceLinks,wiringLinks} from './guide_entry_content.mjs';
 const read=path=>readFile(path,'utf8').then(s=>s.replace(/\r\n/g,'\n'));
 export function checkRootEntries(source){
   for(const row of rootPlatformRows())assert.ok(source.includes(row),'Equal platform coverage in the root entry');
@@ -35,6 +35,8 @@ export async function verifyGuideEntries(web){
   const tool=join(web,'slide_simple_renesas_isp_tool');
   assert.ok((await read(join(tool,'index.md'))).includes(taskTable('Tool')),'Tool routes include all platforms');
   assert.ok((await read(join(tool,'device-guides.md'))).includes(platformMatrix()),'Tool matrix covers all platforms');
+  assert.ok((await read(join(tool,'device-guides.md'))).includes(platformShortcuts()),'Visible narrow platform shortcuts');
+  for(const bus of ['i2c','uart','xmodem']){const page=await read(join(tool,bus+'.md'));assert.ok(page.includes(deviceLinks(bus))&&page.includes(wiringLinks()),'Complete operation entries '+bus);}
   const ra=await read(join(web,'slide_boot_loader_for_RA6/index.md'));
   assert.match(ra,/\| CAN \| 此套 RA6M3 工程未提供/);
   assert.match(ra,/\| CAN FD \| 此套 RA6M3 工程未提供/);

@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop';$repo=Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'workspace_paths.ps1')
 . (Join-Path $PSScriptRoot 'web_guide_projection.ps1')
 $WebRoot=Get-CompanionPath -Kind Web -ExplicitPath $WebRoot
-$arguments=@((Join-Path $PSScriptRoot 'sync_rh850_guides.mjs'),$WebRoot)
+$arguments=@((Join-Path $PSScriptRoot 'sync_bootloader_guides.mjs'),$WebRoot)
 if($CheckOnly){$arguments+='--check'}
 foreach($name in $ReportName){
     if($name -notmatch '^[A-Za-z0-9_.-]+\.json$'){throw 'ReportName must be a JSON basename.'}

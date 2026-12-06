@@ -5,8 +5,9 @@ import {resolve,join,relative,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {transformGuideMarkdown,prepareLanguageShell,labelChinesePdfDownloads} from './guide_localization.mjs';
+import {guidePlatforms} from './guide_entry_content.mjs';
 
-export const guideSites=['slide_boot_loader_for_RL78','slide_boot_loader_for_RH850','slide_simple_renesas_isp_tool'];
+export const guideSites=[...guidePlatforms.map(p=>'slide_boot_loader_for_'+p.id),'slide_simple_renesas_isp_tool'];
 const excluded=new Set(['AGENTS.md','SCREENSHOT_CHECKLIST.md','PUBLIC_CONTENT_GUIDELINES_zh-TW.md']);
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const read=path=>readFile(path,'utf8').then(text=>text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
@@ -44,7 +45,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null}={}){
     const routes=new Set(files.map(path=>relative(web,path).replaceAll('\\','/')));
     assert.ok(selected.every(path=>routes.has(path)),'Private selection must contain existing readers');
   }
-  for(const site of guideSites)maps[site]={schema:1,title:site==='slide_simple_renesas_isp_tool'?'Simple Renesas ISP Tool':site.includes('RH850')?'RH850 Bootloader':'RL78 Bootloader',navigation:{},pages:{}};
+  for(const site of guideSites)maps[site]={schema:1,title:site==='slide_simple_renesas_isp_tool'?'Simple Renesas ISP Tool':site.replace('slide_boot_loader_for_','')+' Bootloader',guideRoots:guideSites.map(s=>'/'+s+'/'),navigation:{},pages:{}};
   for(const path of files){
     const route=relative(web,path).replaceAll('\\','/');
     if(selected&&!selected.includes(route))continue;
@@ -79,7 +80,9 @@ export async function syncGuideLanguages(web,{check=false,selected=null}={}){
     throw Error('Missing '+missing.size+' authored English templates; no output written.\n'+JSON.stringify(sample,null,2));
   }
   if(!selected){
-    assert.equal(files.length,59,'Complete bilingual publication requires all 59 readers');
+    const expected=[];
+    for(const site of guideSites){const declared=JSON.parse(await read(join(web,site,'web-site.json')));for(const reader of declared.localizedReaders)expected.push(site+'/'+reader.source);}
+    assert.deepEqual(files.map(p=>relative(web,p).replaceAll('\\','/')).sort(),expected.sort(),'Complete declared bilingual reader scope');
     const runtime=await read(join(web,'assets/guide-language.js'));
     for(const [site,map] of Object.entries(maps)){
       const path=join(web,site,'web-site.json');
@@ -90,7 +93,9 @@ export async function syncGuideLanguages(web,{check=false,selected=null}={}){
       declaration.dependencies=(declaration.dependencies||[]).filter(item=>item.path!=='assets/guide-language.js');
       declaration.dependencies.push({path:'assets/guide-language.js',sha256:digest(runtime)});
       const metadata='// Generated from the authored guide language catalog.\nwindow.webGuideLocales='+JSON.stringify(map).replaceAll('<','\\u003c')+';\n';
-      declaration.runtimeFiles={...declaration.runtimeFiles,'guide-languages.js':digest(metadata)};
+      const ownedRuntime={};
+      for(const name of Object.keys(declaration.runtimeFiles||{}))ownedRuntime[name]=digest(await read(join(web,site,name)));
+      declaration.runtimeFiles={...ownedRuntime,'guide-languages.js':digest(metadata)};
       pending.set(path,JSON.stringify(declaration,null,2)+'\n');
     }
   }

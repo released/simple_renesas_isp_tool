@@ -5,6 +5,14 @@ export const entryCatalog=JSON.parse(await readFile(new URL('./guide_entry_catal
 assert.equal(entryCatalog.schema,1);
 export const guidePlatforms=entryCatalog.platforms;
 export const guideRoot=id=>'../slide_boot_loader_for_'+id+'/';
+export function platformShortcuts(){
+ return '**MCU 系列入口：** '+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)})`).join(' · ');
+}
+export function deviceLinks(bus){
+ assert.ok(['i2c','uart','xmodem'].includes(bus));
+ return guidePlatforms.map(p=>`[${p.id} ${bus==='i2c'?'I2C':bus==='uart'?'UART':'Xmodem'}](${guideRoot(p.id)+bus}-device.html)`).join('／');
+}
+export function wiringLinks(){return guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)+p.wiring})`).join('／');}
 export function taskDestination(task,id){
   const platform=guidePlatforms.find(p=>p.id===id);
   assert.ok(platform,'Known platform '+id);

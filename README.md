@@ -135,6 +135,7 @@ for Generate Code, Rebuild and I2C address representation.
 | Host App configuration and firmware build | [Host engineering guide](docs/SHARED_CONSOLE_BRIDGE_GUIDE_zh-TW.md#host-app-engineering) |
 | PC-to-host transport protocol | [Host Link v2](docs/HOST_LINK_PROTOCOL_V2.md) |
 | Adding a device profile or host backend | [Target profiles](docs/TARGET_PROFILE_GUIDE.md) / [Host backends](docs/HOST_BACKEND_GUIDE.md) |
+| Maintaining bilingual MCU web guides | [Markdown sources and JavaScript projection](docs/WEB_GUIDE_MAINTENANCE.md) |
 
 ## Build from source
 

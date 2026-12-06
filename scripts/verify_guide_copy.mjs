@@ -4,9 +4,10 @@ import {readFile,readdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {formatGuideCopy} from './guide_copy_format.mjs';
+import {guidePlatforms} from './guide_entry_content.mjs';
 
 export async function verifyGuideCopy(web){
-const sites=['slide_boot_loader_for_RL78','slide_boot_loader_for_RH850','slide_simple_renesas_isp_tool'];
+const sites=[...guidePlatforms.map(p=>'slide_boot_loader_for_'+p.id),'slide_simple_renesas_isp_tool'];
 const excluded=new Set(['AGENTS.md','PUBLIC_CONTENT_GUIDELINES_zh-TW.md','SCREENSHOT_CHECKLIST.md']);
 let pages=0,commands=0;
 async function inspect(root){
