@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports)
+param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports,[string]$EvidenceDirectory)
 $ErrorActionPreference='Stop'
 if($Baseline -and $Maintenance){throw 'Select baseline or maintenance verification separately.'}
 if($Reports -and ($Baseline -or $Maintenance)){throw 'Select report verification separately.'}
@@ -6,6 +6,11 @@ $project=Split-Path -Parent $PSScriptRoot
 $hub=[IO.Path]::GetFullPath((Join-Path $project '..\#READ_ME_FIRST#'))
 . (Join-Path $hub 'scripts\invoke_hub_test.ps1')
 $guideEvidenceDirectory=if($Reports -and $env:WEB_REPORT_NARROW_ONLY -eq '1'){Join-Path $project 'docs\internal\web_optimization_20261207_r8_r9\narrow-final'}elseif($Reports){Join-Path $project 'docs\internal\web_optimization_20261207_r8_r9\verified'}elseif($Maintenance){Join-Path $project 'docs\internal\web_optimization_20261207_r5_r7\verified'}else{Join-Path $project ('docs\internal\web_optimization_20261207\'+$(if($Baseline){'baseline-browser'}elseif($env:WEB_OPT_FAST -eq '1'){'keyboard-final'}else{'verified'}))}
+if($EvidenceDirectory){
+ $guideEvidenceDirectory=[IO.Path]::GetFullPath($EvidenceDirectory)
+ $boundary=[IO.Path]::GetFullPath((Join-Path $project 'docs/internal')).TrimEnd('\')+'\'
+ if(!$guideEvidenceDirectory.StartsWith($boundary,[StringComparison]::OrdinalIgnoreCase)){throw 'Evidence must remain in project-local docs/internal.'}
+}
 $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4 isolated projection and browser verification' -MaxBytes 600MB -Action {
  param($run)
  $node=(Get-Command node -CommandType Application | Select-Object -First 1).Source

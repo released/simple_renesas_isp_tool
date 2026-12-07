@@ -26517,6 +26517,38 @@
     "6db6b4b1152b831c": {
       "source": "所選資料介面、@@0@@、@@1@@、@@2@@ 與平台交接",
       "en": "Selected data interface, @@0@@, @@1@@, @@2@@ and platform handoff"
+    },
+    "299cb3fb427d754e": {
+      "source": "條件：@@0@@ @@1@@、@@2@@、@@3@@ @@4@@、@@5@@ 位址 @@6@@。",
+      "en": "Conditions: @@0@@ @@1@@, @@2@@, @@3@@ @@4@@ and @@5@@ address @@6@@."
+    },
+    "4f3a9014defbca60": {
+      "source": "正式 @@0@@ 與 @@1@@／@@2@@／@@3@@／@@4@@／@@5@@／@@6@@ @@7@@ 測試 @@8@@ 均為 @@9@@。",
+      "en": "The default @@0@@ and @@1@@ / @@2@@ / @@3@@ / @@4@@ / @@5@@ / @@6@@ @@7@@ test @@8@@ images all report @@9@@."
+    },
+    "65ccc06288cb472e": {
+      "source": "六次 @@0@@ → @@1@@ 均由單次 @@2@@ 後的 @@3@@ @@4@@ 確認。",
+      "en": "All six @@0@@ → @@1@@ transitions were confirmed by @@3@@ @@4@@ after a single @@2@@."
+    },
+    "658700500779091b": {
+      "source": "@@0@@ @@1@@。@@2@@ @@3@@ @@4@@ 為 @@5@@，不代表整體 @@6@@ 已證明零錯誤。",
+      "en": "@@0@@ reports @@1@@. @@2@@ @@3@@ @@4@@ remains @@5@@; this does not establish an error-free @@6@@."
+    },
+    "42f34a87768cf56f": {
+      "source": "@@0@@ 診斷文字的 @@1@@ 不等於 @@2@@ 二進位封包遺失，也不能用不完整的 @@3@@ 推定完整收發計數。",
+      "en": "Diagnostic text @@1@@ on @@0@@ is separate from binary @@2@@ packet loss. An incomplete @@3@@ cannot establish complete receive/transmit counts."
+    },
+    "a6ee47f25f20c8cf": {
+      "source": "耗時依各次更新報告的 @@0@@ 與分階段數值，不使用下一次操作前顯示的前次結果。",
+      "en": "Timings use @@0@@ and phase values from each update report, rather than the previous result shown before the next operation."
+    },
+    "d0b5eb98ae9afa30": {
+      "source": "三次 @@0@@／@@1@@ @@2@@／@@3@@ 測試通過，各次 @@4@@ @@5@@ @@6@@ @@7@@ 亦通過。",
+      "en": "Three @@0@@ / @@1@@ @@2@@ / @@3@@ tests passed, each followed by a successful @@4@@ @@5@@ @@6@@ @@7@@."
+    },
+    "d1cc2f0ffaada474": {
+      "source": "@@0@@ 的 @@1@@ 診斷擷取包含六筆 @@2@@ 通知，保留此觀察限制。",
+      "en": "The @@0@@ @@1@@ diagnostic capture contains six @@2@@ notices. This observation limit is retained."
     }
   }
 }

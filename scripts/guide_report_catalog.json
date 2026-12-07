@@ -1,4 +1,11 @@
 [
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_1048576b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_131072b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_1998848b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_23044b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_262144b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_524288b.html",
+  "slide_boot_loader_for_RA6/data/ra6m3_i2c_65536b.html",
   "slide_boot_loader_for_RA6/data/ra6m3_uart_1048576b.html",
   "slide_boot_loader_for_RA6/data/ra6m3_uart_131072b.html",
   "slide_boot_loader_for_RA6/data/ra6m3_uart_1998848b.html",

@@ -7,6 +7,7 @@
 - [實驗資料與確認範圍](#experiment-scope)
 - [量測條件與來源](#measurement-method)
 - [I2C ISP 實板量測](#ra6m3-i2c-update-measurements)
+- [I2C Custom Transfer 實板紀錄](#ra6m3-i2c-transfer-measurements)
 - [UART ISP 實板量測](#ra6m3-uart-update-measurements)
 - [UART Custom Transfer 實板紀錄](#ra6m3-uart-transfer-measurements)
 - [Xmodem ISP 實板量測](#ra6m3-xmodem-update-measurements)
@@ -22,7 +23,7 @@
 
 | 介面 | 更新紀錄 | Transfer 紀錄 |
 | --- | --- | --- |
-| I2C | [量測表](#ra6m3-i2c-update-measurements) | 尚無實板紀錄 |
+| I2C | [量測表與結果限制](#ra6m3-i2c-update-measurements) | [獨立 Transfer 紀錄](#ra6m3-i2c-transfer-measurements) |
 | UART | [量測表與結果限制](#ra6m3-uart-update-measurements) | [獨立 Transfer 紀錄](#ra6m3-uart-transfer-measurements) |
 | Xmodem | [量測表與結果限制](#ra6m3-xmodem-update-measurements) | [獨立 Transfer 紀錄](#ra6m3-xmodem-transfer-measurements) |
 
@@ -46,6 +47,23 @@
 <!-- GUIDE_MEASUREMENTS:i2c-current -->
 
 [工程與接線](i2c-device.html#upgrade-ra6m3-i2c).
+
+- 條件：EK-RA6M3 v1、IIC2、100 kHz、7-bit 位址 `0x20`。
+- 正式 App 與 64／128／256／512／1024／1952 KiB 測試 BIN 均為 PASS。
+- 每筆皆確認 END CRC、APP_READY 與完整 256-byte installed metadata。
+- 六次 App → Boot 均由單次 ENTER 後的 live Boot 確認。
+- Tool `link_retries=0`。Host counter assessment 為 UNAVAILABLE，不代表整體 bus 已證明零錯誤。
+- UART 診斷文字的 LOG_DROP 不等於 I2C 二進位封包遺失，也不能用不完整的 trace 推定完整收發計數。
+- 耗時依各次更新報告的 `elapsed_ms` 與分階段數值，不使用下一次操作前顯示的前次結果。
+
+<a id="ra6m3-i2c-transfer-measurements"></a>
+
+## I2C Custom Transfer 實板紀錄
+
+- 三次 PING／96-byte ECHO／counters 測試通過，各次 final live INFO refresh 亦通過。
+- Standalone Transfer 不載入 App BIN、不擦寫 Flash。
+- [來源紀錄識別與 SHA256](data/ra6m3_i2c_transfer.json)。
+- Transfer 的 UART 診斷擷取包含六筆 LOG_DROP 通知，保留此觀察限制。
 
 <a id="ra6m3-uart-update-measurements"></a>
 
