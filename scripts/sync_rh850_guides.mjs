@@ -5,12 +5,13 @@ import {readFile,writeFile,mkdir,readdir,stat} from 'node:fs/promises';
 import {resolve,join,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {spawnSync} from 'node:child_process';
 import {bootloaderNavigation} from './bootloader_guide_navigation.mjs';
 import {serialTransportBodies} from './serial_guide_content.mjs';
 import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 import {syncGuideLanguages} from './sync_guide_languages.mjs';
+import {splitWebGuides} from './split_web_guides.mjs';
+import {syncGuideEntries} from './sync_guide_entries.mjs';
 import {projectRa6Guide} from './ra6_guide_content.mjs';
 import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer,rh850SerialTransfer} from './experiment_measurements.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
@@ -241,12 +242,21 @@ await bootloaderNavigation(tool,web,output,Object.fromEntries(Object.entries(bod
 await projectRa6Guide(tool,web,output);
 const mapPath=join(root,'guide-map.json');
 try{await stat(mapPath);}catch(e){if(e.code!=='ENOENT')throw e;if(check)throw e;pending.set(mapPath,JSON.stringify({version:1,pages:layout.pages,aliases:{}},null,2)+'\n');}
-if(!check){
- for(const [path,text] of pending){await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
- const result=spawnSync(process.execPath,[join(tool,'scripts/split_web_guides.mjs'),web,'--refresh'],{encoding:'utf8',windowsHide:true});
- assert.equal(result.status,0,result.stdout+result.stderr);
-}
-const entryCheck=spawnSync(process.execPath,[join(tool,'scripts/sync_guide_entries.mjs'),web,...(check?['--check']:[])],{encoding:'utf8',windowsHide:true});
-assert.equal(entryCheck.status,0,entryCheck.stdout+entryCheck.stderr);
-await syncGuideLanguages(web,{check});
+// Validate routes, entries and translations against the planned content first.
+// Expected authoring errors must leave every existing destination unchanged.
+const io={
+ readFile:async(path,encoding)=>pending.has(resolve(path))
+   ?(encoding?pending.get(resolve(path)):Buffer.from(pending.get(resolve(path)))):readFile(path,encoding),
+ writeFile:async(path,text)=>{
+  path=resolve(path);let old=null;try{old=await utf8(path);}catch(e){if(e.code!=='ENOENT')throw e;}
+  text=String(text).replace(/\r\n/g,'\n');
+  if(old!==text){if(check)throw Error('Guide projection differs: '+path);pending.set(path,text);}
+  else pending.delete(path);
+ }
+};
+await splitWebGuides(web,{io});
+await syncGuideEntries(web,{check,io});
+await syncGuideLanguages(web,{check,io});
+if(!check)for(const [path,text] of pending){await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
+
 console.log(`PASS common MCU/Tool projection; RH850 chapter/report/256-byte metadata controls: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

@@ -26493,6 +26493,30 @@
     "76832529c0d38c92": {
       "source": "其他介面將後續步驟的工程名稱換成[所選的 @@0@@／@@1@@ 配對@@2@@@@3@@生成器與 @@4@@ 使用該介面表列的設定。",
       "en": "For another interface, replace project names in subsequent steps with the [selected @@0@@/@@1@@ pair@@2@@@@3@@Use that interface table's generator and @@4@@ settings."
+    },
+    "7bdf71d2dbe2b2a2": {
+      "source": "本流程沿用所選型號與資料介面的 @@0@@／@@1@@ 配對及預設分區。先把應用功能加入 @@2@@，再分別調整板卡、介面或分區。",
+      "en": "Use the @@0@@/@@1@@ pair and default partition for the selected model and data interface. Add application features to @@2@@ before changing the board, interface or partition."
+    },
+    "414006a39b1fa28e": {
+      "source": "依介面選擇配對與保留服務",
+      "en": "Select the pair and retained services by interface"
+    },
+    "4304d80889921291": {
+      "source": "工程名稱、初始化與前景服務均使用所選介面表的內容。下列八步適用各介面，實際函式、@@0@@ 與映像設定回查同一張表。",
+      "en": "Use the project names, initialization and foreground services from the selected interface table. The eight steps apply to every interface. Refer to that same table for actual functions, @@0@@ and image settings."
+    },
+    "27314ad4024e1717": {
+      "source": "依所選介面表的「@@0@@ 保留服務」，保留初始化、命令解析與回覆完成處理@@1@@每次前景迴圈都讓命令與回覆動作有機會執行",
+      "en": "Retain initialization, command parsing and reply completion from the selected interface table’s retained @@0@@ services@@1@@Allow command and reply processing on each foreground iteration"
+    },
+    "e4f67fab6a24bbe9": {
+      "source": "@@0@@ 與 @@1@@ 保留所選介面表列出的服務@@2@@實際初始化與前景函式見[介面配對@@3@@",
+      "en": "Keep the services listed for the selected interface in @@0@@ and @@1@@@@2@@See [interface pairs@@3@@ for actual initialization and foreground functions"
+    },
+    "6db6b4b1152b831c": {
+      "source": "所選資料介面、@@0@@、@@1@@、@@2@@ 與平台交接",
+      "en": "Selected data interface, @@0@@, @@1@@, @@2@@ and platform handoff"
     }
   }
 }

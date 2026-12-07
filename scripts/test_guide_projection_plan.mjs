@@ -1,0 +1,47 @@
+// Exercise the production coordinator with isolated authored inputs and outputs.
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir,readdir,cp} from 'node:fs/promises';
+import {join,resolve,extname,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
+const [web,work]=process.argv.slice(2);assert.ok(web&&work,'Explicit website and owned work directory required');
+const toolCopy=join(work,'tool'),webCopy=join(work,'released.github.io');
+const keep=new Set(['.mjs','.json','.md','.html','.js','.css']);
+async function copyTree(from,to){
+ await mkdir(to,{recursive:true});
+ for(const item of await readdir(from,{withFileTypes:true})){
+  if(item.isSymbolicLink())throw Error('Fixture source must not contain links');
+  if(['internal','.git','node_modules'].includes(item.name))continue;
+  const source=join(from,item.name),target=join(to,item.name);
+  if(item.isDirectory())await copyTree(source,target);
+  else if(keep.has(extname(item.name)))await cp(source,target);
+ }
+}
+await copyTree(join(tool,'scripts'),join(toolCopy,'scripts'));
+await copyTree(join(tool,'docs'),join(toolCopy,'docs'));
+for(const site of ['slide_boot_loader_for_RL78','slide_boot_loader_for_RH850','slide_boot_loader_for_RA6','slide_simple_renesas_isp_tool','assets'])await copyTree(join(web,site),join(webCopy,site));
+for(const name of ['README.md','README.html'])await cp(join(web,name),join(webCopy,name));
+const run=()=>spawnSync(process.execPath,[join(toolCopy,'scripts/sync_rh850_guides.mjs'),webCopy],{encoding:'utf8',timeout:60000,windowsHide:true,maxBuffer:2*1024*1024});
+async function snapshot(folder){
+ const rows={};async function walk(path){for(const item of await readdir(path,{withFileTypes:true})){const file=join(path,item.name);if(item.isDirectory())await walk(file);else rows[relative(folder,file)]=createHash('sha256').update(await readFile(file)).digest('hex');}}await walk(folder);return rows;
+}
+const control=run();assert.equal(control.status,0,control.stdout+control.stderr);
+const stable=await snapshot(webCopy),second=run();assert.equal(second.status,0,second.stdout+second.stderr);assert.deepEqual(await snapshot(webCopy),stable,'Normal sync is idempotent');
+const catalogPath=join(toolCopy,'docs/i18n/guide_english.json'),catalogText=await readFile(catalogPath,'utf8');
+const catalog=JSON.parse(catalogText);delete catalog.templates['414006a39b1fa28e'];await writeFile(catalogPath,JSON.stringify(catalog));
+// Force an earlier valid planned change as well as the late translation failure.
+const stalePath=join(webCopy,'slide_boot_loader_for_RL78/porting.md');await writeFile(stalePath,(await readFile(stalePath,'utf8')).replace('## 從配對範例導入自己的應用','## Stale planned content'));
+const before=await snapshot(webCopy),missing=run();assert.notEqual(missing.status,0);assert.match(missing.stderr,/authored English templates/);assert.deepEqual(await snapshot(webCopy),before,'Missing translation must not write earlier projections');
+await writeFile(catalogPath,catalogText);
+const mapPath=join(webCopy,'slide_boot_loader_for_RA6/guide-map.json'),mapText=await readFile(mapPath,'utf8');await writeFile(mapPath,'{invalid');
+const badBefore=await snapshot(webCopy),badRoute=run();assert.notEqual(badRoute.status,0);assert.match(badRoute.stderr,/JSON|SyntaxError/);assert.deepEqual(await snapshot(webCopy),badBefore,'Invalid route must not write earlier projections');
+await writeFile(mapPath,mapText);
+const entryPath=join(webCopy,'README.html'),entryText=await readFile(entryPath,'utf8');await writeFile(entryPath,entryText.replace('>RA6 Bootloader</a>','>Missing entry</a>'));
+const entryBefore=await snapshot(webCopy),badEntry=run();assert.notEqual(badEntry.status,0);assert.match(badEntry.stderr,/standalone HTML row RA6/);assert.deepEqual(await snapshot(webCopy),entryBefore,'Invalid entry must not write earlier projections');
+await writeFile(entryPath,entryText);
+const recovered=run();assert.equal(recovered.status,0,recovered.stdout+recovered.stderr);
+const final=await snapshot(webCopy);assert.deepEqual(Object.keys(final).filter(path=>final[path]!==stable[path]),[],'Corrected inputs recover the normal exact projection');
+const records={control:'PASS',idempotence:'PASS',missingTranslation:'REJECTED_UNCHANGED',invalidRoute:'REJECTED_UNCHANGED',invalidEntry:'REJECTED_UNCHANGED',recovery:'PASS'};
+await writeFile(join(work,'projection-results.json'),JSON.stringify(records,null,2)+'\n');console.log('PASS planned projection: normal, idempotent, three unchanged rejection paths and recovery');

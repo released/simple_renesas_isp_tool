@@ -32,10 +32,11 @@ export function checkModelExamples(id,body){
 export function checkWalkthrough(family,body){
  const section=body.match(/<!-- PROJECT_INTEGRATION_BEGIN -->([^]*?)<!-- PROJECT_INTEGRATION_END -->/)?.[1];assert.ok(section,'Integration walkthrough '+family);
  for(let i=1;i<=8;i++)assert.match(section,new RegExp('^\\| '+i+'[.．]' ,'m'),'Checkpoint '+i+' '+family);
- for(const name of {RL78:['IspBoardInit()','IspRuntimeInit(ISP_MODE_APP)','IspRuntimePoll()'],RH850:['RuntimeStart()','RuntimePoll()'],RA6:['Ra6m3BoardInit()','IspProjectInit()','IspProjectPoll()']}[family])assert.ok(section.includes(name),'Actual retained API '+name);
+ assert.ok(section.includes('](#profile-porting-paths)'),'Selected-interface API owner '+family);
+ assert.ok(!/IspRuntimePoll\(\)|RuntimePoll\(\)|IspProjectPoll\(\)/.test(section),'No transport-specific service in common checkpoints '+family);
  for(const name of ['custom_func.c','hal/isp','hal/image','hal/device','metadata','linker','startup','APP_READY'])assert.ok(section.includes(name),'Integration ownership '+name);
  assert.ok(section.includes(']('+guidePlatforms.find(p=>p.id===family).enter+')'),'Direct App return explanation '+family);
- for(const model of entryCatalog.models.filter(m=>m.platform===family))assert.ok(section.includes(model.example),'Selected MCU pair '+model.id);
+ for(const model of entryCatalog.models.filter(m=>m.platform===family))assert.ok(section.includes('#porting-profile-'+model.id+'-'),'Selected MCU interface entry '+model.id);
  return section;
 }
 export async function verifyGuideIntegration(web){
@@ -45,7 +46,7 @@ export async function verifyGuideIntegration(web){
   const root=join(web,'slide_boot_loader_for_'+family);
   for(const suffix of ['.md','.en.md']){
    const body=await read(join(root,'porting'+suffix));checkWalkthrough(family,body);
-   assert.throws(()=>checkWalkthrough(family,body.replaceAll({RL78:'IspRuntimePoll()',RH850:'RuntimePoll()',RA6:'IspProjectPoll()'}[family],'removed()')),/Actual retained API/,'Missing service control');
+   assert.throws(()=>checkWalkthrough(family,body.replaceAll('](#profile-porting-paths)','](#missing-profile)')),/Selected-interface API owner/,'Missing selected-profile owner control');
    if(family==='RL78')for(const id of ['f13','f24','g16']){
     const section=checkModelExamples(id,body);cases+=suffix==='.md'?2:0;
     assert.throws(()=>checkModelExamples(id,body.replace(section,section.replace(/\| (?:App 完整容量|Complete App capacity)[^\n]*/i,'| App capacity | `0x1234` | `0x1234` |'))),/Model App capacity/,'Wrong per-model capacity control');

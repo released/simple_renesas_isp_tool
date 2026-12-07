@@ -122,6 +122,14 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
               '[診斷欄位與計數範圍](../slide_boot_loader_for_RL78/uart-device.html#serial-uart-diagnostics)依對應公開工程判讀。');
         }
       }
+      if (page === 'porting') {
+        const source = await read(join(tool, 'docs', platform === 'RL78'
+          ? 'RL78_BOOT_APP_PORTING_GUIDE_zh-TW.md' : 'RH850_BOOT_APP_PORTING_GUIDE_zh-TW.md'));
+        const pattern = /<!-- PROJECT_INTEGRATION_BEGIN -->[^]*?<!-- PROJECT_INTEGRATION_END -->/;
+        assert.match(body, pattern, 'Existing integration section ' + platform);
+        assert.match(source, pattern, 'Canonical integration section ' + platform);
+        body = body.replace(pattern, source.match(pattern)[0]);
+      }
       body = body.replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g, '');
       body = body.replace(/<!-- DEVICE_UPGRADE_PATHS_BEGIN -->[^]*?<!-- DEVICE_UPGRADE_PATHS_END -->\s*/g, '');
       body = body.replace(/<!-- MODEL_DETAILS_BEGIN -->[^]*?<!-- MODEL_DETAILS_END -->\s*/g, '');

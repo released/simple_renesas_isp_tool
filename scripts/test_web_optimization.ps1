@@ -1,0 +1,50 @@
+param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly)
+$ErrorActionPreference='Stop'
+$project=Split-Path -Parent $PSScriptRoot
+$hub=[IO.Path]::GetFullPath((Join-Path $project '..\#READ_ME_FIRST#'))
+. (Join-Path $hub 'scripts\invoke_hub_test.ps1')
+$guideEvidenceDirectory=Join-Path $project ('docs\internal\web_optimization_20261207\'+$(if($Baseline){'baseline-browser'}elseif($env:WEB_OPT_FAST -eq '1'){'keyboard-final'}else{'verified'}))
+$result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4 isolated projection and browser verification' -MaxBytes 600MB -Action {
+ param($run)
+ $node=(Get-Command node -CommandType Application | Select-Object -First 1).Source
+ $runFile=Join-Path $run.Work 'run.json'
+ [IO.File]::WriteAllText($runFile,($run|ConvertTo-Json),(New-Object Text.UTF8Encoding($false)))
+ Register-HubArtifact -Run $run -Path $runFile -Producer 'Owned test identity'
+ $saved=@{}
+ foreach($name in @('WEB_TEST_OUTPUT','WEB_TEST_RUN_FILE','WEB_TEST_HUB_ROOT','WEB_OPT_PROFILE_CATALOG')){$saved[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
+ try {
+  $env:WEB_TEST_OUTPUT=Join-Path $run.Work 'browser'
+  $env:WEB_TEST_RUN_FILE=$runFile
+  $env:WEB_TEST_HUB_ROOT=$hub
+  $env:WEB_OPT_PROFILE_CATALOG=Join-Path $project 'docs\data\boot_flash_usage.json'
+  New-Item -ItemType Directory -Path $env:WEB_TEST_OUTPUT | Out-Null
+  if(!$Baseline -and !$BrowserOnly){
+   & $node (Join-Path $PSScriptRoot 'test_guide_projection_plan.mjs') $WebRoot $run.Work
+   if($LASTEXITCODE){throw 'Planned projection regression failed.'}
+  }
+  $mode=if($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
+  $worker=Start-Process -FilePath $node -WindowStyle Hidden -PassThru -ArgumentList @(('"{0}"' -f (Join-Path $WebRoot 'scripts\test_web_runtime.mjs')),$mode) -RedirectStandardOutput (Join-Path $run.Work 'stdout.txt') -RedirectStandardError (Join-Path $run.Work 'stderr.txt')
+  [void]$worker.Handle
+  Register-HubTestProcess -Run $run -ProcessId $worker.Id
+  if(!$worker.WaitForExit(480000)){throw 'Focused guide browser check timed out.'}
+  Get-Content (Join-Path $run.Work 'stdout.txt') -Encoding UTF8
+  Get-Content (Join-Path $run.Work 'stderr.txt') -Encoding UTF8
+  if($worker.ExitCode){throw ('Focused browser exit '+$worker.ExitCode)}
+ } finally {foreach($name in $saved.Keys){[Environment]::SetEnvironmentVariable($name,$saved[$name],'Process')}}
+} -Teardown {
+ param($run)
+ foreach($identity in (Read-HubTestRun $run.Root).processes){if(Test-HubProcessAlive $identity){Stop-Process -Id $identity.pid -ErrorAction Stop;Wait-Process -Id $identity.pid -Timeout 15 -ErrorAction SilentlyContinue}}
+} -CollectArtifacts {
+ param($run)
+ foreach($file in Get-ChildItem -LiteralPath $run.Work -File -Recurse -Force){Register-HubArtifact -Run $run -Path $file.FullName -Producer 'Fresh isolated guide fixture, browser profile or generated result'}
+} -Evidence {
+ param($run)
+ New-Item -ItemType Directory -Path $guideEvidenceDirectory -Force | Out-Null
+ foreach($name in @('stdout.txt','stderr.txt','projection-results.json','browser\results-optimization.json','browser\optimization.png','browser\view-failure.png','browser\RA6_BOOTLOADER_zh-Hant.pdf','browser\RA6_BOOTLOADER_en.pdf','browser\RL78_BOOT_APP_PORTING_GUIDE_zh-TW.pdf','browser\RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf')){
+  $path=Join-Path $run.Work $name
+  if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
+ }
+}
+$result.Output | ForEach-Object {Write-Host $_}
+$result | Select-Object Success,Outcome,CleanupRemoved,Errors | ConvertTo-Json -Depth 5
+if(!$result.Success){exit 1}

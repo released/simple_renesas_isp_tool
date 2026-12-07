@@ -1,13 +1,14 @@
 // One-time mechanical migration; refresh only regenerates legacy routes from
 // the committed map. Canonical chapters use the shared JavaScript projection.
 import assert from 'node:assert/strict';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile as fsReadFile,writeFile as fsWriteFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
-const web=resolve(process.argv[2]||'');
-const mode=process.argv[3];
-assert.ok(process.argv[2]&&['--migrate','--refresh'].includes(mode),'supply web root and --migrate/--refresh');
+export async function splitWebGuides(web,{mode='--refresh',baselinePath=null,selectedSite=null,io={}}={}){
+web=resolve(web);
+const readFile=io.readFile||fsReadFile,writeFile=io.writeFile||fsWriteFile;
+assert.ok(['--migrate','--refresh'].includes(mode),'supply web root and --migrate/--refresh');
 const layout=JSON.parse(await readFile(join(tool,'scripts/web_guide_layout.json'),'utf8'));
 const bootTopics=JSON.parse(await readFile(join(tool,'scripts/bootloader_guide_contract.json'),'utf8'));
 const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -28,11 +29,11 @@ function aliasesScript(aliases,pages){
 }
 let baseline;
 if(mode==='--migrate'){
-  assert.ok(process.argv[4],'supply the pre-migration browser results.json');
-  baseline=JSON.parse(await readFile(process.argv[4],'utf8'));
+  assert.ok(baselinePath,'supply the pre-migration browser results.json');
+  baseline=JSON.parse(await readFile(baselinePath,'utf8'));
 }
 for(const [site,config] of Object.entries(layout)){
-  if(process.argv[5]&&site!==process.argv[5])continue;
+  if(selectedSite&&site!==selectedSite)continue;
   const root=join(web,site);
   if(mode==='--refresh'){
     const map=JSON.parse(await readFile(join(root,'guide-map.json'),'utf8'));
@@ -208,4 +209,11 @@ for(const [site,config] of Object.entries(layout)){
   // public monolithic guide or an authoring input for later synchronization.
   await writeFile(join(snapshot,'migration.json'),JSON.stringify({chunks:chunks.map(c=>({page:c.page,start:c.start,end:c.end})),headings},null,2));
   console.log('SPLIT',site,pages.length,'chapters',Object.keys(map.aliases).length,'legacy anchors');
+}
+
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ assert.ok(process.argv[2],'Supply the canonical website root');
+ assert.ok(['--migrate','--refresh'].includes(process.argv[3]),'Supply --migrate or --refresh');
+ await splitWebGuides(process.argv[2],{mode:process.argv[3],baselinePath:process.argv[4],selectedSite:process.argv[5]});
 }

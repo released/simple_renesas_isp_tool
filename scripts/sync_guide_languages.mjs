@@ -33,7 +33,9 @@ export async function readerFiles(web){
   for(const site of guideSites)await walk(join(web,site));
   return files.sort();
 }
-export async function syncGuideLanguages(web,{check=false,selected=null}={}){
+export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={}){
+  const read=path=>(io.readFile||readFile)(path,'utf8').then(text=>text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
+  const write=io.writeFile||writeFile;
   web=resolve(web);
   const catalog=JSON.parse(await read(join(tool,'docs/i18n/guide_english.json')));
   assert.equal(catalog.schema,1);assert.equal(catalog.language,'en');
@@ -64,7 +66,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null}={}){
     const englishName=basename(path).replace(/\.md$/,'.en.md');
     const englishPath=path.replace(/\.md$/,'.en.md');
     const title=/^#\s+(.+)$/m.exec(english)?.[1];assert.ok(title,'A translated reader title is required: '+route);
-    const item={english:englishName,title,description:title,headings:headings(source),source_sha256:digest(source),
+    const item={english:englishName,title,description:title,headings:headings(source),source_sha256:digest(source),english_sha256:digest(english),
       ...(key.startsWith('basic_uart_i2c/')?{brand:'RL78 Basic UART / I2C'}:{})};
     maps[site].pages[key]=item;
     if(!key.includes('/'))maps[site].navigation[key.replace(/\.md$/,'')]=title;
@@ -105,7 +107,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null}={}){
   for(const [path,expected] of pending){
     let current=null;try{current=await read(path);}catch(error){if(error.code!=='ENOENT')throw error;}
     if(check)assert.equal(current,expected,'Bilingual source/projection differs: '+path);
-    else if(current!==expected)await writeFile(path,expected);
+    else if(current!==expected)await write(path,expected);
   }
   console.log('PASS '+Object.values(maps).reduce((n,map)=>n+Object.keys(map.pages).length,0)+' paired reader sources'+(check?' (read-only)':''));
   return {maps,pending};
