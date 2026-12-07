@@ -48,6 +48,7 @@ export async function verifyProfilePorting(web){
  let paths=0;
  for(const row of catalog.rows)for(const suffix of ['.md','.en.md']){
   const root=join(web,'slide_boot_loader_for_'+row.platform),porting=await read(join(root,'porting'+suffix)),mechanism=await read(join(root,(row.platform==='RA6'?'app-development':'architecture')+suffix));
+  assert.match(porting,/後續步驟的工程名稱換成|replace project names in subsequent steps/,'Reference names use the selected interface pair');
   const {body,entry}=validateProfilePath(row,porting,mechanism);
   const page={'CAN':'can-device','CAN FD':'can-fd-device','I2C':'i2c-device','UART':'uart-device','Xmodem':'xmodem-device'}[row.interface];
   const interfaceBody=await read(join(root,page+suffix));

@@ -26485,6 +26485,14 @@
     "0c9edaf30e2a9f8c": {
       "source": "下圖整理共用更新原則。@@0@@ @@1@@ 的實際回覆與 @@2@@ 條件另見[所選介面程式@@3@@。",
       "en": "The diagram summarizes shared update principles. See the [selected interface program@@3@@ for actual @@0@@ @@1@@ reply and @@2@@ conditions."
+    },
+    "51522d00c760bc83": {
+      "source": "以下參數以 @@0@@ 參考工程命名。",
+      "en": "The parameters below use @@0@@ reference-project names."
+    },
+    "76832529c0d38c92": {
+      "source": "其他介面將後續步驟的工程名稱換成[所選的 @@0@@／@@1@@ 配對@@2@@@@3@@生成器與 @@4@@ 使用該介面表列的設定。",
+      "en": "For another interface, replace project names in subsequent steps with the [selected @@0@@/@@1@@ pair@@2@@@@3@@Use that interface table's generator and @@4@@ settings."
     }
   }
 }
