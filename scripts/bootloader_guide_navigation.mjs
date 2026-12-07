@@ -8,6 +8,7 @@ import {readerPages} from './guide_reader_content.mjs';
 import {prepareLanguageShell} from './guide_localization.mjs';
 import {guideEntryHints,chapterPlatformLinks} from './guide_entry_content.mjs';
 import {rl78PortingContent} from './rl78_porting_content.mjs';
+import {flashWorkshop} from './flash_workshop_content.mjs';
 // A fresh Windows checkout may use CRLF; chapter separators are parsed as LF.
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
 export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={}){
@@ -90,6 +91,7 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
         :block+'\n\n'+selected['can-device'];
     }
     if(!index)selected.porting=rl78PortingContent(await read(join(tool,'docs/RL78_BOOT_APP_PORTING_GUIDE_zh-TW.md')),upgrades.profiles);
+    selected.porting+=await flashWorkshop(tool,platform);
     const expanded=await topicBodies(tool,platform,selected,web,output);
     for(const [i,page] of pages.entries()){
       assert.equal(config.pages[page].title,contract[page].title,'equal chapter title '+site+'/'+page);

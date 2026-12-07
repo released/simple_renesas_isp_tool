@@ -6,12 +6,12 @@
     {"id": "RA6", "enter": "app-development.html#app-enter-boot", "wiring": "serial-device.html#ra6m3-evm-wiring"}
   ],
   "models": [
-    {"id":"f13","label":"RL78/F13","platform":"RL78","example":"uart-device.html#upgrade-f13-uart","partition":"boot-partition-f13"},
-    {"id":"f24","label":"RL78/F24","platform":"RL78","example":"uart-device.html#upgrade-f24-uart","partition":"boot-partition-f24"},
-    {"id":"g16","label":"RL78/G16","platform":"RL78","example":"uart-device.html#upgrade-g16-uart","partition":"boot-partition-g16"},
-    {"id":"g22","label":"RL78/G22","platform":"RL78","example":"uart-device.html#upgrade-g22-uart","partition":"boot-partition-g22"},
-    {"id":"rh850","label":"RH850/F1KM-S1","platform":"RH850","example":"uart-device.html#upgrade-rh850-uart","partition":"boot-partition-resize"},
-    {"id":"ra6m3","label":"RA6M3","platform":"RA6","example":"uart-device.html#upgrade-ra6m3-uart","partition":"boot-partition-resize"}
+    {"id":"f13","label":"RL78/F13","platform":"RL78","example":"uart-device.html#upgrade-f13-uart","partition":"boot-partition-f13","flash_library":"FSL Type01"},
+    {"id":"f24","label":"RL78/F24","platform":"RL78","example":"uart-device.html#upgrade-f24-uart","partition":"boot-partition-f24","flash_library":"RFD Type02"},
+    {"id":"g16","label":"RL78/G16","platform":"RL78","example":"uart-device.html#upgrade-g16-uart","partition":"boot-partition-g16","flash_library":"RFSP Type01"},
+    {"id":"g22","label":"RL78/G22","platform":"RL78","example":"uart-device.html#upgrade-g22-uart","partition":"boot-partition-g22","flash_library":"RFD Type01"},
+    {"id":"rh850","label":"RH850/F1KM-S1","platform":"RH850","example":"uart-device.html#upgrade-rh850-uart","partition":"boot-partition-resize","flash_library":"FCL Type T01"},
+    {"id":"ra6m3","label":"RA6M3","platform":"RA6","example":"uart-device.html#upgrade-ra6m3-uart","partition":"boot-partition-resize","flash_library":"FSP Flash HP"}
   ],
   "navigation_profiles": [
     {"key":"ra6m3-i2c","platform":"RA6","model":"RA6M3","bus":"I2C","page":"i2c-device","part":"R7FA6M3AH3CFC","github_published":true,"transfer":"Sample_Project_RA6M3_I2C_Slave_Transfer","boot":"Sample_Project_RA6M3_ISP_Boot_loader_I2C","app":"Sample_Project_RA6M3_ISP_Boot_loader_I2C_app"},

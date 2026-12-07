@@ -14,6 +14,7 @@ chapter navigation and language runtime.
 | RA6 portable measurement fields | `docs/data/ra6_guide_measurements.json` |
 | Boot footprint data | `docs/data/boot_flash_usage.json` |
 | English translations bound to source text | `docs/i18n/guide_english.json` |
+| Protocol-independent Flash/IDE workshop for every model | `docs/FLASH_LIBRARY_WORKSHOP_zh-TW.md` and `scripts/flash_workshop_content.mjs` |
 
 ## Authoring and checking
 
@@ -32,6 +33,14 @@ node scripts/sync_bootloader_guides.mjs <released.github.io checkout> --check
   or page projection.
 - PDFs are exported from the same rendered print chapter in each language.
   Inspect changed tables and figures after export.
+- The Flash workshop joins the existing porting chapter through the shared
+  JavaScript planner. Model quick links and vendor-library search terms use the
+  existing navigation catalog; no separate platform renderer is required.
+- `scripts/test_flash_workshop.mjs` checks the workshop's language/technical
+  bindings. `scripts/test_web_optimization.ps1 -FlashWorkshop -WebRoot <checkout>`
+  checks actual model journeys and exports six focused PDFs plus the RA6 books.
+  Exports use the shared print layout and public URLs rather than loopback links.
+  Firmware compilation and board acceptance remain separate.
 
 Technical literals, links, diagram branches and headings remain bound across the
 language pair. New MCU families extend the shared catalog and layout, with

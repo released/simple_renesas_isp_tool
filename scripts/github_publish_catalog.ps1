@@ -18,6 +18,13 @@ function Test-ToolPublicationPath([string]$Path) {
     # Documentation uses the same explicit board-accepted scope as the guides.
     # This does not release MCU runtime sources or add firmware repositories.
     if($path -cin @('docs/DEVICE_APP_UPGRADE_PATHS_zh-TW.md',
+                    'docs/FLASH_LIBRARY_WORKSHOP_zh-TW.md',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RL78_zh-Hant.pdf',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RL78_en.pdf',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RH850_zh-Hant.pdf',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RH850_en.pdf',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RA6_zh-Hant.pdf',
+                    'docs/FLASH_LIBRARY_WORKSHOP_RA6_en.pdf',
                     'docs/Device_App_Upgrade_Guide_zh-TW.pdf',
                     'docs/data/device_upgrade_paths.json',
                     'scripts/device_upgrade_content.mjs',

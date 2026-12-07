@@ -14,6 +14,7 @@ export function repositoryProfiles(profiles=legacy,entries=navigationEntries){
   assert.ok(!keys.has(profile.key),'Unique navigation profile');keys.add(profile.key);
   const model=entries.models.find(m=>m.id===(profile.platform==='RL78'?profile.model.toLowerCase():profile.platform==='RA6'?'ra6m3':'rh850'));
   assert.ok(model&&model.platform===profile.platform,'Known navigation model');
+  assert.match(model.flash_library||'',/^(?:FSL Type01|RFD Type0[12]|RFSP Type01|FCL Type T01|FSP Flash HP)$/,'Explicit vendor Flash library');
   assert.ok(['CAN','CAN FD','I2C','UART','Xmodem'].includes(profile.bus),'Known interface');
   assert.equal(profile.key,model.id+'-'+busId(profile.bus),'Model/interface identity');
   assert.match(profile.part||'',/^[A-Za-z0-9_]+$/,'Explicit MCU part');
@@ -39,6 +40,7 @@ export function profileRoutes(profile){
   operation:'/slide_simple_renesas_isp_tool/'+(id==='can'?'can-update':id)+'.html',
   porting:root+'porting.html#porting-profile-'+profile.key,
   partition:root+'porting.html#'+model.partition,
+  flash:root+'porting.html#flash-only-'+model.id,
   examples:root+profile.page+'.html#upgrade-'+profile.key,
   wiring,
   experiments:root+'experiments.html#'+(profile.platform==='RL78'&&can?'rl78-':'')+profile.key+'-update-measurements',
@@ -46,13 +48,14 @@ export function profileRoutes(profile){
  };
 }
 export function finderCatalog(){
- const profiles=repositoryProfiles().map(p=>({key:p.key,platform:p.platform,model:p.model_id,label:p.label,bus:busId(p.bus),busLabel:p.bus,part:p.part,routes:profileRoutes(p),repositories:p.github_published?Object.fromEntries(['transfer','boot','app'].map(role=>[role,'https://github.com/released/'+p[role]])):{}}));
- const tasks=[...navigationEntries.tasks.map(t=>({id:t.id,zh:t.zh,en:t.en})),{id:'partition',zh:'Flash 分區修改範例',en:'Flash partition examples'},{id:'errors',zh:'錯誤、Warning 與未確認結果',en:'Errors, warnings and unconfirmed results'}];
+ const profiles=repositoryProfiles().map(p=>({key:p.key,platform:p.platform,model:p.model_id,label:p.label,bus:busId(p.bus),busLabel:p.bus,part:p.part,flashLibrary:navigationEntries.models.find(m=>m.id===p.model_id).flash_library,routes:profileRoutes(p),repositories:p.github_published?Object.fromEntries(['transfer','boot','app'].map(role=>[role,'https://github.com/released/'+p[role]])):{}}));
+ const tasks=[...navigationEntries.tasks.map(t=>({id:t.id,zh:t.zh,en:t.en})),{id:'partition',zh:'Flash 分區修改範例',en:'Flash partition examples'},{id:'flash',zh:'自訂協定的 Flash library／IDE 教學',en:'Flash library/IDE with a custom protocol'},{id:'errors',zh:'錯誤、Warning 與未確認結果',en:'Errors, warnings and unconfirmed results'}];
  const general=navigationEntries.platforms.flatMap(platform=>navigationEntries.tasks.filter(t=>t.id!=='operation').map(t=>{
   const url=new URL(t.page||platform[t.id],'https://released.github.io'+platformPath(platform.id));
   return {platform:platform.id,task:t.id,url:url.pathname+url.hash};
  }));
  general.push({platform:'Tool',task:'operation',url:'/slide_simple_renesas_isp_tool/index.html#tool-interfaces'},{platform:'Tool',task:'errors',url:'/slide_simple_renesas_isp_tool/status-and-reports.html#tool-error-guidance'});
+ for(const platform of navigationEntries.platforms)general.push({platform:platform.id,task:'flash',url:platformPath(platform.id)+'porting.html#flash-library-workshop'});
  const data={schema:1,models:navigationEntries.models.map(m=>({id:m.id,label:m.label,platform:m.platform})),buses:[['can','CAN'],['can-fd','CAN FD'],['i2c','I2C'],['uart','UART'],['xmodem','Xmodem']],tasks,profiles,general};
  return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex')};
 }

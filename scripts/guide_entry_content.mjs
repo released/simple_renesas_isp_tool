@@ -12,7 +12,8 @@ export function guideEntryHints(id){
  const enter=tool?enterMechanismLinks():`[Enter Boot 為何有效、App 要保留哪些程式](${p.enter})`;
  const porting=tool?integrationLinks():'[從選工程到首次更新的移植步驟](porting.html#project-integration-walkthrough)';
  const models=(tool?entryCatalog.models:entryCatalog.models.filter(m=>m.platform===id)).map(m=>`[${m.label}](${tool?guideRoot(m.platform):''}porting.html#${m.partition})`).join(' · ');
- return '<!-- GUIDE_ENTRY_HINTS_BEGIN -->\n**App 已在執行時：** '+enter+'\n\n**導入自己的應用：** '+porting+'\n\n**依 MCU 查分區修改範例：** '+models+'\n\n'+problemLinks()+'\n<!-- GUIDE_ENTRY_HINTS_END -->';
+ const flash=(tool?entryCatalog.models:entryCatalog.models.filter(m=>m.platform===id)).map(m=>`[${m.label}](${tool?guideRoot(m.platform):''}porting.html#flash-only-${m.id})`).join(' · ');
+ return '<!-- GUIDE_ENTRY_HINTS_BEGIN -->\n**App 已在執行時：** '+enter+'\n\n**導入自己的應用：** '+porting+'\n\n**依 MCU 查分區修改範例：** '+models+'\n\n**自訂協定，只導入 Flash／IDE：** '+flash+'\n\n'+problemLinks()+'\n<!-- GUIDE_ENTRY_HINTS_END -->';
 }
 export function problemLinks(){
  const root='../slide_simple_renesas_isp_tool/';

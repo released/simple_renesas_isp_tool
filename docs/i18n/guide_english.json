@@ -26573,6 +26573,854 @@
     "d1cc2f0ffaada474": {
       "source": "@@0@@ 的 @@1@@ 診斷擷取包含六筆 @@2@@ 通知，保留此觀察限制。",
       "en": "The @@0@@ @@1@@ diagnostic capture contains six @@2@@ notices. This observation limit is retained."
+    },
+    "920c99a6f49408f7": {
+      "source": "自訂協定：@@0@@ @@1@@ 與 @@2@@ 實作路徑",
+      "en": "Custom protocol: @@0@@ @@1@@ and @@2@@ walkthrough"
+    },
+    "da822b619e6b47d4": {
+      "source": "本路徑適用已有自訂 @@0@@ 與量產通訊協定，只需要建立 @@1@@ @@2@@／@@3@@、導入 @@4@@ @@5@@ 及安排交接的工程。",
+      "en": "This path covers @@1@@ @@2@@/@@3@@ projects, @@4@@ @@5@@ integration and handoff for a design with an existing custom @@0@@ and production protocol."
+    },
+    "40501e0d74a67227": {
+      "source": "不需要本套範例的 @@0@@、@@1@@ @@2@@、@@3@@、@@4@@ 或更新封包。",
+      "en": "The example @@0@@, @@1@@ @@2@@, @@3@@, @@4@@ and update packets are not prerequisites."
+    },
+    "81ba6de9c23491da": {
+      "source": "保留的是 @@0@@ @@1@@、@@2@@ 驅動、@@3@@ 執行、中斷與交接所需的平台機制。",
+      "en": "The retained platform mechanisms are @@0@@ @@1@@, @@2@@ drivers, @@3@@ execution, interrupts and handoff."
+    },
+    "71925b86ef53ccc5": {
+      "source": "下列位址沿用目前串列範例的保守分區。空出的 @@0@@／@@1@@ 區可填 @@2@@，不把那些欄位當作啟動條件。",
+      "en": "Addresses below retain the current serial examples' conservative partitions. Unused @@0@@/@@1@@ areas can contain @@2@@; those fields do not authorize startup."
+    },
+    "83048b34569719e4": {
+      "source": "這是新建工程的操作與設計範例。現有範例的板端結果不代表新工程、自訂協定或新分區也已完成板端驗收。",
+      "en": "These are project-creation and design examples. Existing board results do not establish acceptance of a new project, custom protocol or partition."
+    },
+    "a22bd017efe2919e": {
+      "source": "閱讀順序與交付物",
+      "en": "Reading order and deliverables"
+    },
+    "513dd7f456768324": {
+      "source": "先完成本節的共同流程，再選下方型號的 @@0@@、@@1@@ 與交接步驟。",
+      "en": "Complete the common workflow, then follow the selected model's @@0@@, @@1@@ and handoff steps below."
+    },
+    "67da17954b5a7f9f": {
+      "source": "建立獨立 @@0@@ 與 @@1@@ 工程，以及共同的 @@2@@。",
+      "en": "Create independent @@0@@ and @@1@@ projects and a shared @@2@@ contract."
+    },
+    "26860dd954eb7622": {
+      "source": "完成 @@0@@ 與交接後，才接入自訂協定 @@1@@。",
+      "en": "Complete @@0@@ and handoff before connecting the custom protocol @@1@@."
+    },
+    "da6c8498ad28a3bb": {
+      "source": "產出 @@0@@ 安裝 @@1@@／@@2@@／@@3@@、@@4@@ 安裝映像及固定範圍 @@5@@ @@6@@。",
+      "en": "Produce the @@0@@ installation @@1@@/@@2@@/@@3@@, the @@4@@ installation image and a @@5@@ @@6@@ for a fixed range."
+    },
+    "acb13cd943a054ed": {
+      "source": "依本節末尾的驗收順序，在自己的板卡與 @@0@@ 驗證。",
+      "en": "Validate on the selected board and @@0@@ in the acceptance order at the end of this section."
+    },
+    "eea4010a0d00fb6d": {
+      "source": "共同步驟 @@0@@：固定記憶體契約",
+      "en": "Common step @@0@@: fix the memory contract"
+    },
+    "b2b94e49f4533242": {
+      "source": "以下範圍使用半開區間：起點包含、終點不包含。@@0@@ 之後與 @@1@@ 之前都不可被更新擦寫。",
+      "en": "Ranges below are half-open: the start is included and the end is excluded. Updates must not erase or program at/after @@0@@ or before @@1@@."
+    },
+    "9fc6abb2d681624b": {
+      "source": "@@0@@／@@1@@ 單位",
+      "en": "@@0@@/@@1@@ units"
+    },
+    "a980aa71898fc47d": {
+      "source": "教學 @@0@@ 入口／向量",
+      "en": "@@0@@ entry/vectors in this walkthrough"
+    },
+    "27376905f23df285": {
+      "source": "@@0@@／@@1@@ 位元組",
+      "en": "@@0@@／@@1@@ bytes"
+    },
+    "bde551b5c30f6e7d": {
+      "source": "@@0@@ @@1@@／@@2@@ 位元組",
+      "en": "@@0@@ @@1@@／@@2@@ bytes"
+    },
+    "0e169de6550e0936": {
+      "source": "將所選列的 @@0@@、@@1@@、@@2@@／@@3@@ 單位寫入 @@4@@。@@5@@ 與 @@6@@ 都包含此檔。",
+      "en": "Put the selected row's @@0@@, @@1@@ and @@2@@/@@3@@ units in @@4@@. Include this contract in both @@5@@ and @@6@@."
+    },
+    "64ef8a0414f21613": {
+      "source": "在 @@0@@ 設定相同位址與長度。原始碼常數不會自動移動 @@1@@ @@2@@。",
+      "en": "Set the same addresses and lengths in the @@0@@. Source constants do not relocate @@1@@ @@2@@s automatically."
+    },
+    "07a4201e25ddaf63": {
+      "source": "保留型號步驟指定的 @@0@@、@@1@@ 與交接 @@2@@。兩份 @@3@@ 都不能清除交接區。",
+      "en": "Reserve the @@0@@, @@1@@ and handoff @@2@@ specified by the model steps. Neither @@3@@ may clear the handoff area."
+    },
+    "db9316bbc87d2c73": {
+      "source": "檢查 @@0@@：@@1@@ 的最高載入位址小於 @@2@@，@@3@@ 的最低／最高載入位址都在自己的範圍。",
+      "en": "Check the @@0@@: the highest @@1@@ load address is below @@2@@, and all @@3@@ load addresses lie inside its range."
+    },
+    "87fe2e05f2a830af": {
+      "source": "若更改分區，先完成[分區修改與限制@@0@@，再繼續本流程。",
+      "en": "For a partition change, complete the [partition changes and limits@@0@@ before continuing."
+    },
+    "60b3ae9cf2491c93": {
+      "source": "共同步驟 @@0@@：建立不依賴範例協定的工程",
+      "en": "Common step @@0@@: create projects independent of the example protocol"
+    },
+    "88e099b45d51ed54": {
+      "source": "依型號步驟建立兩個 @@0@@ 工程，選相同 @@1@@、@@2@@、@@3@@ 與板卡。",
+      "en": "Create two @@0@@ projects using the model steps, with the same @@1@@, @@2@@, @@3@@ and board."
+    },
+    "f256d8333f860488": {
+      "source": "先讓兩份一般工程分別完成 @@0@@、@@1@@ 與獨立 @@2@@。@@3@@ 只計數／舉旗標，工作放在前景迴圈。",
+      "en": "First verify @@0@@, @@1@@ and independent @@2@@ in each ordinary project. @@3@@ code counts or raises flags; foreground code performs the work."
+    },
+    "8138fa5edc32eadf": {
+      "source": "將 @@0@@ 搬到表列的位址，再加入型號步驟指定的 @@1@@／@@2@@／@@3@@ 機制。先用 @@4@@ 同時安裝 @@5@@ 與 @@6@@，證明交接正常。",
+      "en": "Relocate @@0@@ to the listed addresses and add the model's @@1@@/@@2@@/@@3@@ mechanisms. First install @@5@@ and @@6@@ with a @@4@@ to establish handoff."
+    },
+    "5fc3ae2b1e466561": {
+      "source": "將 @@0@@ @@1@@ 與 @@2@@ 加入 @@3@@。一般 @@4@@ 只加入返回要求與 @@5@@，不需要帶入整份 @@6@@ @@7@@。",
+      "en": "Add the @@0@@ @@1@@ and @@2@@ to @@3@@. An ordinary @@4@@ needs only the return request and @@5@@, rather than the complete @@6@@ @@7@@."
+    },
+    "64bae7fd191128bd": {
+      "source": "不加入範例的 @@0@@ @@1@@、@@2@@、@@3@@ 或產生 @@4@@ @@5@@ 的 @@6@@。",
+      "en": "Exclude the example @@0@@ @@1@@, @@2@@, @@3@@ and @@6@@ steps that generate @@4@@ @@5@@s."
+    },
+    "0d38f43a11dc0f78": {
+      "source": "@@0@@ @@1@@ 中若包含 @@2@@ 或 @@3@@ @@4@@，將其 @@5@@ 依賴改為 @@6@@ 的同值常數。保留範圍檢查與原廠型別。",
+      "en": "If the @@0@@ @@1@@ includes @@2@@ or an @@3@@ @@4@@, bind its @@5@@ dependencies to equal constants in @@6@@. Preserve range checks and vendor types."
+    },
+    "72def8b03e85ab97": {
+      "source": "不移除 @@0@@ 正常需要的 @@1@@ @@2@@、@@3@@ @@4@@、@@5@@ 位元組、@@6@@ 或 @@7@@ @@8@@ @@9@@。重新產生周邊後核對只有一份 @@10@@／@@11@@ 實作。",
+      "en": "Retain @@1@@ @@2@@, @@3@@ @@4@@, @@5@@ bytes, @@6@@ and @@7@@ @@8@@ @@9@@ required by the @@0@@. After peripheral generation, check each @@10@@/@@11@@ has one implementation."
+    },
+    "fce047b2a7d3a246": {
+      "source": "共同步驟 @@0@@：固定長度 @@1@@ @@2@@ 與啟動判斷",
+      "en": "Common step @@0@@: fixed-length @@1@@ @@2@@ and startup validation"
+    },
+    "05f4c742ea26db07": {
+      "source": "本教學提供一種不含範例 @@0@@ 的具體配置：整個 @@1@@ 範圍填滿，最後四個 位元組 存放 @@2@@ @@3@@。既有產品可由自己的完整性格式取代這個配置。",
+      "en": "This walkthrough gives a concrete configuration without the example @@0@@: fill the @@1@@ range and store a @@2@@ @@3@@ in its final four bytes. An existing product may substitute its own integrity format."
+    },
+    "3d8466d1450f5149": {
+      "source": "將 @@0@@ @@1@@ 的可用結束位址設為 @@2@@，保留尾端 @@3@@。",
+      "en": "Set the @@0@@ @@1@@'s usable end to @@2@@, reserving the @@3@@ footer."
+    },
+    "ed78eae90a1e88c7": {
+      "source": "從 @@0@@ @@1@@／@@2@@／@@3@@ 取出 @@4@@ 的位址資料。未使用的洞填 @@5@@，不得用整個 @@6@@ 檔當作 @@7@@ 位元組。",
+      "en": "Extract addressed data for @@4@@ from the @@0@@ @@1@@/@@2@@/@@3@@. Fill holes with @@5@@; do not treat the whole @@6@@ file as @@7@@ bytes."
+    },
+    "540744814eb8fb81": {
+      "source": "@@0@@ 使用 @@1@@ @@2@@ @@3@@、@@4@@ @@5@@、@@6@@ @@7@@ @@8@@，範圍不含最後四個 位元組。",
+      "en": "Use @@0@@ with @@1@@ @@2@@ @@3@@, @@4@@ @@5@@ and @@6@@ @@7@@ @@8@@, excluding the final four bytes."
+    },
+    "57a0f0007369da2b": {
+      "source": "在 @@0@@ 尾端附加這個 @@1@@，總長度必須剛好等於 @@2@@。@@3@@ 與 @@4@@ 都驗證相同範圍。",
+      "en": "Append that @@1@@ to the @@0@@. Its total length must equal @@2@@. @@3@@ and @@4@@ validate the same range."
+    },
+    "d8caba25da61756e": {
+      "source": "供 @@0@@ 首次安裝的 @@1@@ @@2@@／@@3@@ 也要在 @@4@@ 放入同一個 @@5@@。僅安裝沒有此 @@6@@ 的一般 @@7@@ 輸出，會被此教學 @@8@@ 的啟動檢查拒絕。",
+      "en": "For first installation with a @@0@@, @@1@@ @@2@@/@@3@@ must also contain the same @@5@@ at @@4@@. This walkthrough's @@8@@ startup rejects an ordinary @@7@@ output without that @@6@@."
+    },
+    "b6a4194a02d2298c": {
+      "source": "@@0@@ 上電先檢查入口／向量合法，再用 @@1@@ 內容重算 @@2@@。全空白、錯誤入口或 @@3@@ 不符都停留 @@4@@。",
+      "en": "At startup, @@0@@ checks the entry/vectors and recomputes the @@2@@ from @@1@@. A blank image, invalid entry or @@3@@ mismatch keeps @@4@@ active."
+    },
+    "191be3f50531c01e": {
+      "source": "新更新先擦除 @@0@@ 第一個 @@1@@，使舊入口失效，再依序完成其餘擦寫。所有頁面與整體 @@2@@ 正確才允許啟動。",
+      "en": "Start an update by erasing the first @@0@@ @@1@@ to invalidate the old entry, then complete the remaining erase/program sequence. Launch only after page checks and the whole-image @@2@@ succeed."
+    },
+    "fe41525659b1b9a1": {
+      "source": "這種單一 @@0@@ 區配置提供更新失敗後回到 @@1@@ 的恢復能力，不提供舊 @@2@@ 回滾或密碼學驗證。@@3@@ 也不等於韌體來源認證。",
+      "en": "A single @@0@@ area permits recovery through @@1@@ after an update failure; it does not provide old-@@2@@ rollback or cryptographic validation. @@3@@ is not firmware-origin authentication."
+    },
+    "9e85e86ec5a3e04d": {
+      "source": "共同步驟 @@0@@：接入自訂協定的唯一邊界",
+      "en": "Common step @@0@@: the custom protocol boundary"
+    },
+    "75bfc792e267ea2a": {
+      "source": "自訂協定 @@0@@ 負責下列四種事件。事件名稱是教學中的軟體邊界，不是要求修改既有 @@1@@ @@2@@。",
+      "en": "The custom protocol @@0@@ supplies four events below. These names describe software boundaries in the walkthrough, not required changes to existing @@1@@ @@2@@s."
+    },
+    "323cfec7452ebb06": {
+      "source": "@@0@@ 的完整平台動作",
+      "en": "Complete @@0@@ platform operation"
+    },
+    "68d0dc64a86847c6": {
+      "source": "回覆時機",
+      "en": "Reply timing"
+    },
+    "8aa4283187fcdafd": {
+      "source": "檢查更新長度及目標範圍@@0@@初始化 @@1@@@@2@@拒絕忙碌或錯配狀態",
+      "en": "Check update length and target range@@0@@Initialize @@1@@@@2@@Reject busy or mismatched state"
+    },
+    "015b04043203ebfa": {
+      "source": "尚未擦寫時可拒絕@@0@@成功後才接受資料",
+      "en": "May reject before erase/program@@0@@Accept data only on success"
+    },
+    "843cddfc15e5a41a": {
+      "source": "將資料放入 @@0@@ @@1@@@@2@@先擦除該 @@3@@，再寫入完整 @@4@@ 單位@@5@@@@6@@ 比較",
+      "en": "Stage data in @@0@@ @@1@@@@2@@Erase the @@3@@ before complete @@4@@ units@@5@@Compare @@6@@"
+    },
+    "31c6630c5ee85e0b": {
+      "source": "寫入及 @@0@@ 完成後",
+      "en": "After program and @@0@@ complete"
+    },
+    "2fa2e0762fe231e4": {
+      "source": "補齊最後 @@0@@ 單位@@1@@核對全部長度與 @@2@@ @@3@@@@4@@回到 @@5@@ @@6@@",
+      "en": "Pad the final @@0@@ unit@@1@@Check total length and @@2@@ @@3@@@@4@@Restore @@5@@ @@6@@"
+    },
+    "996531d9462f3e9e": {
+      "source": "全部檢查完成後",
+      "en": "After all checks complete"
+    },
+    "c4ca22900087056f": {
+      "source": "@@0@@ 先結束資料收送及回覆@@1@@記錄一次性 @@2@@ @@3@@，再 @@4@@",
+      "en": "@@0@@ finishes data/reply transmission@@1@@Record the one-shot @@2@@ @@3@@ and @@4@@"
+    },
+    "0943d33df0e212b3": {
+      "source": "完整回覆離開周邊後才 @@0@@",
+      "en": "Only @@0@@ after the complete reply leaves the peripheral"
+    },
+    "5f6fee757f60bdc6": {
+      "source": "每次呼叫先檢查 @@0@@、@@1@@ 與 @@2@@，先檢查 @@3@@ 上限再做減法，避免整數溢位。",
+      "en": "Before each call, check @@0@@, @@1@@ and @@2@@. Check the @@3@@ upper bound before subtraction to prevent integer overflow."
+    },
+    "ee2a98bd78dca250": {
+      "source": "@@0@@ 的生命週期涵蓋整個 @@1@@ 呼叫。尾頁先填 @@2@@，每個實體 @@3@@ 單位只寫一次。",
+      "en": "Keep the @@0@@ valid for the complete @@1@@ call. Fill the last page with @@2@@ first and @@3@@ each physical unit only once."
+    },
+    "6770f5b6eb77ac9f": {
+      "source": "@@0@@ @@1@@ 時的收包／回覆策略依型號步驟處理。不能假定原本在其他平台可連續 @@2@@ 的協定，在此平台也不會丟資料。",
+      "en": "Apply the model-specific receive/reply strategy during @@0@@ @@1@@ time. Continuous @@2@@ that worked on another platform may lose data on this platform."
+    },
+    "dfaec9a0ef26e1e6": {
+      "source": "@@0@@ 回傳失敗、取消或逾時後不自動重複 @@1@@／@@2@@。保留原始狀態，確認 @@3@@ @@4@@ 與實際範圍後，由既有協定決定恢復。",
+      "en": "Do not automatically repeat @@1@@/@@2@@ after a @@0@@ error, cancellation or timeout. Preserve the original status, establish @@3@@ @@4@@ and actual affected range, then let the existing protocol control recovery."
+    },
+    "403a82abf5d1c293": {
+      "source": "共同步驟 @@0@@：@@1@@ 自己使用 @@2@@ 時",
+      "en": "Common step @@0@@: @@2@@ operations owned by @@1@@"
+    },
+    "59be5241057d1653": {
+      "source": "一般韌體更新由 @@0@@ 寫 @@1@@。若 @@2@@ 另需儲存參數，不能直接把 @@3@@ 的 @@4@@ 擦除 @@5@@ 用來寫目前正在執行的程式區。",
+      "en": "@@0@@ normally programs @@1@@ during firmware update. For @@2@@-owned parameter storage, do not use @@3@@'s @@4@@-erase @@5@@ on the currently executing program area."
+    },
+    "96b520bbd92f893c": {
+      "source": "在自己的 @@0@@ 契約另保留完整 @@1@@ @@2@@，從 @@3@@ 可用容量扣除。",
+      "en": "Reserve a complete @@1@@ @@2@@ in the @@0@@ contract and subtract it from @@3@@ capacity."
+    },
+    "d3205b244fc487ff": {
+      "source": "優先依器件能力選擇 @@0@@ @@1@@。@@2@@ @@3@@ 與 @@4@@ @@5@@ @@6@@、單位、@@7@@ 與讀取限制不同。",
+      "en": "Prefer @@0@@ @@1@@ when supported by the device. @@2@@ @@3@@ and @@4@@ @@5@@ differ in @@6@@s, units, @@7@@ and read restrictions."
+    },
+    "197566f1ad8909a4": {
+      "source": "若使用 @@0@@ @@1@@，依本型號相同的 @@2@@／@@3@@／@@4@@ 規則建立另一個限定範圍 @@5@@，禁止擦除執行中的 @@6@@ 與 @@7@@。",
+      "en": "For @@0@@ @@1@@, build a separately bounded @@5@@ with the same model-specific @@2@@/@@3@@/@@4@@ rules. Exclude executing @@6@@ code and @@7@@ from erase ranges."
+    },
+    "fb0c1cb0828d42bb": {
+      "source": "同一時間只能有一個 @@0@@ @@1@@。先完成參數寫入或更新，再交接 @@2@@。不能從 @@3@@ 或兩個 @@4@@ 同時呼叫。",
+      "en": "Allow one @@0@@ @@1@@ at a time. Finish parameter writes or updates before transferring @@2@@ ownership; do not call concurrently from an @@3@@ or two @@4@@s."
+    },
+    "acf4ad3037b5f8b6": {
+      "source": "驗收與失敗時的檢查順序",
+      "en": "Acceptance and failure-check order"
+    },
+    "ce6f53a22f84f28e": {
+      "source": "在 @@0@@ 的 @@1@@ 檢查分區、@@2@@、@@3@@ @@4@@、@@5@@、交接 @@6@@ 及 @@7@@，先不要執行 @@8@@。",
+      "en": "Inspect partitions, @@2@@, @@3@@ @@4@@ ranges, @@5@@, handoff @@6@@ and @@7@@ in the @@0@@ @@1@@ before executing @@8@@ operations."
+    },
+    "7e088d946b7149a4": {
+      "source": "用 @@0@@ 安裝 @@1@@＋@@2@@，關閉 @@3@@ @@4@@，斷電重啟。確認真正由 @@5@@ 進入 @@6@@，以及 @@7@@／資料／@@8@@ 中斷均正確。",
+      "en": "Install @@1@@ and @@2@@ with a @@0@@, close the @@3@@ @@4@@ and power-cycle. Confirm @@5@@ launches @@6@@ and @@7@@/data/@@8@@ interrupts work."
+    },
+    "43af1a2148f64e25": {
+      "source": "用自己的 @@0@@ 只送 @@1@@／狀態與 @@2@@，確認 @@3@@ 完整回覆後回到 @@4@@。沒有 @@5@@ 服務時，以硬體 @@6@@ 條件進入 @@7@@。",
+      "en": "Use the custom @@0@@ for @@1@@/status and @@2@@ only. Confirm @@3@@ @@5@@s to @@4@@ after a complete reply. Without return support, use a hardware @@6@@ condition to enter @@7@@."
+    },
+    "b437ee224df08282": {
+      "source": "先在 @@0@@ 最後一個允許 @@1@@ 測試 @@2@@、@@3@@ @@4@@、單頁 @@5@@ 與 @@6@@，不使用 @@7@@ 或 @@8@@ 區做測試。",
+      "en": "First test @@2@@, @@3@@ @@4@@, one-page @@5@@ and @@6@@ in the final allowed @@0@@ @@1@@. Do not test on @@7@@ or @@8@@ areas."
+    },
+    "73fe66cf98992c22": {
+      "source": "更新小映像，再更新最大映像。比對 @@0@@ 原資料、@@1@@ @@2@@ 與完整 @@3@@，不能只看收到 @@4@@。",
+      "en": "Update a small image, then a maximum-size image. Compare original @@0@@ bytes, @@1@@ @@2@@ and whole-image @@3@@ rather than relying on an @@4@@ alone."
+    },
+    "0b4fa49b54a1f2f8": {
+      "source": "在更新中斷電／取消後，上電應停在 @@0@@。測試第一／最後頁、錯位址、超限、重複頁、缺頁及錯 @@1@@。",
+      "en": "After power interruption/cancellation during update, startup must remain in @@0@@. Test first/last pages, wrong addresses, overflow, duplicate/missing pages and incorrect @@1@@."
+    },
+    "87e9c15b34a23fb6": {
+      "source": "@@0@@ 初始化失敗先核對 @@1@@、@@2@@、@@3@@、@@4@@ @@5@@ 與工作 @@6@@。擦寫後無法執行先核對 @@7@@ @@8@@、向量、@@9@@、入口與實際下載檔。",
+      "en": "For @@0@@ initialization failure, inspect @@1@@, @@2@@, @@3@@, @@4@@ @@5@@ and work @@6@@. For post-write execution failure, inspect @@7@@ @@8@@, vectors, @@9@@, entry and the actual downloaded image."
+    },
+    "29f116cf78ed0160": {
+      "source": "若使用 @@0@@ @@1@@ 安裝 @@2@@，保留表列尾端區域給 @@3@@ @@4@@。需要使用尾端容量時，依分區章節改用 @@5@@ 的正式安裝路徑，不能只拔掉 @@6@@。",
+      "en": "When installing @@2@@ with @@0@@ @@1@@, retain the listed tail area for the @@3@@ @@4@@. To use that capacity, follow the partition chapter's @@5@@ installation path; merely unplugging the @@6@@ is insufficient."
+    },
+    "f59fc67632e4350a": {
+      "source": "@@0@@：在 @@1@@ 建立兩個工程",
+      "en": "@@0@@: create two projects in @@1@@"
+    },
+    "26800e46b63d91b0": {
+      "source": "以 @@0@@ 建立獨立 @@1@@ 與 @@2@@，選 @@3@@、@@4@@，器件使用所選型號步驟中的完整 @@5@@ @@6@@。",
+      "en": "Use @@0@@ for independent @@1@@ and @@2@@ projects. Select @@3@@, @@4@@ and the full @@5@@ @@6@@ in the selected model's steps."
+    },
+    "010dd42880620630": {
+      "source": "在 @@0@@ @@1@@ 選 @@2@@，於 @@3@@ 的 @@4@@／@@5@@ 設定加入本工程的 @@6@@ 目錄、@@7@@ 與 @@8@@。使用本機 @@9@@ 的對應語言標籤即可。",
+      "en": "Select the @@2@@ in @@0@@ @@1@@ and add this project's @@6@@ directories, @@7@@ and @@8@@s in @@3@@ @@4@@/@@5@@ settings. Labels may follow the installed @@9@@ language."
+    },
+    "2cac56cfc922b96f": {
+      "source": "@@0@@ 使用 @@1@@ @@2@@。@@3@@、@@4@@、@@5@@ 使用自己的 @@6@@ @@7@@ 設定 @@8@@、@@9@@ 與所需資料周邊，生成後加入產生碼。",
+      "en": "@@0@@ uses @@1@@ @@2@@. @@3@@, @@4@@ and @@5@@ use their own @@6@@ @@7@@ settings for @@8@@, @@9@@ and required data peripherals, then include the generated code."
+    },
+    "8be0f54c99569600": {
+      "source": "在檔案群組以 @@0@@ 加入下方列出的 @@1@@、@@2@@、@@3@@ 與向量檔。排除重複 @@4@@／@@5@@ 及另一工程的 @@6@@。",
+      "en": "Use @@0@@ in the file groups for the @@1@@, @@2@@, @@3@@ and @@5@@ files listed below. Exclude duplicate @@4@@/vector @@6@@s and sources from the other project."
+    },
+    "90462da68dddfb3b": {
+      "source": "在 @@0@@ 的 @@1@@ @@2@@ 設定 @@3@@ 及 @@4@@ 位址，在 @@5@@ 設定資料／程式複製配對。@@6@@ 必須能對應每個執行區與儲存區。",
+      "en": "Configure @@3@@/@@4@@ @@1@@ @@2@@s and @@5@@ copy pairs in the @@0@@. The @@6@@ must identify each execution and storage range."
+    },
+    "e0b51ca06ba3e15b": {
+      "source": "兩份工程都保留器件正確的 @@0@@ 位元組／@@1@@ @@2@@。@@3@@ 安裝／更新範圍不包含 @@4@@ 的低位址 @@5@@ 區。",
+      "en": "Keep device-correct @@0@@ bytes/@@1@@ @@2@@ in the projects. @@3@@ installation/update ranges exclude @@4@@'s low-address @@5@@ area."
+    },
+    "d593f91f4c25148a": {
+      "source": "以 @@0@@ 重建所選工程，核對輸出目錄、@@1@@、@@2@@ 與時間。燒錄配置指定這份絕對輸出路徑，不以最後開啟的 @@3@@ @@4@@ 猜測工程。",
+      "en": "Use @@0@@ on the selected project and inspect its output directory, @@1@@, @@2@@ and timestamp. Bind programming to that exact output path rather than assuming the last @@3@@ @@4@@ uses it."
+    },
+    "da312e45e0c595d5": {
+      "source": "@@0@@：共用 @@1@@ 與返回安排",
+      "en": "@@0@@: common @@1@@ and return arrangement"
+    },
+    "5be012da715315e1": {
+      "source": "@@0@@ 保有硬體 @@1@@／@@2@@ @@3@@。@@4@@ 不再於硬體 @@5@@ 位址產生第二份表。",
+      "en": "@@0@@ owns hardware @@1@@/@@2@@ @@3@@s. @@4@@ must not emit a second table at hardware @@5@@ addresses."
+    },
+    "5dccbd8607faec76": {
+      "source": "保留所選工程的 @@0@@、@@1@@ @@2@@、@@3@@ 與 @@4@@。每個向量使用四 位元組 的 @@5@@ @@6@@。",
+      "en": "Retain the selected project's @@0@@, @@1@@ @@2@@, @@3@@ and @@4@@. Each vector has a four-byte @@5@@ @@6@@."
+    },
+    "a1e98c857dc5b1ad": {
+      "source": "自訂格式的 @@0@@ 只保留 @@1@@ @@2@@，不沿用 @@3@@ 的 @@4@@ @@5@@：",
+      "en": "For the custom-format @@0@@, retain the @@1@@ @@2@@ without the @@3@@ @@4@@ @@5@@:"
+    },
+    "56649dcea6618dcb": {
+      "source": "@@0@@／@@1@@／@@2@@ 的 @@3@@ 保留 @@4@@，移除 @@5@@ 起的 @@6@@ 資料區。@@7@@ 只保留向量需要的 @@8@@。",
+      "en": "In @@0@@/@@1@@/@@2@@ @@3@@, retain @@4@@ and remove the @@6@@ data area beginning with @@5@@. In @@7@@, retain only the vector binding @@8@@."
+    },
+    "be48a2e59e843393": {
+      "source": "@@0@@ 的 @@1@@ 位於 @@2@@，移除其 @@3@@ 資料區。@@4@@ 仍包含 @@5@@，@@6@@ 將 @@7@@ 放在 @@8@@。",
+      "en": "@@0@@ @@1@@ is in @@2@@; remove its @@3@@ data area. Keep @@5@@ in @@4@@ and place @@7@@ at @@8@@ in the @@6@@."
+    },
+    "21181d9b7c5ac3bc": {
+      "source": "不執行原範例的完整映像生成 @@0@@，避免下次建置又補回 @@1@@。向量 @@2@@ 本身仍須完整，不能連同 @@3@@ 一起移除。",
+      "en": "Exclude the original example's full image-generation @@0@@ so a later build does not restore @@1@@. Keep every vector @@2@@; do not remove the @@3@@ with the metadata area."
+    },
+    "7098f1708e8b0a38": {
+      "source": "@@0@@ 表的 @@1@@ @@2@@ 位於 @@3@@，@@4@@ @@5@@ @@6@@ 位於 @@7@@。例如 @@8@@ @@9@@ @@10@@ @@11@@ 對應 @@12@@。",
+      "en": "The @@0@@ table's @@1@@ @@2@@ is at @@3@@; a @@4@@-@@5@@ @@6@@ is at @@7@@. For example, @@8@@ @@9@@ @@10@@ @@11@@ maps to @@12@@."
+    },
+    "2d67ef9241670957": {
+      "source": "新增 @@0@@ 時改 @@1@@ @@2@@ @@3@@，生成完整表並檢查 @@4@@／反組譯有正確 @@5@@／@@6@@。未使用的向量也保留 @@7@@ @@8@@。",
+      "en": "For a new @@0@@, update @@1@@ @@2@@ @@3@@, generate the complete table and verify @@5@@es/@@6@@ in the @@4@@/disassembly. Keep a @@7@@ @@8@@ for unused vectors."
+    },
+    "ee7bc8c47816c02d": {
+      "source": "@@0@@ 驗證 @@1@@ @@2@@ 後先停資料與 @@3@@、@@4@@、寫入 @@5@@ @@6@@ 及 @@7@@ @@8@@ @@9@@，最後以所選 @@10@@ 的 @@11@@ @@12@@ 到 @@13@@。",
+      "en": "After @@1@@-@@2@@ validation, @@0@@ stops data/@@3@@ activity, executes @@4@@, writes the @@5@@ @@6@@ and @@7@@ @@8@@ @@9@@, then @@12@@es to @@13@@ through the selected @@10@@'s @@11@@."
+    },
+    "c5c00d27ea94ee72": {
+      "source": "@@0@@ 從自己的 @@1@@ @@2@@ 進 @@3@@，重新建立 @@4@@、@@5@@／@@6@@ 與周邊。不能直接呼叫 @@7@@ 跳過 @@8@@。",
+      "en": "@@0@@ enters @@3@@ through its @@1@@ @@2@@ and initializes its @@4@@, @@5@@/@@6@@ and peripherals. A direct @@7@@ call bypasses required @@8@@ work."
+    },
+    "71ba287e6223bd8b": {
+      "source": "@@0@@ 收到自訂 @@1@@ 事件後，在前景等完整回覆完成及 @@2@@ @@3@@，再於交接區 @@4@@ 寫 @@5@@，執行所選工程的 @@6@@。",
+      "en": "After the custom @@1@@ event, @@0@@ waits in foreground for complete reply transmission and @@2@@ @@3@@, writes @@5@@ at handoff offset @@4@@, then uses the selected project's @@6@@."
+    },
+    "3c921f09fe397992": {
+      "source": "@@0@@ @@1@@ 先保存這個要求，消費後清除，並將 @@2@@ @@3@@ 設為 @@4@@ @@5@@。要求有效時停留 @@6@@，不能因 @@7@@ @@8@@ 正確就立即跳回 @@9@@。",
+      "en": "@@0@@ @@1@@ captures and consumes the request, clears it and sets @@2@@ @@3@@ to @@4@@ @@5@@. A valid request keeps @@6@@ active rather than immediately launching @@7@@ when the @@9@@ @@8@@ is correct."
+    },
+    "e7962e69182143b6": {
+      "source": "完成前述停止周邊、@@0@@ 與 @@1@@ 寫入後，最小 @@2@@ @@3@@ @@4@@ 如下。將此 @@5@@ 檔加入 @@6@@，且只保留一個 @@7@@ 定義。",
+      "en": "After stopping peripherals and writing @@0@@ and @@1@@ as described above, use the minimal @@2@@ @@3@@ @@4@@ below. Add this @@5@@ file to @@6@@ and retain only one @@7@@ definition."
+    },
+    "375b2c6f9d0ed6cd": {
+      "source": "@@0@@ 現有 @@1@@ 已包含停止周邊與 @@2@@，沿用時不另加第二份。其他工程若只有 @@3@@ 的 @@4@@ 宣告而沒有 @@5@@ @@6@@，必須補入上面的定義，並在 @@7@@ 核對解析到本工程。",
+      "en": "The existing @@0@@ @@1@@ already stops peripherals and writes @@2@@; retain it without adding a duplicate. If another project has only a @@3@@ @@4@@ declaration without an @@5@@ @@6@@, add the definition above and confirm the @@7@@ resolves it in this project."
+    },
+    "706a0336fdf84450": {
+      "source": "這些 @@0@@ @@1@@／@@2@@ 是本機 @@3@@／@@4@@ 契約，與 @@5@@ @@6@@ 或範例 @@7@@ 格式無關。可替換此契約，但 @@8@@／@@9@@、@@10@@ 與 @@11@@ @@12@@ 必須成套修改。",
+      "en": "@@0@@ @@1@@/@@2@@ values form a local @@3@@/@@4@@ contract independent of the @@5@@ @@6@@ and example @@7@@. Replacing it requires matching changes to @@8@@/@@9@@, @@10@@ and @@11@@ @@12@@."
+    },
+    "dd5ddcc85e2e7001": {
+      "source": "@@0@@：@@1@@ @@2@@ 逐步配置",
+      "en": "@@0@@: @@1@@ @@2@@ setup steps"
+    },
+    "70acc173b3001ad3": {
+      "source": "[共同流程與驗收@@0@@ · [@@1@@ 建立工程@@2@@ · [@@3@@／返回安排@@4@@",
+      "en": "[Common workflow and acceptance@@0@@ · [@@1@@ project creation@@2@@ · [@@3@@/return arrangement@@4@@"
+    },
+    "ed1f4cb4d87bcd6e": {
+      "source": "器件 @@0@@，教學配置沿用串列範例的 @@1@@ @@2@@、@@3@@ @@4@@。",
+      "en": "Device @@0@@; this walkthrough retains the serial example's @@1@@ @@2@@ and @@3@@ @@4@@."
+    },
+    "c286ae87d8fad944": {
+      "source": "依上方 @@0@@ 步驟建立工程。加入原廠 @@1@@、@@2@@ 與 @@3@@，@@4@@／@@5@@ @@6@@ @@7@@ 指向本工程的 @@8@@。",
+      "en": "Create the projects with the @@0@@ steps above. Add vendor @@1@@, @@2@@ and @@3@@; use this project's @@8@@ for @@4@@/@@5@@ @@6@@ @@7@@s."
+    },
+    "0e79fe878f7c99a4": {
+      "source": "對照[完整 @@0@@ @@1@@@@2@@，建立本工程的 @@3@@。@@4@@ 是此範例的歷史函式名，內部實際使用 @@5@@。",
+      "en": "Use the [complete @@0@@ @@1@@@@2@@ as the @@3@@ reference. @@4@@ is its historical function name; the implementation uses @@5@@."
+    },
+    "784f212d193a8d28": {
+      "source": "等 @@0@@／@@1@@ 確認正常後，@@2@@ 設 @@3@@、@@4@@、@@5@@。呼叫 @@6@@ 並檢查 @@7@@。",
+      "en": "After confirming @@0@@/@@1@@ operation, set @@2@@ values @@3@@, @@4@@ and @@5@@. Call @@6@@ and require @@7@@."
+    },
+    "d9a878a2e7f4e244": {
+      "source": "依序呼叫 @@0@@、@@1@@、需要擴充功能時的 @@2@@。不可在準備完成前開始擦寫。",
+      "en": "Call @@0@@, @@1@@ and, when extension functions are needed, @@2@@. Do not erase/program before preparation completes."
+    },
+    "b94fb8b13ce4e4eb": {
+      "source": "@@0@@ @@1@@ 沿用 @@2@@、@@3@@、@@4@@、@@5@@，@@6@@ 區從 @@7@@ 起。一般 @@8@@／@@9@@ 從 @@10@@ 起，保留 @@11@@ 的 @@12@@。",
+      "en": "Retain @@0@@ @@1@@ sections @@2@@, @@3@@, @@4@@ and @@5@@, with @@6@@ starting at @@7@@. Ordinary @@8@@/@@9@@ starts at @@10@@; reserve @@12@@ at @@11@@."
+    },
+    "8bf35955c70bca62": {
+      "source": "依 [@@0@@ 手冊@@1@@核對所選 @@2@@ 的 @@3@@，不能把 @@4@@ 工作區配置成一般變數。此配置使用 @@5@@ @@6@@ @@7@@，@@8@@ 期間關閉一般中斷。",
+      "en": "Check the selected @@2@@'s @@3@@ in the [@@0@@ manual@@1@@; do not allocate ordinary variables in the @@4@@ work area. This configuration uses @@5@@ @@6@@ @@7@@ing and masks ordinary interrupts during @@8@@ operations."
+    },
+    "f3db8dc3b08e889d": {
+      "source": "擦除 @@0@@ 時 @@1@@ @@2@@ 為 @@3@@。@@4@@ 回 @@5@@ @@6@@ 才呼叫 @@7@@，其他錯誤直接停止。",
+      "en": "For erase at @@0@@, the @@1@@ @@2@@ is @@3@@. Call @@7@@ only when @@4@@ reports a @@5@@-check @@6@@; stop on other errors."
+    },
+    "4118141713f5c755": {
+      "source": "寫入使用 @@0@@ 與 @@1@@ @@2@@，@@3@@ @@4@@、@@5@@ @@6@@ @@7@@ 代表四 位元組。檢查 @@8@@ 結果，再 @@9@@ 四 位元組。",
+      "en": "Use @@0@@ and a @@1@@ @@2@@ for programming. @@3@@ @@4@@ and @@5@@ @@6@@ @@7@@ specify four bytes. Check @@8@@ and perform @@9@@ of those four bytes."
+    },
+    "0fb3f833aea47f98": {
+      "source": "完成後依 @@0@@ 生命週期呼叫 @@1@@，確認讀取可用再恢復 @@2@@。自訂 @@3@@ 在此段採送一段、等待完成回覆的節奏。",
+      "en": "End the @@0@@ lifecycle with @@1@@, establish readable Flash and restore @@2@@ state. The custom @@3@@ sends a segment and waits for its completion reply during this interval."
+    },
+    "ea189a9668dabd20": {
+      "source": "@@0@@ 一般 @@1@@ 起點沿用 @@2@@，@@3@@ 起保留完整 @@4@@ @@5@@。交接 @@6@@ 位址 @@7@@、大小 @@8@@，套用上方 @@9@@ 交接步驟。",
+      "en": "Retain ordinary @@0@@ @@1@@ at @@2@@, with complete @@4@@ @@5@@ from @@3@@. Handoff @@6@@ is @@8@@ bytes at @@7@@; apply the @@9@@ handoff steps above."
+    },
+    "5536f2c0cb9ad9df": {
+      "source": "此 @@0@@ @@1@@ 的 @@2@@ @@3@@ 為 @@4@@，不得配置一般資料。另依[原廠 @@5@@ 清單@@6@@，擦寫期間的 @@7@@ 不得放 @@8@@、@@9@@ @@10@@／@@11@@、@@12@@ @@13@@ @@14@@ 或 @@15@@ @@16@@／@@17@@。",
+      "en": "This @@0@@ @@1@@ uses @@2@@ @@3@@ @@4@@, excluded from ordinary data. The [vendor @@5@@ list@@6@@ also excludes @@8@@, @@9@@ @@10@@/@@11@@, @@12@@ @@13@@ @@14@@ and @@15@@ @@16@@/@@17@@ from @@7@@ during rewriting."
+    },
+    "c1efc813741d11c3": {
+      "source": "[@@0@@ @@1@@ 工程與設定@@2@@ · [@@3@@ @@4@@ @@5@@／@@6@@ 參照@@7@@",
+      "en": "[@@0@@ @@1@@ project and settings@@2@@ · [@@3@@ @@4@@ @@5@@/@@6@@ reference@@7@@"
+    },
+    "9ecff3238ce95ae8": {
+      "source": "器件 @@0@@，此路徑以串列範例的 @@1@@ @@2@@ 為準。@@3@@ 比較範例的 @@4@@ 不能直接代入。",
+      "en": "Device @@0@@; this path uses the serial example's @@1@@ @@2@@. Do not substitute the @@3@@ comparison example's @@4@@."
+    },
+    "c70afa549e31cbb1": {
+      "source": "依上方 @@0@@ 步驟建立工程。加入本工程 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，保留其 @@6@@ 設定。",
+      "en": "Create the projects with the @@0@@ steps above. Add this project's @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s, preserving their @@6@@ settings."
+    },
+    "b03b438524e6e83b": {
+      "source": "使用[完整 @@0@@@@1@@與 [@@2@@ @@3@@ 手冊@@4@@。@@5@@ 時鐘確認後呼叫 @@6@@。",
+      "en": "Follow the [complete @@0@@@@1@@ and [@@2@@ @@3@@ manual@@4@@. After confirming @@5@@ clock, call @@6@@."
+    },
+    "6fd8b2bebcd8fce1": {
+      "source": "@@0@@ 將 @@1@@ 的 @@2@@、@@3@@、@@4@@、@@5@@ 與對應 @@6@@ 執行區分開。現有 @@7@@ 的 @@8@@ 群組從 @@9@@ 起，實際區間依 @@10@@ 核對。",
+      "en": "Separate @@1@@ sections @@2@@, @@3@@, @@4@@ and @@5@@ from their @@6@@ execution sections in the @@0@@. The current @@7@@ @@8@@ group starts at @@9@@; verify actual intervals in the @@10@@."
+    },
+    "5f2a0bd3d4885606": {
+      "source": "@@0@@ 在第一次 @@1@@ 呼叫前完成 @@2@@→@@3@@ @@4@@。@@5@@ 原工程的手寫投影位於 @@6@@，不是只修改 @@7@@ 原始 @@8@@ 就會生效。",
+      "en": "@@8@@ must @@4@@ @@2@@ sections to @@3@@ before the first @@1@@ call. The current @@5@@ handwritten projection is @@6@@; editing only the original @@7@@ @@0@@ does not change the linked implementation."
+    },
+    "09515c0247973b0f": {
+      "source": "將 @@0@@ 的 @@1@@、@@2@@、失敗 @@3@@ 與所需 @@4@@ 一起放在 @@5@@ 執行區。@@6@@ @@7@@ @@8@@ 期間的整條呼叫鏈都不能回到 @@9@@ @@10@@。",
+      "en": "Place @@0@@ @@1@@, @@2@@, failure @@3@@ and required @@4@@ together in the @@5@@ execution area. The entire @@6@@ @@7@@ @@8@@ call chain must avoid @@9@@ @@10@@."
+    },
+    "37651b5a6169fecd": {
+      "source": "先保存 @@0@@ 狀態並 @@1@@，再進入 @@2@@。擦除 @@3@@ 使用 @@4@@ @@5@@，以 @@6@@ 送出要求。",
+      "en": "Save @@0@@ state and execute @@1@@ before entering @@2@@. Erase at @@3@@ uses @@4@@ @@5@@ through @@6@@."
+    },
+    "38928f6dd03150c8": {
+      "source": "依序等待 @@0@@、@@1@@，取得 @@2@@ @@3@@，再呼叫 @@4@@。保留 @@5@@ 的有限等待與失敗 @@6@@。",
+      "en": "Wait through @@0@@ and @@1@@, obtain @@2@@ @@3@@ and call @@4@@. Retain the @@5@@'s bounded waits and failure @@6@@."
+    },
+    "86a139ed589ab55f": {
+      "source": "四 位元組 @@0@@ @@1@@ 透過 @@2@@ 寫入四 位元組 對齊位址，完成後使用相同結束流程。",
+      "en": "Program a four-byte @@0@@ @@1@@ at a four-byte-aligned address through @@2@@, using the same completion sequence."
+    },
+    "70cbde9a438164a7": {
+      "source": "必須切到並確認 @@0@@，才返回 @@1@@ 呼叫端、@@2@@ 與恢復 @@3@@。切換失敗走 @@4@@ 中的 @@5@@ 路徑。",
+      "en": "Switch to and confirm @@0@@ before returning to a @@1@@ caller, @@2@@ or restoring @@3@@. A failed transition uses the @@4@@ @@5@@ path."
+    },
+    "8ca5adb6e0e8f8fc": {
+      "source": "@@0@@ @@1@@ 起點 @@2@@，@@3@@ @@4@@ 從 @@5@@ 起。交接 @@6@@ @@7@@／@@8@@ 位元組，與 @@9@@ 的清除範圍及 @@10@@ @@11@@ 配對。",
+      "en": "@@0@@ @@1@@ starts at @@2@@, with @@3@@ @@4@@ from @@5@@. Match handoff @@6@@ @@7@@/@@8@@ bytes with @@9@@ clear ranges and @@10@@ @@11@@ship."
+    },
+    "330615d4e582fdc2": {
+      "source": "器件 @@0@@，@@1@@ @@2@@、@@3@@ @@4@@ @@5@@、@@6@@ @@7@@。沿用 @@8@@ @@9@@，本路徑不提供擴大到 @@10@@ 的 @@11@@ 配置。",
+      "en": "Device @@0@@, @@1@@ @@2@@, @@3@@ @@4@@ @@5@@, @@6@@ @@7@@. Retain @@8@@ @@9@@; this path does not enlarge @@11@@ to @@10@@."
+    },
+    "39a4f70ec69c9e1e": {
+      "source": "依上方 @@0@@ 步驟建立工程。加入 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，不加入 @@6@@／@@7@@ 的 @@8@@ @@9@@。",
+      "en": "Create the projects with the @@0@@ steps above. Add @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s; do not add the @@6@@/@@7@@ @@8@@ @@9@@."
+    },
+    "becafc188096be3d": {
+      "source": "對照[完整 @@0@@@@1@@及 [@@2@@ @@3@@ @@4@@ 選型入口@@5@@，使用 @@6@@ 的 @@7@@ @@8@@。時鐘確認後呼叫 @@9@@。",
+      "en": "Use the [complete @@0@@@@1@@ and [@@2@@ @@3@@ @@4@@ selection@@5@@ for @@6@@ @@7@@ @@8@@. After clock confirmation, call @@9@@."
+    },
+    "e6da83327f616f91": {
+      "source": "@@0@@ 使用 @@1@@ @@2@@ 模式，不把 @@3@@ 的整套 @@4@@ @@5@@ @@6@@ 搬入 @@7@@ @@8@@。仍須讓 @@9@@ 在每次 @@10@@ 動作完成後才送下一段。",
+      "en": "@@0@@ uses @@1@@ @@2@@ mode; do not @@6@@ the @@3@@ @@4@@ @@5@@ scheme into @@7@@ @@8@@. The @@9@@ must still wait for each @@10@@ operation before sending the next segment."
+    },
+    "ddb871eb8f94f90c": {
+      "source": "@@0@@ 一般 @@1@@ 從 @@2@@ 起、@@3@@ @@4@@ 從 @@5@@ 起。@@6@@／@@7@@ 從 @@8@@，@@9@@ 保留 @@10@@ 位元組，起點 @@11@@，@@12@@ 從 @@13@@ 起。",
+      "en": "Ordinary @@0@@ @@1@@ starts at @@2@@, @@3@@ @@4@@ at @@5@@. @@6@@/@@7@@ starts at @@8@@; reserve @@10@@ @@9@@ bytes from @@11@@, with @@12@@ from @@13@@."
+    },
+    "519374d2611caee0": {
+      "source": "交接 @@0@@ 位址 @@1@@、大小 @@2@@，不能與 @@3@@／@@4@@ 清除重疊。@@5@@ 的 @@6@@ @@7@@ 保留已選器件設定，尤其不可直接套用 @@8@@ 的無 @@9@@ 值。",
+      "en": "Handoff @@0@@ is @@2@@ @@7@@s at @@1@@; exclude it from @@3@@/@@4@@ clearing. Retain the selected device's @@5@@ @@6@@ bytes, especially rather than substituting @@8@@ no-@@9@@ values."
+    },
+    "957d0fca1d2c2776": {
+      "source": "保存 @@0@@ 並 @@1@@，進入 @@2@@。擦除 @@3@@ 使用 @@4@@ @@5@@，呼叫 @@6@@。",
+      "en": "Save @@0@@ state, execute @@1@@ and enter @@2@@. Erase at @@3@@ uses @@4@@ @@5@@ through @@6@@."
+    },
+    "25c80d1832103bc4": {
+      "source": "等待兩階段 @@0@@ @@1@@，再讀取 @@2@@ @@3@@ @@4@@。寫入使用 @@5@@，位址與 @@6@@ @@7@@ 對齊四 位元組。",
+      "en": "Wait for both @@0@@-@@1@@ stages and read @@2@@ @@3@@ @@4@@. Program with @@5@@, using four-byte-aligned addresses and @@6@@ @@7@@s."
+    },
+    "1ff0aeabac6b160d": {
+      "source": "確認切回 @@0@@ 後才恢復 @@1@@ 與 @@2@@。@@3@@ 的 @@4@@ @@5@@ 不自行 @@6@@，避免與外層 @@7@@ 的 @@8@@ 還原衝突。",
+      "en": "Confirm @@0@@ before restoring @@1@@ and @@2@@. The @@3@@'s @@4@@ @@5@@ does not execute @@6@@ independently, preserving the outer @@7@@'s @@8@@ restoration."
+    },
+    "bf4d4bc12b815196": {
+      "source": "配置完整 @@0@@ 與 @@1@@ @@2@@ 表，套用上方 @@3@@ 交接。@@4@@ 可用區結束 @@5@@，不能因為 @@6@@ 可編譯就忽略剩餘容量及 @@7@@。",
+      "en": "Configure complete @@0@@ and @@1@@ @@2@@ tables, following the @@3@@ handoff above. @@4@@ ends at @@5@@; a successful @@6@@ compile does not establish spare capacity or @@7@@ safety."
+    },
+    "96cb802af88e6b61": {
+      "source": "器件 @@0@@、@@1@@ @@2@@，使用 @@3@@ 的 @@4@@ @@5@@，@@6@@ 單位是 @@7@@。",
+      "en": "Device @@0@@, @@1@@ @@2@@, using @@3@@ @@4@@ @@5@@ with a @@7@@ @@6@@ unit."
+    },
+    "9c369e609959e1d0": {
+      "source": "依上方 @@0@@ 步驟建立工程。加入本工程 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，不使用 @@6@@ 的 @@7@@。",
+      "en": "Create the projects with the @@0@@ steps above. Add this project's @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s rather than @@6@@ @@7@@."
+    },
+    "e8185a759c4db54a": {
+      "source": "對照[完整 @@0@@@@1@@及 [@@2@@ @@3@@ 手冊@@4@@。時鐘確認後呼叫 @@5@@。",
+      "en": "Follow the [complete @@0@@@@1@@ and [@@2@@ @@3@@ manual@@4@@. After clock confirmation, call @@5@@."
+    },
+    "35dfa1856247d663": {
+      "source": "@@0@@ @@1@@ 從 @@2@@ 起。@@3@@／@@4@@ 從 @@5@@，@@6@@ 執行 @@7@@ 從 @@8@@，@@9@@ 從 @@10@@，交接區位於 @@11@@／@@12@@ 位元組。",
+      "en": "@@0@@ @@1@@ starts at @@2@@. @@3@@/@@4@@ starts at @@5@@, @@6@@ execution @@7@@ at @@8@@, @@9@@ at @@10@@, and handoff at @@11@@/@@12@@ bytes."
+    },
+    "a82ba0059074b11b": {
+      "source": "@@0@@ 複製 @@1@@、@@2@@、@@3@@、@@4@@ 至對應 @@5@@ @@6@@。保留緊接執行區的 @@7@@ 與 @@8@@ 位元組 @@9@@ 餘裕。",
+      "en": "@@0@@ copies @@1@@, @@2@@, @@3@@ and @@4@@ to matching @@5@@ @@6@@. Preserve adjacent @@7@@ with @@8@@ @@9@@ bytes."
+    },
+    "49413cd91168dd47": {
+      "source": "參照 @@0@@ 的 @@1@@ @@2@@／@@3@@ 保存流程，但使用本器件的 @@4@@、位址與 @@5@@。擦除 @@6@@ 的 @@7@@ @@8@@ 是 @@9@@，不是 @@10@@ 的 @@11@@。",
+      "en": "Follow @@0@@'s @@1@@ @@2@@/@@3@@-preservation pattern using this device's @@4@@, addresses and @@5@@s. The @@7@@ @@8@@ for erase at @@6@@ is @@9@@, rather than @@10@@'s @@11@@."
+    },
+    "10e9fd81dd7fff90": {
+      "source": "@@0@@ @@1@@ 使用 @@2@@，四 位元組 @@3@@、兩階段 @@4@@ @@5@@、@@6@@ @@7@@ 與 @@8@@ @@9@@ 都由本工程 @@10@@ 處理。",
+      "en": "Use @@0@@ @@1@@ @@2@@; this project's @@10@@ handles four-byte @@3@@, both @@4@@ @@5@@ stages, @@6@@ @@7@@ and @@8@@ @@9@@."
+    },
+    "b7c2f16863ab49b8": {
+      "source": "返回前切到並確認 @@0@@。不要把 @@1@@ 的 @@2@@ 名稱複製到 @@3@@。",
+      "en": "Before returning, switch to and confirm @@0@@. Do not copy the @@1@@ @@2@@ name into @@3@@."
+    },
+    "78e208090897efc4": {
+      "source": "@@0@@ @@1@@ 從 @@2@@ 起、@@3@@ @@4@@ 從 @@5@@ 起，使用完整 @@6@@ 及 @@7@@ @@8@@。依上方 @@9@@ 流程保存要求、@@10@@、消費要求並停留 @@11@@。",
+      "en": "@@0@@ @@1@@ starts at @@2@@, @@3@@ @@4@@ at @@5@@; use complete @@6@@ and @@7@@ @@8@@. Apply the @@9@@ request/@@10@@/consume sequence above to remain in @@11@@."
+    },
+    "dc67c95a89ef2f9f": {
+      "source": "最後保護區從 @@0@@ 起，必須保留整個 @@1@@ @@2@@，不能只保留 @@3@@ @@4@@ 尾端。",
+      "en": "The protected tail starts at @@0@@; reserve the full @@1@@ @@2@@ rather than a @@3@@ @@4@@ tail."
+    },
+    "59d8e7b143e877f5": {
+      "source": "@@0@@：@@1@@、@@2@@ 與交接逐步配置",
+      "en": "@@0@@: @@1@@, @@2@@ and handoff steps"
+    },
+    "17315ff9263bc2f7": {
+      "source": "[先完成共同流程與驗收設定@@0@@",
+      "en": "[Complete the common workflow and acceptance setup first@@0@@"
+    },
+    "219fb94a4b3fd74e": {
+      "source": "本路徑使用 @@0@@、@@1@@ @@2@@、@@3@@ @@4@@ @@5@@ 與目前 @@6@@。其他 @@7@@ @@8@@ 的容量／@@9@@ @@10@@ 不能直接套用。",
+      "en": "This path uses @@0@@, @@1@@ @@2@@, @@3@@ @@4@@ @@5@@ and the current @@6@@. Other @@7@@ @@8@@s require their own capacity/@@9@@ @@10@@."
+    },
+    "9649cf0bc4d30b30": {
+      "source": "@@0@@．建立 @@1@@ @@2@@／@@3@@",
+      "en": "@@0@@. Create @@1@@ @@2@@/@@3@@ projects"
+    },
+    "5a057bcce2114daf": {
+      "source": "選 @@0@@，分別建立 @@1@@ 與 @@2@@，選 @@3@@、@@4@@ 與器件 @@5@@。",
+      "en": "Select @@0@@ for separate @@1@@ and @@2@@ projects, using @@3@@, @@4@@ and device @@5@@."
+    },
+    "6f6670dc93c1b3e9": {
+      "source": "設定板卡 @@0@@：外部 @@1@@、@@2@@ @@3@@。先讓 @@4@@／@@5@@／獨立 @@6@@ 正常，不把資料周邊當成 @@7@@ 初始化條件。",
+      "en": "Configure board @@0@@s: external @@1@@, @@2@@ @@3@@. Establish @@4@@/@@5@@/independent @@6@@ before @@7@@ integration; the data peripheral is not a Flash initialization prerequisite."
+    },
+    "c6d2a5f89caa408f": {
+      "source": "透過 @@0@@ 加入本工程的 @@1@@ @@2@@、@@3@@／@@4@@ 產生碼、@@5@@、@@6@@ @@7@@ 與必要的 @@8@@／@@9@@ @@10@@。不能同時註冊兩份 @@11@@ 或中斷表。",
+      "en": "Use @@0@@ for this project's @@1@@ @@2@@, generated @@3@@/@@4@@ code, @@5@@, @@6@@ @@7@@ and required @@8@@/@@9@@ @@10@@s. Register only one @@11@@ and interrupt-table implementation."
+    },
+    "6f8abf1c8c14cc1a": {
+      "source": "@@0@@ 的 @@1@@ 起點保持 @@2@@，@@3@@ 載入範圍必須小於 @@4@@。@@5@@ @@6@@ @@7@@、@@8@@ @@9@@ @@10@@、完整 @@11@@ @@12@@ @@13@@、一般 @@14@@ @@15@@。",
+      "en": "Keep @@0@@ @@1@@ at @@2@@ and all @@3@@ load addresses below @@4@@. @@5@@ @@6@@ is @@7@@, @@8@@ @@9@@ @@10@@, complete @@11@@ @@12@@ @@13@@, ordinary @@14@@ @@15@@."
+    },
+    "f0eec3c0f5315382": {
+      "source": "在 @@0@@ @@1@@ 的 @@2@@ @@3@@ 設定對照[@@4@@ 工程@@5@@與 [@@6@@ 工程@@7@@的 @@8@@，保留 @@9@@ 名稱與 @@10@@ @@11@@。",
+      "en": "In @@0@@ @@1@@ @@2@@ @@3@@s, compare the @@8@@ files in the [@@4@@ project@@5@@ and [@@6@@ project@@7@@, preserving @@9@@ names and @@10@@ @@11@@."
+    },
+    "18b77100d412ee7d": {
+      "source": "自訂協定工程不註冊 @@0@@／@@1@@ @@2@@ 或範例封裝 @@3@@。保留入口、@@4@@／@@5@@ 空間及未使用洞，依共同 @@6@@ @@7@@ 流程打包。",
+      "en": "The custom-protocol project excludes @@0@@/@@1@@ @@2@@s and example packaging @@3@@. Preserve entry, @@4@@/@@5@@ space and unused holes, then package with the common @@6@@ @@7@@ workflow."
+    },
+    "3609e183d2ae2308": {
+      "source": "@@0@@．加入 @@1@@ 與 @@2@@ 配置",
+      "en": "@@0@@. Add @@1@@ and @@2@@ placement"
+    },
+    "795ead906fe5d8a5": {
+      "source": "加入 @@0@@、@@1@@ 的原廠 @@2@@／@@3@@ 與本工程 @@4@@ @@5@@，使用 [@@6@@ @@7@@ @@8@@ 手冊@@9@@。",
+      "en": "Add vendor @@2@@/@@3@@ files from @@0@@ and @@1@@ and the local @@4@@ @@5@@s, following the [@@6@@ @@7@@ @@8@@ manual@@9@@."
+    },
+    "536fa2abdfcd8c9e": {
+      "source": "@@0@@ 保留 @@1@@ 與 @@2@@。這些是所選 @@3@@ 路徑，不能任意換成其他器件的 @@4@@ @@5@@ 選項。",
+      "en": "Retain @@1@@ and @@2@@ in @@0@@. These select the @@3@@ path; do not substitute another device's @@4@@-@@5@@ options."
+    },
+    "ee22a7efb2c409c5": {
+      "source": "@@0@@ 設 @@1@@ @@2@@ @@3@@、工作 @@4@@ @@5@@。@@6@@ 將 @@7@@ 放在此處，大小 @@8@@，@@9@@／@@10@@ 的一般 @@11@@ 與 @@12@@ 都不得重疊。",
+      "en": "Set @@1@@ @@2@@ @@3@@ and work @@4@@ @@5@@ in @@0@@. Place @@7@@ there in the @@6@@ with size @@8@@; exclude it from ordinary @@9@@/@@10@@ @@11@@ and @@12@@."
+    },
+    "24133259f6d03baf": {
+      "source": "在一般 @@0@@ @@1@@ 呼叫 @@2@@，成功後呼叫 @@3@@。依目前 @@4@@ 模式，以 @@5@@／@@6@@ 包住 @@7@@。",
+      "en": "In ordinary @@0@@ @@1@@, call @@2@@ followed by @@3@@ on success. With the current @@4@@ mode, wrap @@7@@ with @@5@@/@@6@@."
+    },
+    "57b7adc886e409ac": {
+      "source": "第一個 @@0@@ 設 @@1@@，要求最終 @@2@@ @@3@@。@@4@@ 與 @@5@@ @@6@@ 存在 @@7@@ 且保持有效，整個呼叫保存／關閉 @@8@@。",
+      "en": "Set the first @@0@@ to @@1@@ and require final @@2@@ @@3@@. Keep the @@4@@ and @@5@@ @@6@@ valid in @@7@@, saving/masking @@8@@ state for the complete call."
+    },
+    "e9b1179e2c3bf5b1": {
+      "source": "查詢 @@0@@ 與 @@1@@，核對完整容量及第一個 @@2@@ @@3@@。低位址八個 @@4@@ @@5@@ 之後，@@6@@ 使用 @@7@@ @@8@@。",
+      "en": "Query @@0@@ and @@1@@ to verify capacity and the first @@2@@ @@3@@. After eight low-address @@4@@ @@5@@s, @@6@@ uses @@7@@ @@8@@s."
+    },
+    "dfcaed8d55b566fc": {
+      "source": "例如 @@0@@ 起點 @@1@@ 對應 @@2@@ @@3@@ @@4@@，@@5@@ 對應 @@6@@ @@7@@。@@8@@ @@9@@ 的 @@10@@ @@11@@ 表示一個 @@12@@，不能使用 @@13@@ 當 @@14@@。",
+      "en": "For example, @@0@@ address @@1@@ maps to @@2@@ @@3@@ @@4@@, and @@5@@ to @@6@@ @@7@@. @@8@@ @@9@@ with @@10@@ @@11@@ means one @@12@@; @@13@@ is not the @@14@@."
+    },
+    "f900552d6ebb3912": {
+      "source": "@@0@@ 使用 @@1@@ @@2@@、@@3@@ @@4@@ 與四 位元組 對齊的 @@5@@ @@6@@，代表一頁 @@7@@ 位元組。頁面完成、@@8@@ @@9@@ 恢復後才 @@10@@。",
+      "en": "@@0@@ uses a @@1@@ @@2@@, @@3@@ @@4@@ and a four-byte-aligned @@5@@ @@6@@ for one @@7@@-byte page. Perform @@10@@ after page completion and @@8@@-@@9@@ restoration."
+    },
+    "68e5d36e3a5b16b8": {
+      "source": "依[完整 @@0@@ @@1@@@@2@@及 @@3@@ 檢查建立範圍閘門。不能在 @@4@@ @@5@@ 時印 @@6@@、跑 @@7@@ @@8@@ 或開始下一個 @@9@@。",
+      "en": "Use the [complete @@0@@ @@1@@@@2@@ and @@3@@ checks for range guards. Do not print @@6@@, run @@7@@ @@8@@s or start another @@9@@ during @@4@@ @@5@@ time."
+    },
+    "31875592d38e728c": {
+      "source": "@@0@@．@@1@@、@@2@@→@@3@@ 與 @@4@@→@@5@@",
+      "en": "@@0@@. @@1@@, @@2@@-to-@@3@@ and @@4@@-to-@@5@@"
+    },
+    "70c0abc4d97b084d": {
+      "source": "保留 @@0@@ 的完整 @@1@@ 項 @@2@@ @@3@@ 及 @@4@@ @@5@@，未使用項目指向 @@6@@ @@7@@。新周邊的 @@8@@ @@9@@ 依器件生成設定加入。",
+      "en": "Retain the complete @@0@@ @@1@@-entry @@2@@ @@3@@ and @@4@@ @@5@@; unused entries point to a @@6@@ @@7@@. Add peripheral @@8@@ @@9@@ from the selected device configuration."
+    },
+    "92b1923675aa8c4f": {
+      "source": "@@0@@ 與 @@1@@ @@2@@ 都初始化需要的 @@3@@ @@4@@，並保留 @@5@@ 起的交接區。不可在讀取未初始化 @@6@@／@@7@@ 前跳過器件的 @@8@@ 安全流程。",
+      "en": "Both @@0@@ and @@1@@ @@2@@ initialize required @@3@@ @@4@@ and preserve handoff at @@5@@. Follow device @@8@@-safe handling before reading uninitialized @@6@@/@@7@@."
+    },
+    "54989575afa60b40": {
+      "source": "@@0@@ 先檢查 @@1@@ @@2@@ @@3@@、@@4@@ 與完整向量。停止資料與 @@5@@、保存 @@6@@ 後，使用[實際 @@7@@ @@8@@@@9@@的 @@10@@。",
+      "en": "@@0@@ validates the @@1@@-@@2@@ @@3@@, @@4@@ and complete vectors. After stopping data/@@5@@ activity and saving @@6@@, use @@10@@ from the [actual @@7@@ @@8@@@@9@@."
+    },
+    "15618fb7749ad9d6": {
+      "source": "該路徑 @@0@@、設定 @@1@@ @@2@@、@@3@@ @@4@@、@@5@@ 狀態並 @@6@@，最後 @@7@@ 到 @@8@@。@@9@@ 從 @@10@@ 建立自己的 @@11@@、@@12@@／@@13@@ 與 @@14@@／@@15@@。",
+      "en": "This path executes @@0@@, sets @@1@@ @@2@@, @@3@@ @@4@@ and @@5@@ state, executes @@6@@ and @@7@@es to @@8@@. @@9@@ @@10@@ establishes its @@11@@, @@12@@/@@13@@ and @@14@@/@@15@@."
+    },
+    "a140cf3bd1bc43ce": {
+      "source": "@@0@@ 的自訂 @@1@@ 服務完整送出回覆後，呼叫 @@2@@。從目前 @@3@@ 保留此函式及 @@4@@ @@5@@，無須保留 @@6@@ @@7@@。",
+      "en": "After the custom @@1@@ service sends its complete reply, @@0@@ calls @@2@@. Retain this function and @@4@@ @@5@@ from current @@3@@; the @@6@@ @@7@@ is unnecessary."
+    },
+    "ffd85c5250e585b5": {
+      "source": "@@0@@ 驗證 @@1@@／@@2@@ 與 @@3@@ 原因，消費一次性要求後停留。冷啟動不信任殘留 @@4@@ @@5@@，沒有有效 @@6@@ 也停留 @@7@@。",
+      "en": "@@0@@ checks @@1@@/@@2@@ and @@3@@ cause, consumes the one-shot @@5@@ and stays active. Cold startup does not trust residual @@4@@ requests; an invalid @@6@@ also keeps @@7@@ active."
+    },
+    "cc674ccec7ebb6ce": {
+      "source": "@@0@@ 的 @@1@@ @@2@@ @@3@@／@@4@@ 保留 @@5@@：先 @@6@@ 複製 @@7@@ @@8@@，再用 @@9@@。保留 @@10@@ 與 @@11@@ @@12@@、@@13@@ 設定保存及還原，避免更新中斷後讀取未寫入區域造成例外。",
+      "en": "For @@0@@ @@1@@ @@2@@ @@3@@/@@4@@, retain @@5@@: first copy the @@7@@ @@8@@ with @@6@@, then use @@9@@. Preserve @@10@@ and @@11@@ @@12@@s and @@13@@ save/restore to avoid exceptions when reading unprogrammed areas after an interrupted update."
+    },
+    "69dfe8f2b997d18d": {
+      "source": "若修改 @@0@@ 起點，@@1@@ 中 @@2@@、@@3@@、@@4@@ 與 @@5@@ @@6@@ 必須同時修改。只改 @@7@@ @@8@@ 的容量不會改變這些固定 @@9@@。",
+      "en": "If @@0@@ origin changes, update @@1@@ @@2@@, @@3@@, @@4@@ and the @@5@@ @@6@@ together. A capacity change in a @@7@@ @@8@@ does not alter fixed @@9@@es."
+    },
+    "d4b1517bddfdeded": {
+      "source": "@@0@@：@@1@@² @@2@@、@@3@@ @@4@@ @@5@@ 與交接逐步配置",
+      "en": "@@0@@: @@1@@² @@2@@, @@3@@ @@4@@ @@5@@ and handoff steps"
+    },
+    "672f23755127dcd0": {
+      "source": "板卡為 @@0@@，器件 @@1@@，使用專案配置相符的 @@2@@ @@3@@ 與 @@4@@。",
+      "en": "The board is @@0@@ with device @@1@@, using project-matched @@2@@ @@3@@ and @@4@@."
+    },
+    "ab4a137fc7754886": {
+      "source": "@@0@@．建立 @@1@@² @@2@@ @@3@@／@@4@@",
+      "en": "@@0@@. Cr@@1@@ate e² @@2@@ @@3@@/@@4@@ projects"
+    },
+    "1cda35b52105db68": {
+      "source": "選 @@0@@，分別建立獨立 @@1@@ 與 @@2@@，選 @@3@@／@@4@@、@@5@@ @@6@@、@@7@@ 與 @@8@@。",
+      "en": "Select @@0@@ for independent @@1@@ and @@2@@ projects. Choose @@3@@/@@4@@, @@5@@ @@6@@, @@7@@ and @@8@@."
+    },
+    "d3928b53e09e0a40": {
+      "source": "開啟 @@0@@，先設定 @@1@@、@@2@@、@@3@@ @@4@@ 與 @@5@@ @@6@@，再 @@7@@。確認 @@8@@／@@9@@ @@10@@ 與 @@11@@ 版本都能解析。",
+      "en": "Open @@0@@, configure @@1@@, @@2@@, @@3@@ @@4@@ and @@5@@ @@6@@, then select @@7@@. Confirm that @@8@@/@@9@@ @@10@@s and @@11@@ versions resolve."
+    },
+    "e90267a6b99d5e59": {
+      "source": "於 @@0@@ 選 @@1@@，@@2@@ 命名 @@3@@。啟用 @@4@@ @@5@@ @@6@@，停用 @@7@@ @@8@@ @@9@@ 及 @@10@@ @@11@@ @@12@@ @@13@@。",
+      "en": "In @@0@@, select @@1@@ and name the @@2@@ @@3@@. Enable @@4@@ @@5@@ @@6@@; disable @@7@@ @@8@@ @@9@@ and @@10@@ @@11@@ @@12@@ @@13@@."
+    },
+    "907f883dc2f48b9d": {
+      "source": "再次生成後核對 @@0@@ 的 @@1@@／@@2@@ 與 @@3@@ 的 @@4@@ @@5@@ @@6@@。一般 @@7@@ 不需更新 @@8@@ 時可不加入此 @@9@@。",
+      "en": "Regenerate and check @@1@@/@@2@@ in @@0@@ and @@4@@ @@5@@ @@6@@ in @@3@@. An ordinary @@7@@ without @@8@@ writes may omit this @@9@@."
+    },
+    "fc89d8a21ccb363e": {
+      "source": "由 @@0@@ @@1@@ → @@2@@ @@3@@ → @@4@@ 的 @@5@@ 設定選本工程的 @@6@@ @@7@@。保留 @@8@@ @@9@@ 的 @@10@@／@@11@@ @@12@@ 結構，以本地受控 @@13@@ 設定位址，不直接手改下一次生成會覆蓋的檔案。",
+      "en": "In @@0@@ @@1@@ → @@2@@ @@3@@ → @@4@@ @@5@@ settings, select the local @@6@@ @@7@@. Retain @@8@@ @@9@@ @@10@@/@@11@@-@@12@@ structure and set addresses in a controlled local @@13@@ rather than an output overwritten by generation."
+    },
+    "a3f0a63a497712a7": {
+      "source": "@@0@@ @@1@@ 範圍為 @@2@@。@@3@@ 保留 @@4@@ 的洞、@@5@@ 從 @@6@@、@@7@@ 從 @@8@@，最後四 位元組 @@9@@ 位於 @@10@@。",
+      "en": "@@0@@ @@1@@ is @@2@@. @@3@@ retains a hole at @@4@@, @@5@@ at @@6@@, @@7@@ from @@8@@ and its final four-byte @@9@@ at @@10@@."
+    },
+    "066cfcbd66a21a25": {
+      "source": "@@0@@ @@1@@ @@2@@，供一般 @@3@@／@@4@@ 使用的上限 @@5@@，其後 @@6@@ 位元組 是交接區。核對 @@7@@ 的 @@8@@ @@9@@ @@10@@。",
+      "en": "@@0@@ @@1@@ is @@2@@; ordinary @@3@@/@@4@@ end at @@5@@, followed by a @@6@@-byte handoff area. Check @@7@@ @@8@@ @@9@@ @@10@@."
+    },
+    "4df263f38d6f27bc": {
+      "source": "@@0@@ 的 @@1@@ 區保留 @@2@@ @@3@@，前 @@4@@ 為 @@5@@ @@6@@，其後 @@7@@ 為 @@8@@ @@9@@。@@10@@ 的 @@11@@／@@12@@ @@13@@ @@14@@ 與 @@15@@ 自己的生成設定必須一致。",
+      "en": "Reserve @@2@@ @@3@@ for @@0@@ @@6@@: @@4@@ @@5@@ @@1@@s followed by @@7@@ @@8@@ @@9@@. Match @@10@@ @@11@@/@@12@@ @@13@@ @@14@@s to @@15@@'s own generated configuration."
+    },
+    "04dfb74a7c0d07ba": {
+      "source": "在受控 @@0@@ 設定加入下列值，並保留 @@1@@ 的固定 @@2@@／@@3@@：",
+      "en": "Add the following values to the controlled @@0@@ configuration and preserve @@1@@ fixed @@2@@/@@3@@:"
+    },
+    "5faa0bfa9c4e75e1": {
+      "source": "@@0@@ 的低位址固定 @@1@@／@@2@@ 由 @@3@@ 保留。@@4@@ 將 @@5@@ 接 @@6@@ 放入 @@7@@，總長 @@8@@ 位元組，再補到 @@9@@ 位元組。將 @@10@@ 內的 @@11@@ 初始化表改放 @@12@@，不能占用此向量區。",
+      "en": "@@3@@ retains @@0@@'s low-address fixed @@1@@/@@2@@. @@4@@ places @@5@@ followed by @@6@@ in @@7@@, using @@8@@ bytes padded to @@9@@ bytes. Place @@11@@ initialization tables from @@10@@ in @@12@@ so they do not occupy the vector area."
+    },
+    "909045e0223ea255": {
+      "source": "@@0@@ 不加入 @@1@@，也不需要 @@2@@、@@3@@、@@4@@ 或原映像 @@5@@ 驗證。保留標準 @@6@@、@@7@@ @@8@@／@@9@@ @@10@@ 與 @@11@@ @@12@@ 的 @@13@@ 檢查。",
+      "en": "Exclude @@1@@ from @@0@@, along with @@2@@, @@3@@, @@4@@ and example image-@@5@@ validation. Retain standard @@6@@, @@7@@ @@8@@/@@9@@ @@10@@ and @@13@@ checks for the @@11@@ @@12@@."
+    },
+    "c097494647427477": {
+      "source": "用 @@0@@ 建置所選工程。於 @@1@@ 核對 @@2@@ 與 @@3@@ @@4@@ 指向該工程的本次 @@5@@，避免下載另一工程的舊 @@6@@。",
+      "en": "Use @@0@@ on the selected project. In @@1@@, verify @@2@@ and @@3@@ @@4@@ identify its current @@5@@, preventing a stale @@6@@ from another project being downloaded."
+    },
+    "5fa4e36b183190aa": {
+      "source": "[現有 @@0@@ 的 @@1@@ 配置參照@@2@@展示 @@3@@ @@4@@ 與邊界 @@5@@。自訂工程需要其中的平台配置，不需要範例 @@6@@ @@7@@／@@8@@ @@9@@ 或其封裝指令。",
+      "en": "The [existing @@0@@ @@1@@ configuration reference@@2@@ shows @@3@@ @@4@@ and boundary @@5@@. A custom project needs the platform placement, not example @@6@@ @@7@@/@@8@@ @@9@@s or packaging commands."
+    },
+    "149fb5fca4a15399": {
+      "source": "@@0@@．@@1@@ @@2@@ 初始化、擦除與寫入",
+      "en": "@@0@@. @@1@@ @@2@@ initialization, erase and program"
+    },
+    "c80e143ab9a2c6ee": {
+      "source": "以 [@@0@@ @@1@@ @@2@@ 文件@@3@@核對 @@4@@。使用 @@5@@ 器件的 @@6@@ 規格，現有 @@7@@ 要求 @@8@@，不能以其他 @@9@@ 的最低時鐘直接套用。",
+      "en": "Check @@4@@s in the [@@0@@ @@1@@ @@2@@ documentation@@3@@. Apply @@5@@ @@6@@ limits: the current @@7@@ requires @@8@@, rather than another @@9@@ device's minimum clock."
+    },
+    "33d7250cdaa8c849": {
+      "source": "呼叫 @@0@@，檢查 @@1@@。@@2@@ @@3@@ @@4@@ 必須保持停用，本流程 @@5@@ @@6@@ 操作為 @@7@@。",
+      "en": "Call @@0@@ and require @@1@@. Keep @@2@@ @@3@@ @@4@@ disabled; @@5@@ @@6@@ operations in this path are @@7@@."
+    },
+    "d10dd66feaa4f1b1": {
+      "source": "@@0@@ 的 @@1@@ @@2@@ @@3@@ @@4@@、@@5@@ @@6@@、@@7@@ 與必要 @@8@@ @@9@@ 都在 @@10@@。@@11@@ 使用 @@12@@／@@13@@，保留 @@14@@ @@15@@ @@16@@ 及 @@17@@ @@18@@。",
+      "en": "Place @@0@@ @@1@@ @@2@@ @@3@@ @@4@@s, @@5@@ @@6@@s, @@7@@ and required @@8@@ @@9@@s in @@10@@. Preserve @@11@@ @@12@@/@@13@@, @@14@@ @@15@@ @@16@@s and @@17@@ @@18@@."
+    },
+    "f0e62df41193eb36": {
+      "source": "若 @@0@@ @@1@@ 期間繼續收 @@2@@／@@3@@ 或 @@4@@，中斷本體、所有被呼叫函式及資料也都必須在 @@5@@，並將 @@6@@ 指到對齊 @@7@@ 位元組 的 @@8@@ @@9@@ @@10@@。",
+      "en": "To service @@2@@/@@3@@ or @@4@@ during @@0@@ @@1@@ time, place ISR bodies, their full callees and data in @@5@@, with @@6@@ pointing to a @@7@@-byte-aligned @@8@@ @@9@@ @@10@@."
+    },
+    "233e6c46e49b479d": {
+      "source": "以[完整 @@0@@ @@1@@@@2@@的 @@3@@ 檢查 @@4@@ @@5@@ 範圍。只把 @@6@@ 名稱標成 @@7@@，仍不足以保證整個 @@8@@ 呼叫鏈安全。",
+      "en": "Use @@3@@ in the [complete @@0@@ @@1@@@@2@@ to check @@4@@ @@5@@ ranges. Marking only the @@6@@ itself as @@7@@ does not establish a safe @@8@@ call chain."
+    },
+    "36a13b747c368034": {
+      "source": "擦除 @@0@@ 第一個 @@1@@：@@2@@。@@3@@ @@4@@ 是一個 @@5@@ @@6@@，不是一個 @@7@@。",
+      "en": "Erase the first @@0@@ @@1@@ with @@2@@. @@3@@ @@4@@ means one @@5@@ @@6@@, not one @@7@@."
+    },
+    "4520e7284ae184cb": {
+      "source": "寫入使用 @@0@@。@@1@@ 為四 位元組 對齊、整段有效的 @@2@@ @@3@@，@@4@@ 為 @@5@@ 位元組 對齊位址。",
+      "en": "Program with @@0@@. @@1@@ is a four-byte-aligned @@2@@ @@3@@ valid throughout the call; @@4@@ is @@5@@-byte aligned."
+    },
+    "e4807c742d62d6e9": {
+      "source": "一個 @@0@@ 位元組 實體單位只寫一次。資料小於此單位時先累積到 @@1@@ @@2@@，完成或最後一頁才補 @@3@@ 後寫入，避免重複寫同頁產生 @@4@@ @@5@@。",
+      "en": "Program each physical @@0@@-byte unit once. Accumulate smaller data in a @@1@@ @@2@@ and pad the final page with @@3@@ before programming, avoiding @@4@@ @@5@@ from repeated programming of a page."
+    },
+    "35e70d6fc63ac0aa": {
+      "source": "@@0@@ 成功及 @@1@@ @@2@@ 恢復後執行 @@3@@。完成全部資料再算整體 @@4@@。使用完畢並確認 @@5@@ 後才 @@6@@。",
+      "en": "Perform @@3@@ after @@0@@ success and @@1@@-@@2@@ restoration; verify the whole-image @@4@@ after all data. Call @@6@@ only when usage is complete and @@5@@ is confirmed."
+    },
+    "d0cbb81550c22526": {
+      "source": "正式更新驗收需以 @@0@@ 執行。先 @@1@@ @@2@@ @@3@@，再重新斷電啟動，不能以 @@4@@ 正在停住 @@5@@ 的結果判斷 @@6@@ @@7@@。",
+      "en": "Validate updates in @@0@@ operation. @@1@@ the @@2@@ @@3@@ and power-cycle before assessing @@6@@ @@7@@; a @@4@@-stopped @@5@@ is not a valid streaming test."
+    },
+    "58ed2afdd7e2b308": {
+      "source": "@@0@@．@@1@@→@@2@@ 與可選 @@3@@→@@4@@",
+      "en": "@@0@@. @@1@@-to-@@2@@ and optional @@3@@-to-@@4@@"
+    },
+    "6798fae43519ac7c": {
+      "source": "@@0@@ 的 @@1@@ @@2@@ 檢查需確認 @@3@@ 對齊且位於允許 @@4@@，@@5@@ @@6@@ 的 @@7@@ @@8@@ 為 @@9@@，入口與非空白 @@10@@ @@11@@ 都在 @@12@@ 範圍。",
+      "en": "@@1@@-@@2@@ checks in @@0@@ require aligned @@3@@ in allowed @@4@@, @@5@@-@@6@@ @@7@@ @@8@@ @@9@@, and entry/nonblank @@10@@ @@11@@ inside @@12@@ bounds."
+    },
+    "5bdfcbb25a85d2f8": {
+      "source": "使用[完整 @@0@@ @@1@@@@2@@的 @@3@@ 順序，保留 @@4@@ 清理及 @@5@@ @@6@@ @@7@@。",
+      "en": "Follow @@3@@ in the [complete @@0@@ @@1@@@@2@@, preserving @@4@@ cleanup and the @@5@@ @@6@@ @@7@@."
+    },
+    "d0f19c9406bc71ef": {
+      "source": "停資料、@@0@@、@@1@@、@@2@@，@@3@@／@@4@@ @@5@@ @@6@@，清除 @@7@@／@@8@@ @@9@@。@@10@@ 以自己的 @@11@@ @@12@@ 重新建立 @@13@@ @@14@@ @@15@@。",
+      "en": "Stop data, @@0@@, @@1@@ and @@2@@; @@3@@/@@4@@ @@5@@ @@6@@ and clear @@7@@/@@8@@ @@9@@. @@10@@'s own @@11@@ @@12@@ rebuilds @@13@@ @@14@@ @@15@@."
+    },
+    "0591f55c46e9739c": {
+      "source": "更換 @@0@@ 前停用 @@1@@ 的 @@2@@ @@3@@，保留原 @@4@@ 的 @@5@@ @@6@@／@@7@@。@@8@@ 無法阻止錯誤 @@9@@ @@10@@ 所產生的 @@11@@。",
+      "en": "Disable @@1@@ @@2@@ @@3@@ing before changing @@0@@, preserving the @@4@@ @@5@@ @@6@@/@@7@@ sequence. @@8@@ cannot block an @@11@@ caused by incorrect @@9@@ @@10@@."
+    },
+    "09e70c3ec99255de": {
+      "source": "建立 @@0@@ @@1@@，@@2@@ 指向 @@3@@，重設需要的 @@4@@ 狀態。@@5@@ 設定 @@6@@、@@7@@／@@8@@／@@9@@，最後 @@10@@ 到 @@11@@ @@12@@ @@13@@。",
+      "en": "Establish the @@0@@ @@1@@, set @@2@@ to @@3@@ and @@12@@ required @@4@@ state. @@5@@ sets @@6@@, @@7@@/@@8@@/@@9@@ and @@10@@es to @@11@@'s reset @@13@@."
+    },
+    "4b79173a7af6bfc3": {
+      "source": "@@0@@ 的 @@1@@ @@2@@ 完整回覆後，在前景呼叫 @@3@@。保留 @@4@@／@@5@@／@@6@@、@@7@@ 與 @@8@@，不直接呼叫 @@9@@ @@10@@。",
+      "en": "After a complete reply, @@0@@'s @@1@@ @@2@@ calls @@3@@ in foreground. Preserve @@4@@/@@5@@/@@6@@, @@7@@s and @@8@@ rather than calling @@9@@ @@10@@."
+    },
+    "d6450ecc02395537": {
+      "source": "@@0@@ @@1@@ 在一般 @@2@@ 清除前保留並消費此 @@3@@ 要求。@@4@@ 核對 @@5@@ @@6@@／@@7@@，再清除要求與 @@8@@ @@9@@ @@10@@，避免重啟後誤留 @@11@@。",
+      "en": "@@0@@ @@1@@ preserves the @@3@@ request before ordinary @@2@@ clearing and consumes it. @@4@@ checks @@5@@ @@6@@/@@7@@ and clears the request and @@8@@ @@9@@ @@10@@ to prevent unintended @@11@@ retention."
+    },
+    "204abe6d67184ea9": {
+      "source": "若產品沒有 @@0@@ @@1@@ 服務，@@2@@ 仍需提供明確的硬體 @@3@@ 條件，且無效 @@4@@ 必須保持可更新。這個條件不能由 @@5@@ @@6@@ 憑空補上。",
+      "en": "Without an @@0@@ @@1@@ service, @@2@@ still needs an explicit hardware @@3@@ condition and must remain updateable with an invalid @@4@@. A @@5@@ @@6@@ cannot supply absent device functionality."
+    },
+    "5eb8c862bef53395": {
+      "source": "[@@0@@ @@1@@ 工程@@2@@ · [@@3@@ @@4@@ 工程@@5@@",
+      "en": "[@@0@@ @@1@@ project@@2@@ · [@@3@@ @@4@@ project@@5@@"
+    },
+    "aaf1be2319e1d2df": {
+      "source": "**自訂協定，只導入 @@0@@／@@1@@：** [@@2@@@@3@@ · [@@4@@@@5@@ · [@@6@@@@7@@ · [@@8@@@@9@@",
+      "en": "**Custom protocol: @@0@@/@@1@@ only：** [@@2@@@@3@@ · [@@4@@@@5@@ · [@@6@@@@7@@ · [@@8@@@@9@@"
+    },
+    "02dac653467632ce": {
+      "source": "**自訂協定，只導入 @@0@@／@@1@@：** [@@2@@@@3@@",
+      "en": "**Custom protocol: @@0@@/@@1@@ only：** [@@2@@@@3@@"
+    },
+    "bdd019fa0555ae5a": {
+      "source": "**自訂協定，只導入 @@0@@／@@1@@：** [@@2@@@@3@@ · [@@4@@@@5@@ · [@@6@@@@7@@ · [@@8@@@@9@@ · [@@10@@@@11@@ · [@@12@@@@13@@",
+      "en": "**Custom protocol: @@0@@/@@1@@ only：** [@@2@@@@3@@ · [@@4@@@@5@@ · [@@6@@@@7@@ · [@@8@@@@9@@ · [@@10@@@@11@@ · [@@12@@@@13@@"
+    },
+    "8fb2a7c2ada067e3": {
+      "source": "[@@0@@（繁體中文）@@1@@ · [@@2@@（@@3@@）@@4@@",
+      "en": "[@@0@@ (Traditional Chinese)@@1@@ · [@@2@@ (@@3@@)@@4@@"
     }
   }
 }
