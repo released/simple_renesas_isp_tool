@@ -270,7 +270,8 @@
     "tests/uart0_console_tests.c",
     "docs/RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf",
     "scripts/verify_boot_partition_guide.mjs",
-    "scripts/verify_guide_integration.mjs"
+    "scripts/verify_guide_integration.mjs",
+    "scripts/verify_profile_porting.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

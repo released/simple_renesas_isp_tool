@@ -4,6 +4,8 @@
 
 # UART Bootloader 與協定格式
 
+[逐步移植與本介面差異](porting.html#porting-profile-ra6m3-uart) · [App 返回 Boot 實作](app-development.html#enter-profile-ra6m3-uart)
+
 - [工程與接線](#upgrade-ra6m3-uart)
 - [Boot Flash 保留與用量](#boot-flash-usage-ra6m3-uart)
 - [通訊設定](#uart-settings)

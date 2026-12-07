@@ -26229,6 +26229,262 @@
     "311e654e6f067d5f": {
       "source": "串列 @@0@@ 的 @@1@@ 在 @@2@@ 執行 @@3@@，並由 @@4@@ 持續呼叫 @@5@@，處理串列命令與待執行動作。",
       "en": "Serial @@0@@ @@1@@ runs @@3@@ in @@2@@ and repeatedly calls @@5@@ from @@4@@ to handle serial commands and pending actions."
+    },
+    "15f47b5addba8d87": {
+      "source": "依型號與介面完成移植",
+      "en": "Complete integration for the selected MCU and interface"
+    },
+    "de61a63c350a0544": {
+      "source": "先選下列實際介面，再沿用[八個移植步驟@@0@@。步驟 @@1@@、@@2@@、@@3@@、@@4@@ 使用本介面的工程、服務、@@5@@ 與封裝設定。",
+      "en": "Select the actual interface below, then follow the [eight integration steps@@0@@. Steps @@1@@, @@2@@, @@3@@ and @@4@@ use this interface's projects, services, @@5@@ and packaging settings."
+    },
+    "7b5aebb94b36f3e6": {
+      "source": "在 @@0@@ 開啟所列 @@1@@／@@2@@，先核對預設配對可使用，再加入自己的應用。",
+      "en": "Open the listed @@1@@/@@2@@ in the @@0@@, establish the default pair, then add application work."
+    },
+    "7c11f4b7202dc3c0": {
+      "source": "修改共用分區時，同步所選 @@0@@／@@1@@ 的 @@2@@、生成器、@@3@@、@@4@@ @@5@@ 與封裝。正常 @@6@@ 功能修改保留配對 @@7@@。",
+      "en": "Coordinate the selected @@0@@/@@1@@ @@2@@s, generators, @@3@@, @@4@@ @@5@@s and packaging for partition changes. Ordinary @@6@@ work preserves the paired @@7@@."
+    },
+    "5cd1c7821cb62004": {
+      "source": "@@0@@ 使用自己的 @@1@@ @@2@@。它不接受 @@3@@ 更新 @@4@@，也不隨 @@5@@／@@6@@ 分區搬移。",
+      "en": "@@0@@ uses its own @@1@@ @@2@@. It neither accepts an @@3@@ update @@4@@ nor moves with the @@5@@/@@6@@ partition."
+    },
+    "4f9f790d6afe3d7c": {
+      "source": "建置使用 @@0@@ 或 @@1@@² @@2@@。表內 @@3@@ 是工程建置設定的本地入口，正常操作從 @@4@@ 執行。",
+      "en": "Build in @@0@@ or @@1@@² @@2@@. The listed @@3@@ files are local project build hooks, normally invoked through the @@4@@."
+    },
+    "75be300268c04e66": {
+      "source": "本介面的工程與設定",
+      "en": "Projects and settings for this interface"
+    },
+    "3e912f23d489548f": {
+      "source": "現行 @@0@@ 起點／容量／排他上限",
+      "en": "Current @@0@@ start/capacity/exclusive limit"
+    },
+    "612c86227d4ae8ab": {
+      "source": "兩組目標分區與完整流程",
+      "en": "Two target layouts and complete process"
+    },
+    "00fb74ce2e4a7a4d": {
+      "source": "[設定值、修改檔案、@@0@@ 重建、安裝及驗收@@1@@@@2@@使用本表的介面差異，不沿用其他介面的 @@3@@ 常數",
+      "en": "[Values, edit files, @@0@@ rebuild, installation and acceptance@@1@@@@2@@Apply this table's interface differences rather than another interface's @@3@@ constants"
+    },
+    "b1c24d8d67c1fb66": {
+      "source": "生成／封裝入口",
+      "en": "Generation/packaging owners"
+    },
+    "971decce424e7081": {
+      "source": "@@0@@、@@1@@、@@2@@@@3@@@@4@@ 的 @@5@@、@@6@@ 與 @@7@@ 一併核對",
+      "en": "@@0@@, @@1@@, @@2@@@@3@@Also check @@4@@ @@5@@, @@6@@ and @@7@@"
+    },
+    "93e34b4baf9dfda3": {
+      "source": "@@0@@／@@1@@ @@2@@ 的 @@3@@ 比較位址",
+      "en": "Comparison @@3@@ for @@0@@/@@1@@ @@2@@"
+    },
+    "4dc63d3faef2bc7c": {
+      "source": "@@0@@ → @@1@@ / @@2@@@@3@@@@4@@ 是新 @@5@@ 起點；@@6@@ 的 @@7@@ 基底與 @@8@@／@@9@@ @@10@@ 須一致",
+      "en": "@@0@@ → @@1@@ / @@2@@@@3@@@@4@@ is the new @@5@@ base; @@6@@ @@7@@ base and @@8@@/@@9@@ @@10@@s must agree"
+    },
+    "75f013b8dd2e85a9": {
+      "source": "@@0@@ 保留服務",
+      "en": "Retained @@0@@ service"
+    },
+    "53502987ab5d0ca7": {
+      "source": "@@0@@：@@1@@@@2@@@@3@@：@@4@@@@5@@[實際 @@6@@、回覆及 @@7@@ 路徑@@8@@",
+      "en": "@@0@@: @@1@@@@2@@@@3@@: @@4@@@@5@@[Actual @@6@@, reply and @@7@@ path@@8@@"
+    },
+    "a7d4854202cab3cb": {
+      "source": "執行與驗收",
+      "en": "Execution and acceptance"
+    },
+    "47bc4b731284436d": {
+      "source": "[八步導入@@0@@ → [本介面配置@@1@@ → [@@2@@ 操作@@3@@@@4@@新 @@5@@ 用 @@6@@ 安裝，新 @@7@@ 使用本次 @@8@@ @@9@@，確認 @@10@@ 執行及再次 @@11@@ @@12@@",
+      "en": "[Eight-step integration@@0@@ → [Interface configuration@@1@@ → [@@2@@ operation@@3@@@@4@@Install new @@5@@ with a @@6@@, use the new @@7@@ @@8@@ @@9@@, and confirm @@10@@ execution and a subsequent @@11@@ @@12@@"
+    },
+    "13fb7e188d4b6bc1": {
+      "source": "本介面 @@0@@ 比較位址",
+      "en": "Interface @@0@@ comparison"
+    },
+    "c69715b6c6ebefbf": {
+      "source": "@@0@@ → @@1@@ / @@2@@@@3@@核對 @@4@@ 的固定比較值及依 @@5@@ 起點產生的 @@6@@ @@7@@",
+      "en": "@@0@@ → @@1@@ / @@2@@@@3@@Check the @@4@@'s fixed comparison and the @@6@@ @@7@@ generated from the @@5@@ base"
+    },
+    "37c6bbe067dbaf94": {
+      "source": "@@0@@：@@1@@、@@2@@@@3@@@@4@@：@@5@@@@6@@[實際 @@7@@、回覆及 @@8@@ 路徑@@9@@",
+      "en": "@@0@@: @@1@@, @@2@@@@3@@@@4@@: @@5@@@@6@@[Actual @@7@@, reply and @@8@@ path@@9@@"
+    },
+    "9e5f051ce639f9fa": {
+      "source": "@@0@@ @@1@@ 補充",
+      "en": "@@0@@ @@1@@ details"
+    },
+    "5fce602cf0b8bf57": {
+      "source": "@@0@@ 由 @@1@@ 產生@@2@@@@3@@ 仍為 @@4@@，不是 @@5@@ 的 @@6@@",
+      "en": "@@0@@ is generated from @@1@@@@2@@The @@3@@ remains @@4@@, separate from @@5@@ @@6@@"
+    },
+    "0be8d47ee3152433": {
+      "source": "分區容量限制",
+      "en": "Partition capacity limits"
+    },
+    "e9ca4bfc1c6618e2": {
+      "source": "@@0@@ 的 @@1@@ 共 @@2@@ @@3@@，@@4@@ @@5@@ @@6@@ 不留下有效 @@7@@ 空間@@8@@此路徑沿用 @@9@@ @@10@@ 配對，另見[容量與既有範例@@11@@",
+      "en": "@@0@@ has @@2@@ @@3@@ @@1@@; a @@4@@ @@5@@ @@6@@ leaves no valid @@7@@ space@@8@@This path retains the @@9@@ @@10@@ pair; see [capacity and existing examples@@11@@"
+    },
+    "df31fca0da4735b5": {
+      "source": "@@0@@@@1@@核對 @@2@@ 的固定比較值及依 @@3@@ 起點產生的 @@4@@ @@5@@",
+      "en": "@@0@@@@1@@Check the @@2@@'s fixed comparison and the @@4@@ @@5@@ generated from the @@3@@ base"
+    },
+    "f07de56a2c759d97": {
+      "source": "各型號與介面的 @@0@@ 返回程式",
+      "en": "@@0@@ return programs by MCU and interface"
+    },
+    "8a8ced698cd13d82": {
+      "source": "以下列出實際 @@0@@ 前景服務、回覆條件與配對 @@1@@ 的消費位置。這些程式需連同原有 @@2@@、@@3@@、@@4@@、@@5@@、@@6@@ 與保留 @@7@@ 契約留下。",
+      "en": "The entries below identify actual @@0@@ foreground service, reply conditions and the paired @@1@@ consumer. Retain them with their @@2@@, @@3@@, @@4@@, @@5@@, @@6@@ and retained @@7@@ contract."
+    },
+    "87a969246bee3428": {
+      "source": "@@0@@ @@1@@ 的現行 @@2@@ 路徑會嘗試傳送回覆，但未使用 @@3@@ 的回傳值決定是否 @@4@@。此路徑的傳送失敗情況不能套用其他工程的成功回覆閘門保證。@@5@@ 仍須讀取實際 @@6@@ 狀態。",
+      "en": "The current @@0@@ @@1@@ @@2@@ path attempts a reply but does not use the @@3@@ result to decide whether to @@4@@. Its transmission-failure behavior does not carry the successful-reply gating guarantee of other projects. @@5@@ still needs a live @@6@@-state check."
+    },
+    "2a01d70bf558426b": {
+      "source": "保留點",
+      "en": "Retention point"
+    },
+    "614d70a34d3ae257": {
+      "source": "實際程式與條件",
+      "en": "Actual program and condition"
+    },
+    "97e6edb45b4e75b7": {
+      "source": "初始化與前景服務",
+      "en": "Initialization and foreground service"
+    },
+    "c70888a8396d6bb3": {
+      "source": "回覆與動作條件",
+      "en": "Reply/action condition"
+    },
+    "2c8ac4d88e7e6cc8": {
+      "source": "@@0@@ 嘗試 @@1@@，接著呼叫 @@2@@@@3@@現行程式忽略傳送回傳值，不以成功傳送作為 @@4@@ 閘門",
+      "en": "@@0@@ attempts @@1@@ then calls @@2@@@@3@@The current code ignores the transmission result rather than gating @@4@@ on success"
+    },
+    "bf0ef9f91e735723": {
+      "source": "要求、@@0@@ 與 @@1@@ 消費",
+      "en": "Request, @@0@@ and @@1@@ consumer"
+    },
+    "038bc08efc1fde2d": {
+      "source": "@@0@@ → @@1@@ → @@2@@@@3@@@@4@@ @@5@@ 讀取並清除 @@6@@ 的要求",
+      "en": "@@0@@ → @@1@@ → @@2@@@@3@@@@4@@ @@5@@ reads and clears the request at @@6@@"
+    },
+    "a6d743da508b7019": {
+      "source": "導入與核對",
+      "en": "Integration and checks"
+    },
+    "3e91356518d03509": {
+      "source": "[本介面工程、分區與操作@@0@@@@1@@先驗證 @@2@@ → @@3@@ → @@4@@ @@5@@，再開放更新",
+      "en": "[Interface projects, partition and operations@@0@@@@1@@Check @@2@@ → @@3@@ → @@4@@ @@5@@ before enabling updates"
+    },
+    "7d602ebf67a3b82a": {
+      "source": "@@0@@ 成功後才執行 @@1@@ 動作",
+      "en": "The @@1@@ action runs only after successful @@0@@"
+    },
+    "444cc592d077d11f": {
+      "source": "@@0@@ → @@1@@@@2@@@@3@@ @@4@@ 消費 @@5@@ 的 @@6@@",
+      "en": "@@0@@ → @@1@@@@2@@@@3@@ @@4@@ consumes the @@6@@ at @@5@@"
+    },
+    "65f199d3aefee984": {
+      "source": "@@0@@ 才允許 @@1@@@@2@@@@3@@ 表示回覆放棄時清除 @@4@@ @@5@@",
+      "en": "@@0@@ authorizes @@1@@@@2@@@@3@@ clears @@4@@ @@5@@ when the reply is abandoned"
+    },
+    "3bf8cead508f3c39": {
+      "source": "@@0@@ @@1@@ 以 @@2@@ 完成為條件@@3@@保留 @@4@@／@@5@@ 及控制傳送失敗時的 @@6@@",
+      "en": "@@0@@ @@1@@ requires successful @@2@@@@3@@Keep @@4@@/@@5@@ and @@6@@ on control-transmission failure"
+    },
+    "46a828e548a58166": {
+      "source": "@@0@@ 只在 @@1@@ 成功且回覆 @@2@@ 為零時返回",
+      "en": "@@0@@ returns only after successful @@1@@ and zero reply @@2@@"
+    },
+    "773671a23ba84332": {
+      "source": "@@0@@ 寫入 @@1@@ 並 @@2@@@@3@@@@4@@ @@5@@ 讀取並清除 @@6@@",
+      "en": "@@0@@ writes @@1@@ and @@2@@s@@3@@@@4@@ @@5@@ reads and clears @@6@@"
+    },
+    "3ba56ab5c36f87af": {
+      "source": "本機修改入口",
+      "en": "Local edit owners"
+    },
+    "005ce205b1710f82": {
+      "source": "@@0@@、@@1@@、@@2@@、@@3@@@@4@@@@5@@ 與 @@6@@ 核對實體 @@7@@",
+      "en": "@@0@@, @@1@@, @@2@@, @@3@@@@4@@@@5@@ and @@6@@ check physical @@7@@s"
+    },
+    "6c5a6e9b0f489fcc": {
+      "source": "分區限制",
+      "en": "Partition constraints"
+    },
+    "97447e9c22c4a024": {
+      "source": "@@0@@ 的 @@1@@、@@2@@ 的 @@3@@ 與 @@4@@ 的程式區一起移動@@5@@@@6@@ @@7@@ 先核對[實際 @@8@@ 用量@@9@@與 @@10@@，超限時縮減／重排再驗證",
+      "en": "Move @@1@@ at @@0@@, @@3@@ at @@2@@ and code at @@4@@ together@@5@@For @@6@@ @@7@@, check [actual @@8@@ usage@@9@@ and @@10@@; reduce/rearrange and revalidate when the limit is exceeded"
+    },
+    "e7f7e6e0c5953cfa": {
+      "source": "@@0@@：@@1@@、@@2@@@@3@@@@4@@：@@5@@ 與控制命令處理@@6@@[實際 @@7@@、回覆及 @@8@@ 路徑@@9@@",
+      "en": "@@0@@: @@1@@, @@2@@@@3@@@@4@@: @@5@@ and control-command processing@@6@@[Actual @@7@@, reply and @@8@@ path@@9@@"
+    },
+    "8b3ed68214780b0d": {
+      "source": "@@0@@：@@1@@、@@2@@@@3@@@@4@@：@@5@@ 與控制命令處理",
+      "en": "@@0@@: @@1@@, @@2@@@@3@@@@4@@: @@5@@ and control-command processing"
+    },
+    "2a57c5c9caa2d879": {
+      "source": "@@0@@ 以 @@1@@ 成功且 @@2@@ 為零作為返回條件",
+      "en": "@@0@@ requires successful @@1@@ and zero @@2@@ before returning"
+    },
+    "5c380435da82ddc6": {
+      "source": "@@0@@@@1@@保留 @@2@@，@@3@@ @@4@@ 消費 @@5@@",
+      "en": "@@0@@@@1@@Retain @@2@@; @@3@@ @@4@@ consumes the @@5@@"
+    },
+    "6aad88bdf92b8c48": {
+      "source": "@@0@@ 由 @@1@@ 放行 @@2@@",
+      "en": "@@0@@ authorizes @@2@@ through @@1@@"
+    },
+    "4672cfd5bf7b4d23": {
+      "source": "@@0@@ 由 @@1@@ 放行 @@2@@@@3@@@@4@@ 取消被放棄的 @@5@@ @@6@@；@@7@@ 的 @@8@@／@@9@@ 才結束回覆",
+      "en": "@@0@@ authorizes @@2@@ through @@1@@@@3@@@@4@@ cancels abandoned @@5@@ @@6@@; @@7@@ @@8@@/@@9@@ completes the reply"
+    },
+    "6506100fc34c404b": {
+      "source": "@@0@@ 的實體 @@1@@ @@2@@ 計數與 @@3@@／@@4@@ 一起調整@@5@@@@6@@ 現行 @@7@@ 為 @@8@@ @@9@@ 契約，@@10@@／@@11@@ @@12@@ 需同步 @@13@@ @@14@@",
+      "en": "Coordinate physical @@1@@-@@2@@ counts in @@0@@ with @@3@@/@@4@@@@5@@@@6@@ currently fixes the @@7@@ contract at @@8@@ @@9@@; @@10@@/@@11@@ @@12@@ needs a coordinated @@13@@ @@14@@"
+    },
+    "310d9d429b656f75": {
+      "source": "@@0@@：@@1@@ 才執行 @@2@@@@3@@@@4@@ 或期限到達時清除 @@5@@",
+      "en": "@@0@@: @@1@@ authorizes @@2@@@@3@@@@4@@ or expiry clears @@5@@"
+    },
+    "64d308beaf4b1014": {
+      "source": "@@0@@ → @@1@@@@2@@@@3@@ 的 @@4@@ 消費一次性 @@5@@",
+      "en": "@@0@@ → @@1@@@@2@@@@4@@ in @@3@@ consumes the one-shot @@5@@"
+    },
+    "02d1999d1111cf6c": {
+      "source": "[依型號與介面選擇工程及保留程式@@0@@",
+      "en": "[Select projects and retained programs by MCU/interface@@0@@"
+    },
+    "55a8187b617cf4ad": {
+      "source": "[依型號與介面查看實際 @@0@@ 返回程式@@1@@",
+      "en": "[Actual @@0@@ return programs by MCU/interface@@1@@"
+    },
+    "45ee7f9f5e124342": {
+      "source": "回覆與返回的實際條件見[各介面程式@@0@@。@@1@@ 使用完整傳送閘門，@@2@@ 使用完整 @@3@@ 回覆及最後 @@4@@／@@5@@。@@6@@ @@7@@ 的傳送回傳值未形成 @@8@@ 閘門，另列於該介面說明。",
+      "en": "See [interface programs@@0@@ for actual reply/return conditions. @@1@@ uses complete transmission; @@2@@ uses the complete @@3@@ reply and final @@4@@/@@5@@. The @@6@@ @@7@@ transmission result does not gate @@8@@, as described in its interface entry."
+    },
+    "81ab10dd4bf83622": {
+      "source": "[逐步移植與本介面差異@@0@@ · [@@1@@ 返回 @@2@@ 實作@@3@@",
+      "en": "[Step-by-step integration and interface differences@@0@@ · [@@1@@ return to @@2@@ implementation@@3@@"
+    },
+    "b52d54eb7d302150": {
+      "source": "@@0@@ → @@1@@ / @@2@@@@3@@@@4@@ 是新 @@5@@ 起點@@6@@@@7@@ 的 @@8@@ 基底與 @@9@@／@@10@@ @@11@@ 須一致",
+      "en": "@@0@@ → @@1@@ / @@2@@@@3@@@@4@@ is the new @@5@@ base@@6@@@@7@@ @@8@@ base and @@9@@/@@10@@ @@11@@s must agree"
+    },
+    "4bfd63519ff29ea8": {
+      "source": "@@0@@ 由 @@1@@ 放行 @@2@@@@3@@@@4@@ 取消被放棄的 @@5@@ @@6@@@@7@@@@8@@ 的 @@9@@／@@10@@ 才結束回覆",
+      "en": "@@0@@ authorizes @@2@@ through @@1@@@@3@@@@4@@ cancels abandoned @@5@@ @@6@@@@7@@@@8@@ @@9@@/@@10@@ completes the reply"
+    },
+    "0c9edaf30e2a9f8c": {
+      "source": "下圖整理共用更新原則。@@0@@ @@1@@ 的實際回覆與 @@2@@ 條件另見[所選介面程式@@3@@。",
+      "en": "The diagram summarizes shared update principles. See the [selected interface program@@3@@ for actual @@0@@ @@1@@ reply and @@2@@ conditions."
     }
   }
 }
