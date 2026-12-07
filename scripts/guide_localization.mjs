@@ -18,6 +18,8 @@ export function prepareLanguageShell(html,site,key){
     .replace(/<body\b/,'<body data-language-page="'+key+'"');
   html=html.replace(/<body\b[^>]*>/,tag=>tag.replace(/\sdata-markdown="[^"]*"/g,'')
     .replace('<body','<body data-markdown="'+key.split('/').at(-1)+'"'));
+  if(!html.includes('class="skip-link"'))html=html.replace(/(<body\b[^>]*>)/,'$1\n  <a class="skip-link" href="#content">跳至正文</a>');
+  html=html.replace(/<main\b[^>]*id="content"[^>]*>/,tag=>tag.includes('tabindex=')?tag:tag.replace('<main','<main tabindex="-1"'));
   html=html.replace(/\s*<!-- GUIDE_LANGUAGE_SCRIPTS_BEGIN -->[^]*?<!-- GUIDE_LANGUAGE_SCRIPTS_END -->\s*/,'\n');
   const scripts='  <!-- GUIDE_LANGUAGE_SCRIPTS_BEGIN -->\n  <script src="/'+site+'/guide-languages.js"></script>\n  <script src="/assets/guide-language.js"></script>\n  <!-- GUIDE_LANGUAGE_SCRIPTS_END -->\n';
   const app=/^[\t ]*<script src="(?:\/notices_can\/assets\/app\.js|[^\"]*assets\/app\.js)"><\/script>/m;

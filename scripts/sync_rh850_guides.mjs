@@ -1,3 +1,4 @@
+import {reportOutput} from './guide_report_shell.mjs';
 // Canonical RH850 topic projection. Maintainer documentation generation only;
 // MCU builds continue to use their local PowerShell/CS+ workflow.
 import assert from 'node:assert/strict';
@@ -10,6 +11,7 @@ import {serialTransportBodies} from './serial_guide_content.mjs';
 import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 import {syncGuideLanguages} from './sync_guide_languages.mjs';
+import {syncReportLanguages} from './guide_report_shell.mjs';
 import {splitWebGuides} from './split_web_guides.mjs';
 import {syncGuideEntries} from './sync_guide_entries.mjs';
 import {projectRa6Guide} from './ra6_guide_content.mjs';
@@ -23,7 +25,8 @@ const pending=new Map();
 const utf8=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n'));
 const hash=b=>createHash('sha256').update(b).digest('hex').toUpperCase();
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-async function output(path,text){
+const output=reportOutput(web,outputRaw);
+async function outputRaw(path,text){
   text=text.replace(/\r\n/g,'\n');
   if(path.endsWith('.md'))text=formatGuideCopy(text);
   let old=null;try{old=await utf8(path);}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -256,6 +259,7 @@ const io={
 };
 await splitWebGuides(web,{io});
 await syncGuideEntries(web,{check,io});
+await syncReportLanguages(tool,web,io);
 await syncGuideLanguages(web,{check,io});
 if(!check)for(const [path,text] of pending){await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
 

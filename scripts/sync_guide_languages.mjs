@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {transformGuideMarkdown,prepareLanguageShell,labelChinesePdfDownloads} from './guide_localization.mjs';
 import {guidePlatforms} from './guide_entry_content.mjs';
+import {reportPaths} from './guide_report_shell.mjs';
 
 export const guideSites=[...guidePlatforms.map(p=>'slide_boot_loader_for_'+p.id),'slide_simple_renesas_isp_tool'];
 const excluded=new Set(['AGENTS.md','SCREENSHOT_CHECKLIST.md','PUBLIC_CONTENT_GUIDELINES_zh-TW.md']);
@@ -40,6 +41,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
   const catalog=JSON.parse(await read(join(tool,'docs/i18n/guide_english.json')));
   assert.equal(catalog.schema,1);assert.equal(catalog.language,'en');
   const pending=new Map(),missing=new Map(),maps={};
+  const reports=(await reportPaths(tool)).map(path=>'/'+path);
   const files=await readerFiles(web);
   if(selected){
     assert.ok(Array.isArray(selected)&&selected.length,'An explicit private selection cannot be empty');
@@ -48,6 +50,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
     assert.ok(selected.every(path=>routes.has(path)),'Private selection must contain existing readers');
   }
   for(const site of guideSites)maps[site]={schema:1,title:site==='slide_simple_renesas_isp_tool'?'Simple Renesas ISP Tool':site.replace('slide_boot_loader_for_','')+' Bootloader',guideRoots:guideSites.map(s=>'/'+s+'/'),navigation:{},pages:{}};
+  for(const map of Object.values(maps))map.reportPages=reports;
   for(const path of files){
     const route=relative(web,path).replaceAll('\\','/');
     if(selected&&!selected.includes(route))continue;

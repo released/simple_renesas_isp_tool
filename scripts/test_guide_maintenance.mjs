@@ -23,6 +23,7 @@ await copyTextTree(join(tool,'scripts'),join(toolCopy,'scripts'));
 await copyTextTree(join(tool,'docs'),join(toolCopy,'docs'));
 await copyTextTree(join(web,'scripts'),join(webCopy,'scripts'));
 const files=new Set(['site-catalog.json','web-site.json','README.md','README.html','assets/app.js','assets/style.css','assets/guide-language.js']);
+for(const report of JSON.parse(await readFile(join(tool,'scripts/guide_report_catalog.json'),'utf8'))){files.add(report);files.add(report.replace(/\.html$/,'.en.html'));}
 const catalog=JSON.parse(await readFile(join(web,'site-catalog.json'),'utf8'));
 for(const topic of catalog.topics)await mkdir(join(webCopy,topic,'scripts'),{recursive:true});
 for(const topic of ['',...catalog.topics]){

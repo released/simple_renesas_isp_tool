@@ -276,7 +276,10 @@
     "scripts/test_web_optimization.ps1",
     "scripts/rl78_porting_content.mjs",
     "scripts/test_guide_maintenance.mjs",
-    "scripts/sync_rl78_porting_guide.ps1"
+    "scripts/sync_rl78_porting_guide.ps1",
+    "scripts/guide_report_shell.mjs",
+    "scripts/guide_report_catalog.json",
+    "scripts/test_report_languages.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

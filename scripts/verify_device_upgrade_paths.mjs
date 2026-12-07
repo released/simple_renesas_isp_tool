@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deviceUpgradeContent, publicUpgradeKeys} from './device_upgrade_content.mjs';
+import {reportOutput} from './guide_report_shell.mjs';
 
 const tool = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFile(path, 'utf8').then(text =>
@@ -51,9 +52,9 @@ export async function verifyDeviceUpgradePaths(web) {
     assert.ok(!text.includes('### Simple Renesas ISP Tool 操作步驟')&&!text.includes('```mermaid'),
       'no repeated operation or generic flowchart in model configuration');
   }
-  await content.measuredAssets(web, async (path, expected) => {
+  await content.measuredAssets(web, reportOutput(web, async (path, expected) => {
     assert.equal(await read(path), expected.replace(/\r\n?/g, '\n'), 'selected F13 measured artifact');
-  });
+  }));
   console.log(`PASS ${content.profiles.length} model/transport configurations, direct mechanism/evidence links and four selected F13 reports`);
 }
 

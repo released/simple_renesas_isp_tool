@@ -1,3 +1,4 @@
+import {reportOutput} from './guide_report_shell.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 // Hash-bound UART update summaries; raw captures stay in local engineering records.
 import assert from 'node:assert/strict';
@@ -9,7 +10,8 @@ export async function syncF24UartEvidence(tool, web, check = false) {
   const read = path => readFile(path, 'utf8').then(s => s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  async function output(path, text) {
+  const output=reportOutput(web,outputRaw);
+  async function outputRaw(path, text) {
     if(path.endsWith('.md'))text=formatGuideCopy(text);
     if (check) assert.equal(await read(path), text, 'F24 UART evidence projection ' + path);
     else { await mkdir(dirname(path), {recursive: true}); await writeFile(path, text); }

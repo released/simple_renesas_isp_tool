@@ -1,10 +1,11 @@
-param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance)
+param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports)
 $ErrorActionPreference='Stop'
 if($Baseline -and $Maintenance){throw 'Select baseline or maintenance verification separately.'}
+if($Reports -and ($Baseline -or $Maintenance)){throw 'Select report verification separately.'}
 $project=Split-Path -Parent $PSScriptRoot
 $hub=[IO.Path]::GetFullPath((Join-Path $project '..\#READ_ME_FIRST#'))
 . (Join-Path $hub 'scripts\invoke_hub_test.ps1')
-$guideEvidenceDirectory=if($Maintenance){Join-Path $project 'docs\internal\web_optimization_20261207_r5_r7\verified'}else{Join-Path $project ('docs\internal\web_optimization_20261207\'+$(if($Baseline){'baseline-browser'}elseif($env:WEB_OPT_FAST -eq '1'){'keyboard-final'}else{'verified'}))}
+$guideEvidenceDirectory=if($Reports -and $env:WEB_REPORT_NARROW_ONLY -eq '1'){Join-Path $project 'docs\internal\web_optimization_20261207_r8_r9\narrow-final'}elseif($Reports){Join-Path $project 'docs\internal\web_optimization_20261207_r8_r9\verified'}elseif($Maintenance){Join-Path $project 'docs\internal\web_optimization_20261207_r5_r7\verified'}else{Join-Path $project ('docs\internal\web_optimization_20261207\'+$(if($Baseline){'baseline-browser'}elseif($env:WEB_OPT_FAST -eq '1'){'keyboard-final'}else{'verified'}))}
 $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4 isolated projection and browser verification' -MaxBytes 600MB -Action {
  param($run)
  $node=(Get-Command node -CommandType Application | Select-Object -First 1).Source
@@ -20,11 +21,11 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $env:WEB_OPT_PROFILE_CATALOG=Join-Path $project 'docs\data\boot_flash_usage.json'
   New-Item -ItemType Directory -Path $env:WEB_TEST_OUTPUT | Out-Null
   if(!$Baseline -and !$BrowserOnly){
-   $projectionScript=if($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
+   $projectionScript=if($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
    & $node (Join-Path $PSScriptRoot $projectionScript) $WebRoot $run.Work
    if($LASTEXITCODE){throw 'Planned projection regression failed.'}
   }
-  $mode=if($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
+  $mode=if($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
   $worker=Start-Process -FilePath $node -WindowStyle Hidden -PassThru -ArgumentList @(('"{0}"' -f (Join-Path $WebRoot 'scripts\test_web_runtime.mjs')),$mode) -RedirectStandardOutput (Join-Path $run.Work 'stdout.txt') -RedirectStandardError (Join-Path $run.Work 'stderr.txt')
   [void]$worker.Handle
   Register-HubTestProcess -Run $run -ProcessId $worker.Id
@@ -42,7 +43,7 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
 } -Evidence {
  param($run)
  New-Item -ItemType Directory -Path $guideEvidenceDirectory -Force | Out-Null
- foreach($name in @('stdout.txt','stderr.txt','maintenance-results.json','browser\results-maintenance.json','browser\runtime-unavailable-en.png','browser\runtime-unavailable-zh-Hant.png','projection-results.json','browser\results-optimization.json','browser\optimization.png','browser\view-failure.png','browser\RA6_BOOTLOADER_zh-Hant.pdf','browser\RA6_BOOTLOADER_en.pdf','browser\RL78_BOOT_APP_PORTING_GUIDE_zh-TW.pdf','browser\RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf')){
+ foreach($name in @('report-results.json','browser\results-reports.json','browser\results-reports-narrow.json','browser\report-en-narrow.png','browser\skip-en-desktop.png','stdout.txt','stderr.txt','maintenance-results.json','browser\results-maintenance.json','browser\runtime-unavailable-en.png','browser\runtime-unavailable-zh-Hant.png','projection-results.json','browser\results-optimization.json','browser\optimization.png','browser\view-failure.png','browser\RA6_BOOTLOADER_zh-Hant.pdf','browser\RA6_BOOTLOADER_en.pdf','browser\RL78_BOOT_APP_PORTING_GUIDE_zh-TW.pdf','browser\RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf')){
   $path=Join-Path $run.Work $name
   if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
  }
