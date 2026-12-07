@@ -2,6 +2,30 @@
   "schema": 1,
   "language": "en",
   "templates": {
+    "d5ab67feb52f939f": {
+      "source": "**依現象查找：** [連線／交易錯誤@@0@@ · [@@1@@ @@2@@ 未確認@@3@@ · [更新後 @@4@@@@5@@",
+      "en": "**Find by symptom:** [Connection/transaction errors@@0@@ · [Unconfirmed @@1@@ @@2@@@@3@@ · [@@4@@ after update@@5@@"
+    },
+    "2ea05cf4306005e6": {
+      "source": "@@0@@@@1@@ 系列同主題@@2@@",
+      "en": "@@0@@Same topic by @@1@@ family@@2@@"
+    },
+    "f477e4811c7a8109": {
+      "source": "**同主題指南：** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@@@5@@",
+      "en": "**Same-topic guides:** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@@@5@@"
+    },
+    "c9eacbdf31523cb3": {
+      "source": "**同主題指南：** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@（範圍與共用協定）@@5@@",
+      "en": "**Same-topic guides:** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@ (scope and shared protocol)@@5@@"
+    },
+    "a90519cfa05e702c": {
+      "source": "@@0@@章節與 @@1@@ 系列對照@@2@@",
+      "en": "@@0@@Chapter and @@1@@ family comparison@@2@@"
+    },
+    "f49adb148dd7e67f": {
+      "source": "對照段落",
+      "en": "Corresponding section"
+    },
     "6c70e052468e64db": {
       "source": "@@0@@ @@1@@ 每次只送出一次 @@2@@。@@3@@ 未確認時，@@4@@ 保留原始錯誤，釋放 @@5@@ 交易並恢復原 @@6@@／@@7@@ 或 @@8@@ @@9@@ 設定，再以有時間上限的唯讀 @@10@@ 查詢確認狀態。",
       "en": "Each @@0@@ @@1@@ operation sends @@2@@ only once. If its @@3@@ is not confirmed, the @@4@@ preserves the original error, releases the @@5@@ transaction and restores the original @@6@@ / @@7@@ or @@8@@ @@9@@ settings before checking device state with time-bounded, read-only @@10@@ queries."

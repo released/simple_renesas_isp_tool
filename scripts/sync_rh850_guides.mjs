@@ -15,6 +15,7 @@ import {syncReportLanguages} from './guide_report_shell.mjs';
 import {splitWebGuides} from './split_web_guides.mjs';
 import {syncGuideEntries} from './sync_guide_entries.mjs';
 import {projectRa6Guide} from './ra6_guide_content.mjs';
+import {finderCatalog,validateFinderRoutes} from './guide_navigation_profiles.mjs';
 import {measurementTable,rh850I2cTable,rh850SerialTable,rh850UartTransfer,rh850SerialTransfer} from './experiment_measurements.mjs';
 const tool=resolve(fileURLToPath(new URL('../',import.meta.url)));
 assert.ok(process.argv[2],'Supply the explicit WebRoot');
@@ -243,6 +244,8 @@ const bodies={
 const pages=Object.keys(layout.pages).filter(n=>n!=='index');
 await bootloaderNavigation(tool,web,output,Object.fromEntries(Object.entries(bodies).map(([page,body])=>[page,localLinks(body)])),await serialTransportBodies(tool,'RL78'));
 await projectRa6Guide(tool,web,output);
+const finder=finderCatalog();
+await output(join(web,'assets/guide-finder-data.js'),'window.webGuideFinderCatalog = '+JSON.stringify(finder)+';\n');
 const mapPath=join(root,'guide-map.json');
 try{await stat(mapPath);}catch(e){if(e.code!=='ENOENT')throw e;if(check)throw e;pending.set(mapPath,JSON.stringify({version:1,pages:layout.pages,aliases:{}},null,2)+'\n');}
 // Validate routes, entries and translations against the planned content first.
@@ -261,6 +264,7 @@ await splitWebGuides(web,{io});
 await syncGuideEntries(web,{check,io});
 await syncReportLanguages(tool,web,io);
 await syncGuideLanguages(web,{check,io});
+await validateFinderRoutes(web,io);
 if(!check)for(const [path,text] of pending){await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
 
 console.log(`PASS common MCU/Tool projection; RH850 chapter/report/256-byte metadata controls: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

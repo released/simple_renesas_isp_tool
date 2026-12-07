@@ -1,7 +1,8 @@
-param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports,[string]$EvidenceDirectory)
+param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports,[switch]$Findability,[string]$EvidenceDirectory)
 $ErrorActionPreference='Stop'
 if($Baseline -and $Maintenance){throw 'Select baseline or maintenance verification separately.'}
 if($Reports -and ($Baseline -or $Maintenance)){throw 'Select report verification separately.'}
+if($Findability -and ($Reports -or $Maintenance)){throw 'Select findability verification separately.'}
 $project=Split-Path -Parent $PSScriptRoot
 $hub=[IO.Path]::GetFullPath((Join-Path $project '..\#READ_ME_FIRST#'))
 . (Join-Path $hub 'scripts\invoke_hub_test.ps1')
@@ -26,11 +27,11 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $env:WEB_OPT_PROFILE_CATALOG=Join-Path $project 'docs\data\boot_flash_usage.json'
   New-Item -ItemType Directory -Path $env:WEB_TEST_OUTPUT | Out-Null
   if(!$Baseline -and !$BrowserOnly){
-   $projectionScript=if($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
+   $projectionScript=if($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
    & $node (Join-Path $PSScriptRoot $projectionScript) $WebRoot $run.Work
    if($LASTEXITCODE){throw 'Planned projection regression failed.'}
   }
-  $mode=if($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
+  $mode=if($Findability){$(if($Baseline){'--guide-findability-baseline'}else{'--guide-findability'})}elseif($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
   $worker=Start-Process -FilePath $node -WindowStyle Hidden -PassThru -ArgumentList @(('"{0}"' -f (Join-Path $WebRoot 'scripts\test_web_runtime.mjs')),$mode) -RedirectStandardOutput (Join-Path $run.Work 'stdout.txt') -RedirectStandardError (Join-Path $run.Work 'stderr.txt')
   [void]$worker.Handle
   Register-HubTestProcess -Run $run -ProcessId $worker.Id
@@ -48,7 +49,7 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
 } -Evidence {
  param($run)
  New-Item -ItemType Directory -Path $guideEvidenceDirectory -Force | Out-Null
- foreach($name in @('report-results.json','browser\results-reports.json','browser\results-reports-narrow.json','browser\report-en-narrow.png','browser\skip-en-desktop.png','stdout.txt','stderr.txt','maintenance-results.json','browser\results-maintenance.json','browser\runtime-unavailable-en.png','browser\runtime-unavailable-zh-Hant.png','projection-results.json','browser\results-optimization.json','browser\optimization.png','browser\view-failure.png','browser\RA6_BOOTLOADER_zh-Hant.pdf','browser\RA6_BOOTLOADER_en.pdf','browser\RL78_BOOT_APP_PORTING_GUIDE_zh-TW.pdf','browser\RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf')){
+ foreach($name in @('findability-results.json','browser\results-findability.json','browser\results-findability-baseline.json','browser\finder-en-desktop.png','browser\finder-zh-narrow.png','report-results.json','browser\results-reports.json','browser\results-reports-narrow.json','browser\report-en-narrow.png','browser\skip-en-desktop.png','stdout.txt','stderr.txt','maintenance-results.json','browser\results-maintenance.json','browser\runtime-unavailable-en.png','browser\runtime-unavailable-zh-Hant.png','projection-results.json','browser\results-optimization.json','browser\optimization.png','browser\view-failure.png','browser\RA6_BOOTLOADER_zh-Hant.pdf','browser\RA6_BOOTLOADER_en.pdf','browser\RL78_BOOT_APP_PORTING_GUIDE_zh-TW.pdf','browser\RH850_BOOT_APP_PORTING_GUIDE_zh-TW.pdf')){
   $path=Join-Path $run.Work $name
   if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
  }

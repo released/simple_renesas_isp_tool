@@ -13,6 +13,11 @@
     {"id":"rh850","label":"RH850/F1KM-S1","platform":"RH850","example":"uart-device.html#upgrade-rh850-uart","partition":"boot-partition-resize"},
     {"id":"ra6m3","label":"RA6M3","platform":"RA6","example":"uart-device.html#upgrade-ra6m3-uart","partition":"boot-partition-resize"}
   ],
+  "navigation_profiles": [
+    {"key":"ra6m3-i2c","platform":"RA6","model":"RA6M3","bus":"I2C","page":"i2c-device","part":"R7FA6M3AH3CFC","github_published":true,"transfer":"Sample_Project_RA6M3_I2C_Slave_Transfer","boot":"Sample_Project_RA6M3_ISP_Boot_loader_I2C","app":"Sample_Project_RA6M3_ISP_Boot_loader_I2C_app"},
+    {"key":"ra6m3-uart","platform":"RA6","model":"RA6M3","bus":"UART","page":"uart-device","part":"R7FA6M3AH3CFC","github_published":true,"transfer":"Sample_Project_RA6M3_UART_Transfer","boot":"Sample_Project_RA6M3_ISP_Boot_loader_UART","app":"Sample_Project_RA6M3_ISP_Boot_loader_UART_app"},
+    {"key":"ra6m3-xmodem","platform":"RA6","model":"RA6M3","bus":"Xmodem","page":"xmodem-device","part":"R7FA6M3AH3CFC","github_published":true,"transfer":"Sample_Project_RA6M3_Xmodem_Transfer","boot":"Sample_Project_RA6M3_ISP_Boot_loader_Xmodem","app":"Sample_Project_RA6M3_ISP_Boot_loader_Xmodem_app"}
+  ],
   "introduction": {
     "zh": "本指南說明 Boot／App 架構與更新流程、Metadata／IRQ、封包格式、MCU 配置、Flash 移植及實驗資料。",
     "en": "This guide covers Boot/App architecture and update flow, Metadata/IRQ, packet formats, MCU configuration, Flash porting and experiments."

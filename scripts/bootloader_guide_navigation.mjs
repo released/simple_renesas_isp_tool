@@ -6,7 +6,7 @@ import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {topicBodies,bootOverview,toolTopicPages,marked} from './guide_topic_content.mjs';
 import {readerPages} from './guide_reader_content.mjs';
 import {prepareLanguageShell} from './guide_localization.mjs';
-import {guideEntryHints} from './guide_entry_content.mjs';
+import {guideEntryHints,chapterPlatformLinks} from './guide_entry_content.mjs';
 import {rl78PortingContent} from './rl78_porting_content.mjs';
 // A fresh Windows checkout may use CRLF; chapter separators are parsed as LF.
 const read=p=>readFile(p,'utf8').then(s=>s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
@@ -30,7 +30,7 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
   const intro=await read(join(tool,'docs/RL78_CAN_CHAPTER_INTRO_zh-TW.md'));
   const rhWiring='<!-- RH850_SERIAL_WIRING_BEGIN -->\n'+marked(await read(join(tool,'docs/RH850_ISP_DEVICE_DESIGN_zh-TW.md')),'RH850_SERIAL_WIRING')+'\n<!-- RH850_SERIAL_WIRING_END -->';
   const topics=(page,index,peer)=>{
-    const rows=['<!-- BOOTLOADER_TOPICS_BEGIN -->','<details>','<summary>章節與另一平台對照</summary>','','| 章節／規格 | 本頁 | 另一平台 |','| --- | --- | --- |'];
+    const rows=['<!-- BOOTLOADER_TOPICS_BEGIN -->','<details>','<summary>章節與 MCU 系列對照</summary>','',chapterPlatformLinks(page),'','| 章節／規格 | 本頁 | 對照段落 |','| --- | --- | --- |'];
     for(const [label,,rl,rh] of contract[page].topics){
       const ids=[rl,rh];rows.push(`| ${label} | [閱讀](#${ids[index]}) | [${peer.includes('RH850')?'RH850':'RL78'}](../${peer}/${page}.html#${ids[1-index]}) |`);
     }

@@ -12,7 +12,15 @@ export function guideEntryHints(id){
  const enter=tool?enterMechanismLinks():`[Enter Boot 為何有效、App 要保留哪些程式](${p.enter})`;
  const porting=tool?integrationLinks():'[從選工程到首次更新的移植步驟](porting.html#project-integration-walkthrough)';
  const models=(tool?entryCatalog.models:entryCatalog.models.filter(m=>m.platform===id)).map(m=>`[${m.label}](${tool?guideRoot(m.platform):''}porting.html#${m.partition})`).join(' · ');
- return '<!-- GUIDE_ENTRY_HINTS_BEGIN -->\n**App 已在執行時：** '+enter+'\n\n**導入自己的應用：** '+porting+'\n\n**依 MCU 查分區修改範例：** '+models+'\n<!-- GUIDE_ENTRY_HINTS_END -->';
+ return '<!-- GUIDE_ENTRY_HINTS_BEGIN -->\n**App 已在執行時：** '+enter+'\n\n**導入自己的應用：** '+porting+'\n\n**依 MCU 查分區修改範例：** '+models+'\n\n'+problemLinks()+'\n<!-- GUIDE_ENTRY_HINTS_END -->';
+}
+export function problemLinks(){
+ const root='../slide_simple_renesas_isp_tool/';
+ return '**依現象查找：** [連線／交易錯誤]('+root+'status-and-reports.html#tool-error-guidance) · [Enter Boot 未確認]('+root+'serial-isp.html#serial-app-update) · [更新後 Warning]('+root+'status-and-reports.html#update-completion)';
+}
+export function chapterPlatformLinks(page){
+ assert.match(page,/^[a-z0-9-]+$/);
+ return '**同主題指南：** '+guidePlatforms.map(p=>`[${p.id}${p.id==='RA6'&&['can-device','can-fd-device'].includes(page)?'（範圍與共用協定）':''}](${guideRoot(p.id)+page}.html)`).join(' · ');
 }
 export function platformShortcuts(){
  return '**MCU 系列入口：** '+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)})`).join(' · ');

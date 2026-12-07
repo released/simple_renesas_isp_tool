@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
+import {repositoryProfiles,navigationEntries} from './guide_navigation_profiles.mjs';
 
 // Physical acceptance selects this complete public subset; the full local
 // engineering matrix remains independently checked and is never inferred live.
@@ -13,34 +14,15 @@ assert.equal(new Set(scope.keys).size, scope.keys.length, 'unique explicitly acc
 export const publicUpgradeKeys = Object.freeze(scope.keys);
 
 // Independently published RA6 projects retain one repository per role.
-export const ra6I2cPublicRepositories = Object.freeze({
-  transfer: 'Sample_Project_RA6M3_I2C_Slave_Transfer',
-  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_I2C',
-  app: 'Sample_Project_RA6M3_ISP_Boot_loader_I2C_app',
-});
-export const ra6UartPublicRepositories = Object.freeze({
-  transfer: 'Sample_Project_RA6M3_UART_Transfer',
-  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_UART',
-  app: 'Sample_Project_RA6M3_ISP_Boot_loader_UART_app',
-});
-export const ra6XmodemPublicRepositories = Object.freeze({
-  transfer: 'Sample_Project_RA6M3_Xmodem_Transfer',
-  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_Xmodem',
-  app: 'Sample_Project_RA6M3_ISP_Boot_loader_Xmodem_app',
-});
+const ra6Repositories=bus=>Object.freeze(Object.fromEntries(['transfer','boot','app'].map(role=>
+ [role,navigationEntries.navigation_profiles.find(p=>p.platform==='RA6'&&p.bus===bus)[role]])));
+export const ra6I2cPublicRepositories=ra6Repositories('I2C');
+export const ra6UartPublicRepositories=ra6Repositories('UART');
+export const ra6XmodemPublicRepositories=ra6Repositories('Xmodem');
 
 // Guide acceptance and GitHub availability are separate, explicit facts.
 export function sampleRepositoryCatalog(profiles) {
-  const names = new Set();
-  for (const profile of profiles) {
-    assert.equal(typeof profile.github_published, 'boolean', 'explicit repository availability ' + profile.key);
-    for (const role of ['transfer', 'boot', 'app']) {
-      const name = profile[role];
-      assert.match(name || '', /^[A-Za-z0-9_]+$/, 'exact repository name ' + profile.key + '/' + role);
-      assert.ok(!names.has(name), 'independent repository per role: ' + name);
-      names.add(name);
-    }
-  }
+  profiles=repositoryProfiles(profiles);
   const rows = ['<!-- SAMPLE_REPOSITORIES_BEGIN -->', '<a id="sample-repositories"></a>', '',
     '### MCU 範例 GitHub 入口', '',
     '依 MCU 與介面選擇獨立的 Custom Transfer、Boot 或 App repository。', '',
@@ -51,18 +33,18 @@ export function sampleRepositoryCatalog(profiles) {
     '- Boot 使用燒錄器初次安裝。',
     '- App repository 提供來源碼與配對的更新 BIN。',
     '- 工程與接線連結包含 MCU 設定、映像契約及實板紀錄。', ''];
-  for (const platform of ['RL78', 'RH850']) {
+  for (const platform of navigationEntries.platforms.map(p=>p.id)) {
     rows.push(`<a id="sample-repositories-${platform.toLowerCase()}"></a>`, '');
     const selected = profiles.filter(profile => profile.platform === platform);
     for (const model of new Set(selected.map(profile => profile.model))) {
       if (platform === 'RL78') rows.push(`<a id="sample-repositories-${model.toLowerCase()}"></a>`, '');
-      rows.push(`#### ${platform === 'RL78' ? 'RL78/' + model : 'RH850/F1KM'}`, '',
+      rows.push(`#### ${platform === 'RL78' ? 'RL78/' + model : platform==='RA6'?'RA6M3':'RH850/F1KM'}`, '',
         '| 介面 | Custom Transfer | Boot | App | 工程與接線 |', '| --- | --- | --- | --- | --- |');
       for (const profile of selected.filter(item => item.model === model)) {
         const cells = ['transfer', 'boot', 'app'].map(role => profile.github_published
           ? `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${profile[role]})`
           : '未提供');
-        const guide = platform === 'RL78' ? 'RL78' : 'RH850';
+        const guide = platform;
         rows.push(`| ${profile.bus} | ${cells.join(' | ')} | [設定與接線](https://released.github.io/slide_boot_loader_for_${guide}/${profile.page}.html#upgrade-${profile.key}) |`);
       }
       if (selected.some(profile => profile.model === model && !profile.github_published)) {
@@ -71,18 +53,7 @@ export function sampleRepositoryCatalog(profiles) {
       rows.push('');
     }
   }
-  rows.push('<a id="sample-repositories-ra6"></a>', '', '#### RA6M3', '',
-    '| 介面 | Custom Transfer | Boot | App | 工程與接線 |', '| --- | --- | --- | --- | --- |',
-    '| I2C | ' + ['transfer', 'boot', 'app'].map(role =>
-      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6I2cPublicRepositories[role]})`).join(' | ') +
-    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/i2c-device.html#upgrade-ra6m3-i2c) |',
-    '| UART | ' + ['transfer', 'boot', 'app'].map(role =>
-      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6UartPublicRepositories[role]})`).join(' | ') +
-    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html#upgrade-ra6m3-uart) |',
-    '| Xmodem | ' + ['transfer', 'boot', 'app'].map(role =>
-      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6XmodemPublicRepositories[role]})`).join(' | ') +
-    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/xmodem-device.html#upgrade-ra6m3-xmodem) |', '',
-    '<!-- SAMPLE_REPOSITORIES_END -->');
+  rows.push('<!-- SAMPLE_REPOSITORIES_END -->');
   return rows.join('\n');
 }
 

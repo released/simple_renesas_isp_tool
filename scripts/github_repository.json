@@ -156,6 +156,8 @@
     "scripts/guide_entry_catalog.json",
     "scripts/guide_entry_content.mjs",
     "scripts/guide_localization.mjs",
+    "scripts/guide_navigation_profiles.mjs",
+    "scripts/test_guide_findability.mjs",
     "scripts/guide_public_scope.json",
     "scripts/guide_reader_content.mjs",
     "scripts/guide_topic_content.mjs",

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {guidePlatforms} from './guide_entry_content.mjs';
+import {finderRevision} from './guide_navigation_profiles.mjs';
 
 export const hasCjk=text=>/[\u3400-\u9fff]/u.test(text);
 const literal=/`+[^`]*`+|\]\([^\n)]*\)|<[^>\n]+>|https?:\/\/[^\s<>]+|[A-Za-z0-9_][A-Za-z0-9_./,:=+%()-]*/g;
@@ -15,13 +16,15 @@ export function prepareLanguageShell(html,site,key){
   assert.match(key,/^[A-Za-z0-9_./-]+\.md$/);
   if(!/<body[^>]*data-guide-runtime="2\.0"/.test(html))return html;
   html=html.replace(/\sdata-language-page="[^"]*"/g,'')
+    .replace(/\sdata-guide-finder-version="[^"]*"/g,'')
     .replace(/<body\b/,'<body data-language-page="'+key+'"');
+  html=html.replace(/<body\b/,'<body data-guide-finder-version="'+finderRevision+'"');
   html=html.replace(/<body\b[^>]*>/,tag=>tag.replace(/\sdata-markdown="[^"]*"/g,'')
     .replace('<body','<body data-markdown="'+key.split('/').at(-1)+'"'));
   if(!html.includes('class="skip-link"'))html=html.replace(/(<body\b[^>]*>)/,'$1\n  <a class="skip-link" href="#content">跳至正文</a>');
   html=html.replace(/<main\b[^>]*id="content"[^>]*>/,tag=>tag.includes('tabindex=')?tag:tag.replace('<main','<main tabindex="-1"'));
   html=html.replace(/\s*<!-- GUIDE_LANGUAGE_SCRIPTS_BEGIN -->[^]*?<!-- GUIDE_LANGUAGE_SCRIPTS_END -->\s*/,'\n');
-  const scripts='  <!-- GUIDE_LANGUAGE_SCRIPTS_BEGIN -->\n  <script src="/'+site+'/guide-languages.js"></script>\n  <script src="/assets/guide-language.js"></script>\n  <!-- GUIDE_LANGUAGE_SCRIPTS_END -->\n';
+  const scripts='  <!-- GUIDE_LANGUAGE_SCRIPTS_BEGIN -->\n  <script src="/'+site+'/guide-languages.js"></script>\n  <script src="/assets/guide-language.js"></script>\n  <script src="/assets/guide-finder-data.js"></script>\n  <script src="/assets/guide-finder.js"></script>\n  <!-- GUIDE_LANGUAGE_SCRIPTS_END -->\n';
   const app=/^[\t ]*<script src="(?:\/notices_can\/assets\/app\.js|[^\"]*assets\/app\.js)"><\/script>/m;
   assert.ok(app.test(html),'Existing shared runtime required: '+key);
   html=html.replace(app,match=>scripts+'  '+match.trimStart());
