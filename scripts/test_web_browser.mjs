@@ -155,6 +155,16 @@ try{
     assert.deepEqual(data.duplicateIds,[],'unique DOM IDs '+path);
     assert.deepEqual(data.brokenAnchors,[],'all in-page anchors '+path);
     assert.deepEqual(data.images,[],'all loaded images '+path);
+    if(path.startsWith('/slide_simple_renesas_isp_tool/downloads.html')){
+      const names=['Sample_Project_RA6M3_I2C_Slave_Transfer','Sample_Project_RA6M3_ISP_Boot_loader_I2C','Sample_Project_RA6M3_ISP_Boot_loader_I2C_app'];
+      const links=await evaluate(`(()=>{const names=${JSON.stringify(names)};return names.map(name=>{
+        const matches=[...document.querySelectorAll('#content a[href]')].filter(a=>a.href==='https://github.com/released/'+name);
+        return {name,count:matches.length,row:matches[0]?.closest('tr')?.textContent,
+          wiring:matches[0]?.closest('tr')?.querySelector('a[href*="i2c-device.html"]')?.getAttribute('href')};
+      });})()`);
+      assert.ok(links.every(link=>link.count===1&&link.row.includes('I2C')&&link.wiring?.includes('#upgrade-ra6m3-i2c')),'Three rendered I2C role links and actual wiring route');
+      navigation.push({kind:'ra6-i2c-repositories',from:path,links});
+    }
     const name=path==='/'?'home':path.replace(/[^A-Za-z0-9_-]+/g,'_');
     await capture(name+'_desktop');
     assert.ok(data.scroll<=data.width+1,'desktop document width '+path+' '+data.scroll+'/'+data.width+' evidence='+out);

@@ -12,7 +12,12 @@ assert.equal(scope.schema, 1, 'known public guide scope schema');
 assert.equal(new Set(scope.keys).size, scope.keys.length, 'unique explicitly accepted guide keys');
 export const publicUpgradeKeys = Object.freeze(scope.keys);
 
-// Independently published UART projects; other RA6 interfaces remain separate.
+// Independently published RA6 projects retain one repository per role.
+export const ra6I2cPublicRepositories = Object.freeze({
+  transfer: 'Sample_Project_RA6M3_I2C_Slave_Transfer',
+  boot: 'Sample_Project_RA6M3_ISP_Boot_loader_I2C',
+  app: 'Sample_Project_RA6M3_ISP_Boot_loader_I2C_app',
+});
 export const ra6UartPublicRepositories = Object.freeze({
   transfer: 'Sample_Project_RA6M3_UART_Transfer',
   boot: 'Sample_Project_RA6M3_ISP_Boot_loader_UART',
@@ -68,6 +73,9 @@ export function sampleRepositoryCatalog(profiles) {
   }
   rows.push('<a id="sample-repositories-ra6"></a>', '', '#### RA6M3', '',
     '| 介面 | Custom Transfer | Boot | App | 工程與接線 |', '| --- | --- | --- | --- | --- |',
+    '| I2C | ' + ['transfer', 'boot', 'app'].map(role =>
+      `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6I2cPublicRepositories[role]})`).join(' | ') +
+    ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/i2c-device.html#upgrade-ra6m3-i2c) |',
     '| UART | ' + ['transfer', 'boot', 'app'].map(role =>
       `[${role === 'transfer' ? 'Transfer' : role === 'boot' ? 'Boot' : 'App'}](https://github.com/released/${ra6UartPublicRepositories[role]})`).join(' | ') +
     ' | [設定與接線](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html#upgrade-ra6m3-uart) |',

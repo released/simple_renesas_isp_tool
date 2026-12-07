@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sampleRepositoryCatalog, deviceUpgradeContent, publicUpgradeKeys, ra6UartPublicRepositories, ra6XmodemPublicRepositories} from '../scripts/device_upgrade_content.mjs';
+import {sampleRepositoryCatalog, deviceUpgradeContent, publicUpgradeKeys, ra6I2cPublicRepositories, ra6UartPublicRepositories, ra6XmodemPublicRepositories} from '../scripts/device_upgrade_content.mjs';
 
 const tool = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const profiles = JSON.parse(await readFile(join(tool, 'docs/data/device_upgrade_paths.json'), 'utf8'));
@@ -10,11 +10,11 @@ assert.deepEqual(profiles.map(row => row.key).sort(), [...publicUpgradeKeys].sor
 const catalog = sampleRepositoryCatalog(profiles);
 const expected = profiles.filter(row => row.github_published).flatMap(row =>
   ['transfer', 'boot', 'app'].map(role => 'https://github.com/released/' + row[role])).concat(
-  Object.values(ra6UartPublicRepositories).concat(Object.values(ra6XmodemPublicRepositories)).map(name => 'https://github.com/released/' + name));
+  Object.values(ra6I2cPublicRepositories).concat(Object.values(ra6UartPublicRepositories),Object.values(ra6XmodemPublicRepositories)).map(name => 'https://github.com/released/' + name));
 const actual = [...catalog.matchAll(/\]\((https:\/\/github\.com\/released\/[^)]+)\)/g)].map(match => match[1]);
-assert.equal(expected.length, 66, '60 legacy and six RA6 UART/Xmodem role repositories');
-assert.ok(!/github\.com\/released\/Sample_Project_RA6M3_[^)]*I2C/.test(catalog),'pending I2C has no inferred repository link');
-assert.ok(catalog.includes('#sample-repositories-ra6')&&catalog.includes('#upgrade-ra6m3-uart'),'RA6 catalog and engineering routes');
+assert.equal(expected.length, 69, '60 legacy and nine independently published RA6 role repositories');
+assert.equal(Object.keys(ra6I2cPublicRepositories).length,3,'I2C Transfer/Boot/App are independent repositories');
+for(const bus of ['i2c','uart','xmodem'])assert.ok(catalog.includes('#sample-repositories-ra6')&&catalog.includes('#upgrade-ra6m3-'+bus),'RA6 catalog and engineering routes');
 assert.deepEqual(actual.sort(), expected.sort(), 'each published role has exactly one direct repository link');
 assert.equal(new Set(actual).size, actual.length, 'no duplicate repository rows');
 for (const row of profiles) {
@@ -52,4 +52,4 @@ if (process.argv[2]) {
     assert.ok(!index.includes('SAMPLE_REPOSITORIES_BEGIN'), 'engineering index does not duplicate the repository catalog');
   }
 }
-console.log('PASS: 20 legacy model/interface paths,66 public roles including RA6 UART/Xmodem, unavailable-link and invalid-data guards, single-owner navigation.');
+console.log('PASS: 20 legacy model/interface paths,69 public roles including RA6 I2C/UART/Xmodem, unavailable-link and invalid-data guards, single-owner navigation.');
