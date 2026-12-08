@@ -302,7 +302,10 @@
     "docs/RA6_BOOTLOADER_en.pdf",
     "docs/RA6_BOOTLOADER_zh-Hant.pdf",
     "scripts/bootloader_guide_contract.json",
-    "scripts/web_guide_sections.json"
+    "scripts/web_guide_sections.json",
+    "scripts/tool_reading_tasks.mjs",
+    "scripts/guide_topic_terms.json",
+    "scripts/test_guide_readability.mjs"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

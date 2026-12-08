@@ -117,9 +117,10 @@ try{
     await wait(()=>evaluate("!document.querySelector('.render-warning') && [...document.querySelectorAll('.mermaid')].every(n=>!!n.querySelector('svg'))"),'all Mermaid '+path);
     await evaluate('document.fonts.ready.then(()=>true)');
     if(!path.includes('__')&&!path.includes('/basic_uart_i2c/')){
-      const chapters=await evaluate('({count:document.querySelectorAll(".guide-chapters").length,links:document.querySelectorAll(".guide-chapters a").length,current:document.querySelectorAll(".guide-chapters a[aria-current=page]").length})');
+      const chapters=await evaluate(`(()=>{const page=location.pathname.split('/').pop().replace(/\\.html$/,'')||'index';const pages=window.webGuideNavigation;return {count:document.querySelectorAll('.guide-chapters').length,links:[...document.querySelectorAll('.guide-chapters a')].map(a=>new URL(a.href).pathname.split('/').pop()),expected:Object.keys(pages).filter(k=>!pages[k].parent).map(k=>k+'.html'),current:[...document.querySelectorAll('.guide-chapters a[aria-current]')].map(a=>new URL(a.href).pathname.split('/').pop()),owner:(pages[page].parent||page)+'.html'};})()`);
       assert.equal(chapters.count,1,'one chapter directory on the published runtime');
-      assert.ok(chapters.links>=13&&chapters.current===1,'chapter directory destinations/current page');
+      assert.deepEqual(chapters.links,chapters.expected,'Exact primary chapter destinations');
+      assert.deepEqual(chapters.current,[chapters.owner],'Actual page or task parent remains current');
     }
 
     if(path.includes('slide_boot_loader_for_RL78/architecture.html')){

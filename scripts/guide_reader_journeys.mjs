@@ -39,7 +39,7 @@ export function readerSupportJourneys() {
     ...[
       ['F13','P74','P75','P15','P16'],['F24','P74','P75','P15','P16'],
       ['G16','P11','P10','P03','P04'],['G22','P00','P01','P12','P11']
-    ].map(([model,...pins],i)=>({id:'W0'+(i+1),goal:model+' wiring',steps:[rl,rl+'examples.html#example-wiring',tool+'serial-isp.html#serial-rl78-wiring'],terms:[model,...pins],wiringModel:model})),
+    ].map(([model,...pins],i)=>({id:'W0'+(i+1),goal:model+' wiring',steps:[rl,rl+'examples.html#example-wiring',tool+'serial-wiring.html#serial-rl78-wiring'],terms:[model,...pins],wiringModel:model})),
     {id:'W05',goal:'RH850 board wiring',steps:[rh,rh+'examples.html#example-wiring',rh+'serial-device.html#rh850-uart-wiring'],terms:['P74','P75','P0_4','P0_5','J21','3–4','5–6']}
   ];
 }

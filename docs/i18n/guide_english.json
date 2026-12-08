@@ -27673,6 +27673,114 @@
     "9985fe3f04996239": {
       "source": "@@0@@ @@1@@ 從 @@2@@ 起、@@3@@ @@4@@ 從 @@5@@ 起，使用完整 @@6@@ 及 @@7@@ @@8@@。依共用 @@9@@ 流程保存要求、@@10@@、消費要求並停留 @@11@@。",
       "en": "@@0@@ @@1@@ starts at @@2@@, @@3@@ @@4@@ at @@5@@; use complete @@6@@ and @@7@@ @@8@@. Apply the @@9@@ request/@@10@@/consume sequence in the shared section to remain in @@11@@."
+    },
+    "54f5e96aee6d3ff6": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [串列共用接線與更新流程@@4@@",
+      "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@ · [Shared serial wiring and update flow@@4@@"
+    },
+    "bbab59c38b53435b": {
+      "source": "@@0@@ @@1@@ @@2@@ 唯讀探索",
+      "en": "@@0@@ @@1@@ @@2@@ read-only discovery"
+    },
+    "b528ea23d7466532": {
+      "source": "讀取 @@0@@ @@1@@ 資訊與核對唯讀操作範圍。",
+      "en": "Read @@0@@ @@1@@ information and check the read-only operation scope."
+    },
+    "c879d412892dcaf0": {
+      "source": "@@0@@／@@1@@／@@2@@ @@3@@ 更新與 @@4@@ @@5@@ 見[串列 @@6@@ 操作@@7@@。",
+      "en": "See [serial @@6@@ operation@@7@@ for @@0@@/@@1@@/@@2@@ @@3@@ updates and @@4@@ @@5@@."
+    },
+    "72247c39dae22629": {
+      "source": "[@@0@@ @@1@@ 停留原因@@2@@ · [@@3@@ 健康與唯讀驗證格式@@4@@",
+      "en": "[@@0@@ @@1@@ stay reasons@@2@@ · [@@3@@ health and read-only verification format@@4@@"
+    },
+    "810e95802260d3bc": {
+      "source": "串列 @@0@@ 更新流程",
+      "en": "Serial @@0@@ update workflow"
+    },
+    "6de5a8f4a7387e07": {
+      "source": "完成探索、@@0@@ @@1@@、@@2@@ 更新與結果確認。",
+      "en": "Complete discovery, @@0@@ @@1@@, @@2@@ update and result confirmation."
+    },
+    "3fda0d0c76ccec51": {
+      "source": "串列 @@0@@ 與診斷計數",
+      "en": "Serial @@0@@ and diagnostic counters"
+    },
+    "3a1e9e8fc3281635": {
+      "source": "查閱獨立 @@0@@、@@1@@／@@2@@、@@3@@ 與 @@4@@ 診斷。",
+      "en": "Review independent @@0@@, @@1@@/@@2@@, @@3@@ and @@4@@ diagnostics."
+    },
+    "b2a4fefae7d1f7e7": {
+      "source": "[更新取消與錯誤判讀@@0@@",
+      "en": "[Update cancellation and error interpretation@@0@@"
+    },
+    "c784e2bda828d49d": {
+      "source": "@@0@@／@@1@@／@@2@@ 的共用接線、相容條件、操作流程與診斷。",
+      "en": "Shared wiring, compatibility requirements, workflows and diagnostics for @@0@@/@@1@@/@@2@@."
+    },
+    "c7103ac0f79b028b": {
+      "source": "閱讀任務",
+      "en": "Reading task"
+    },
+    "9d0bcc5ee4d9bb6a": {
+      "source": "接線、工程與安裝產物",
+      "en": "Wiring, projects and installation outputs"
+    },
+    "75ff39d998da4ffb": {
+      "source": "更新配對 @@0@@",
+      "en": "Update the paired @@0@@"
+    },
+    "2065b3c63449ef36": {
+      "source": "獨立 @@0@@ 通訊測試",
+      "en": "Standalone @@0@@ communication test"
+    },
+    "e5a2b1d7558f4795": {
+      "source": "@@0@@、@@1@@／@@2@@ 與診斷計數",
+      "en": "@@0@@, @@1@@/@@2@@ and diagnostic counters"
+    },
+    "999d008b670f63a0": {
+      "source": "@@0@@ @@1@@ 唯讀探索",
+      "en": "@@0@@ @@1@@ read-only discovery"
+    },
+    "134d33e41e6bc5ca": {
+      "source": "**接線速查：** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@@@5@@",
+      "en": "**Wiring quick reference:** [@@0@@@@1@@ · [@@2@@@@3@@ · [@@4@@@@5@@"
+    },
+    "b0da3f5241777023": {
+      "source": "串列 @@0@@ @@1@@ 通訊測試",
+      "en": "Serial @@0@@ @@1@@ communication tests"
+    },
+    "60fa060ad0ea21f5": {
+      "source": "驗證獨立 @@0@@ 的收送與 @@1@@，不擦寫 @@2@@。",
+      "en": "Verify standalone @@0@@ communication and @@1@@ without writing @@2@@."
+    },
+    "c4e2db7c067e78c7": {
+      "source": "[接線與安裝產物@@0@@ · [@@1@@ 與診斷@@2@@",
+      "en": "[Wiring and installation outputs@@0@@ · [@@1@@ and diagnostics@@2@@"
+    },
+    "8d1db7c629b3e8f3": {
+      "source": "串列接線、工程與安裝產物",
+      "en": "Serial wiring, projects and installation outputs"
+    },
+    "ce325cf027e7ae18": {
+      "source": "依 @@0@@ 查閱接線、獨立 @@1@@、@@2@@ 與安裝映像。",
+      "en": "Find wiring, independent @@1@@, @@2@@ and installation images by @@0@@."
+    },
+    "224c9436bbea6be1": {
+      "source": "工程設定、建置與產物說明集中於 [@@0@@ 工程@@1@@／[@@2@@ 工程@@3@@／[@@4@@ 工程@@5@@。",
+      "en": "Project configuration, builds and outputs are covered by [@@0@@ projects@@1@@ / [@@2@@ projects@@3@@ / [@@4@@ projects@@5@@."
+    },
+    "ec80d66302047cb0": {
+      "source": "@@0@@ 以 @@1@@² @@2@@ 開啟獨立工程。@@3@@／@@4@@ 使用 @@5@@ 或 @@6@@ 安裝，@@7@@ 更新使用 @@8@@。",
+      "en": "Open independent @@0@@ projects in @@1@@² @@2@@. Install @@3@@/@@4@@ using @@5@@ or @@6@@; update @@7@@ using @@8@@."
+    },
+    "513bebb6ee3b07b9": {
+      "source": "@@0@@ 的接線、@@1@@ 與建置設定由上述 @@2@@ 工程頁說明，保留該平台的 @@3@@／@@4@@ 契約。",
+      "en": "The @@2@@ project page above covers @@0@@ wiring, @@1@@ and build settings. Retain its platform-specific @@3@@/@@4@@ contract."
+    },
+    "9ae9bf27a96aac46": {
+      "source": "接線、更新、通訊測試與診斷依閱讀任務提供獨立入口。",
+      "en": "Wiring, updates, communication tests and diagnostics have separate task entries."
     }
   }
 }

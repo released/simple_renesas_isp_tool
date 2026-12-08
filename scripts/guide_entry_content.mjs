@@ -17,7 +17,7 @@ export function guideEntryHints(id){
 }
 export function problemLinks(){
  const root='../slide_simple_renesas_isp_tool/';
- return '**依現象查找：**\n\n- [連線／交易錯誤]('+root+'reports-and-recovery.html#tool-error-guidance)\n- [Enter Boot 未確認]('+root+'serial-isp.html#serial-app-update)\n- [更新後 Warning]('+root+'update-results.html#update-completion)';
+ return '**依現象查找：**\n\n- [連線／交易錯誤]('+root+'reports-and-recovery.html#tool-error-guidance)\n- [Enter Boot 未確認]('+root+'serial-app-update.html#serial-app-update)\n- [更新後 Warning]('+root+'update-results.html#update-completion)';
 }
 export function chapterPlatformLinks(page){
  assert.match(page,/^[a-z0-9-]+$/);

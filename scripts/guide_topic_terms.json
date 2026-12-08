@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "topics": [
+    {"id":"ra6m3-j16","model":"ra6m3","task":"wiring","buses":[],"zh":"J16、J-Link 與啟動模式","en":"J16, J-Link and boot mode","terms":["J16","J15","J-Link"],"evidence":"J16","url":"/slide_boot_loader_for_RA6/serial-device.html#ra6m3-debug-boot"},
+    {"id":"ra6m3-log-pins","model":"ra6m3","task":"wiring","buses":[],"zh":"P613／P614 獨立 Log 接線","en":"P613/P614 independent Log wiring","terms":["P613","P614","SCI7","J23"],"evidence":"P613","url":"/slide_boot_loader_for_RA6/serial-device.html#ra6m3-evm-wiring"},
+    {"id":"rh850-j21","model":"rh850","task":"wiring","buses":["uart","xmodem"],"zh":"J21 短路帽與 UART 共用腳位","en":"J21 jumpers and shared UART pins","terms":["J21","R151","R152","RLIN31"],"evidence":"J21","url":"/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring"},
+    {"id":"f13-fsl","model":"f13","task":"flash","buses":[],"zh":"FSL_Init 與 Flash 操作","en":"FSL_Init and Flash operations","terms":["FSL_Init","FSL_Open","FSL_Erase","FSL_Write"],"evidence":"FSL_Init","url":"/slide_boot_loader_for_RL78/flash-library-f13.html#flash-only-f13"},
+    {"id":"f24-rfd","model":"f24","task":"flash","buses":[],"zh":"R_RFD_Init 與 Type02 Flash 操作","en":"R_RFD_Init and Type02 Flash operations","terms":["R_RFD_Init","R_RFD_EraseCodeFlashReq","R_RFD_WriteCodeFlashReq","Type02"],"evidence":"R_RFD_Init","url":"/slide_boot_loader_for_RL78/flash-library-f24.html#flash-only-f24"},
+    {"id":"g16-rfsp","model":"g16","task":"flash","buses":[],"zh":"R_RFSP_Init 與 Flash 操作","en":"R_RFSP_Init and Flash operations","terms":["R_RFSP_Init","R_RFSP_EraseCodeFlashReq","R_RFSP_WriteCodeFlashReq"],"evidence":"R_RFSP_Init","url":"/slide_boot_loader_for_RL78/flash-library-g16.html#flash-only-g16"},
+    {"id":"g22-rfd","model":"g22","task":"flash","buses":[],"zh":"R_RFD_Init 與 Type01 Flash 操作","en":"R_RFD_Init and Type01 Flash operations","terms":["R_RFD_Init","Type01"],"evidence":"R_RFD_Init","url":"/slide_boot_loader_for_RL78/flash-library-g22.html#flash-only-g22"},
+    {"id":"rh850-fcl","model":"rh850","task":"flash","buses":[],"zh":"R_FCL_Init 與 RAM 複製","en":"R_FCL_Init and RAM section copy","terms":["R_FCL_Init","R_FCL_CopySections","R_FCL_Execute","FCLUser_Open"],"evidence":"R_FCL_Init","url":"/slide_boot_loader_for_RH850/flash-library-rh850.html#flash-only-rh850"},
+    {"id":"ra6m3-flash-hp","model":"ra6m3","task":"flash","buses":[],"zh":"R_FLASH_HP_Open 與 Flash 操作","en":"R_FLASH_HP_Open and Flash operations","terms":["R_FLASH_HP_Open","R_FLASH_HP_Erase","R_FLASH_HP_Write","Ra6m3FlashInit"],"evidence":"R_FLASH_HP_Open","url":"/slide_boot_loader_for_RA6/flash-library-ra6m3.html#flash-only-ra6m3"}
+  ]
+}

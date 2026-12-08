@@ -2,14 +2,17 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {taskCatalog} from './guide_task_routes.mjs';
 import {prepareLanguageShell} from './guide_localization.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 import {chapterPlatformLinks} from './guide_entry_content.mjs';
+import {boundary,cutTask,markedTask,serialNavigation,serialTaskParts,reportTaskParts} from './tool_reading_tasks.mjs';
+import {publicSerialText} from './rl78_porting_content.mjs';
 const top='<a id="article_top"></a>';
 const start='<!-- TASK_BODY_BEGIN -->',end='<!-- TASK_BODY_END -->';
 const strip=text=>text.replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g,'').replace(/<!-- BOOTLOADER_TOPICS_BEGIN -->[^]*?<!-- BOOTLOADER_TOPICS_END -->\s*/g,'');
-function cut(source,marker){const index=source.indexOf(marker);assert.ok(index>=0,'Required task boundary '+marker);return [source.slice(0,index),source.slice(index)];}
+const cut=cutTask;
 function headings(source){
  const ids=[],counts=new Map();let fence=false;
  for(const line of source.split('\n')){
@@ -73,7 +76,8 @@ export async function splitGuideTasks(web,io){
  for(const family of entries.platforms){
   const site='slide_boot_loader_for_'+family.id;
   let full=strip(await get(join(web,site,'porting.md')));
-  full=full.slice(full.indexOf('\n## 移植起步路徑')+1);
+  const portingStart='<a id="porting-start"></a>';
+  full=full.slice(boundary(full,portingStart)+portingStart.length);
   const footer=full.lastIndexOf('\n---\n');
   if(footer>full.indexOf('<!-- FLASH_LIBRARY_WORKSHOP_END -->'))full=full.slice(0,footer);
   // Retain the old start anchor on the short task chooser.
@@ -99,20 +103,43 @@ export async function splitGuideTasks(web,io){
   await group(site,'porting',[{key:'porting',body:hub},{key:'project-integration',body:integration},{key:'flash-partition',body:partition},{key:'boot-app-contract',body:contract},{key:'flash-library',body:common+modelIndex},...modelParts]);
  }
  const site='slide_simple_renesas_isp_tool';
- let source=await readFile(new URL('../docs/UPDATE_VALIDATION_zh-TW.md',import.meta.url),'utf8');source=source.replace(/\r\n?/g,'\n');
- source=source.split('<!-- UPDATE_EVIDENCE_BEGIN -->')[1].split('<!-- UPDATE_EVIDENCE_END -->')[0];
- const [core,afterCore]=cut(source,'### Tool 欄位與狀態判讀');
- const [fields,afterFields]=cut(afterCore,'### 差異表與分階段進度');
- const [policy,reports]=cut(afterFields,'### 自動報告與 Host 診斷');
- const results=core.replace('<a id="tool-ui-fields"></a>','')+'\n'+policy;
- const hub='<!-- UPDATE_EVIDENCE_BEGIN -->\n<a id="status-and-report-tasks"></a>\n\n| 閱讀目的 | 直接入口 |\n| --- | --- |\n| 查閱畫面與 BIN 欄位 | [欄位參考](field-reference.html) |\n| 判讀完成、Warning 與未確認結果 | [更新結果](update-results.html#update-completion) |\n| 保存報告、檢查錯誤及復原 | [報告與復原](reports-and-recovery.html#tool-error-guidance) |\n<!-- UPDATE_EVIDENCE_END -->';
- await group(site,'status-and-reports',[{key:'status-and-reports',body:hub},{key:'field-reference',body:'<a id="tool-ui-fields"></a>\n\n'+fields},{key:'update-results',body:results},{key:'reports-and-recovery',body:reports}]);
+ const serialPath=fileURLToPath(new URL('../docs/ISP_UART_TOOL_GUIDE_zh-TW.md',import.meta.url));
+ const serialSource=serialNavigation(await get(serialPath),entries);
+ await io.writeFile(serialPath,serialSource);
+ const profiles=JSON.parse(await readFile(new URL('../docs/data/device_upgrade_paths.json',import.meta.url),'utf8'));
+ const serialParts=serialTaskParts(publicSerialText(serialSource,profiles));
+ await group(site,'serial-isp',serialParts);
+ const source=await get(fileURLToPath(new URL('../docs/UPDATE_VALIDATION_zh-TW.md',import.meta.url)));
+ const report=reportTaskParts(source);
+ await group(site,'status-and-reports',report.parts);
+ async function relocate(name,targetSite,page,body){
+  // Preserve old implicit bookmarks independently of the destination heading order.
+  const legacyIds=headings(body),explicit=new Set([...body.matchAll(/<a id="([^"]+)"><\/a>/g)].map(m=>m[1]));
+  body=legacyIds.filter(id=>!explicit.has(id)).map(id=>'<a id="'+id+'"></a>').join('\n')+'\n\n'+body;
+  const path=join(web,targetSite,page+'.md');
+  let content=documents.get(path)||await get(path);
+  const begin='<!-- '+name+'_BEGIN -->',end='<!-- '+name+'_END -->';
+  const block=begin+'\n'+body+'\n'+end;
+  if(content.includes(begin))content=content.replace(markedTask(content,name).full,block);
+  else{const index=content.lastIndexOf('\n---\n');assert.ok(index>=0,'Existing reader footer '+path);content=content.slice(0,index)+'\n\n'+block+'\n'+content.slice(index);}
+  documents.set(path,content);
+  const mapPath=join(web,site,'guide-map.json'),map=JSON.parse(await get(mapPath));
+  for(const id of [...headings(body),...[...body.matchAll(/<a id="([^"]+)"><\/a>/g)].map(m=>m[1])]){
+   for(const old of ['reports-and-recovery','status-and-reports'])moved.set(site+'/'+old+'.html#'+id,{guide:targetSite,page:page+'.html'});
+   map.aliases[id]={page:page+'.html',anchor:id,...(targetSite===site?{}:{guide:targetSite})};
+  }
+  await io.writeFile(mapPath,JSON.stringify(map,null,2)+'\n');
+ }
+ await relocate('REPORT_PREFLIGHT',site,'operation',report.relocated.REPORT_PREFLIGHT);
+ await relocate('REPORT_COM_HINTS',site,'operation',report.relocated.REPORT_COM_HINTS);
+ await relocate('REPORT_HOST_REASONS',site,'host-firmware',report.relocated.REPORT_HOST_REASONS);
+ await relocate('REPORT_CAN_HEALTH','slide_boot_loader_for_RL78','reference',report.relocated.REPORT_CAN_HEALTH);
  // Legacy bookmarks can cross guide roots as well as move within one guide.
  for(const site of Object.keys(layouts)){
   const path=join(web,site,'guide-map.json'),map=JSON.parse(await get(path));
   for(const target of Object.values(map.aliases)){
    const destination=moved.get((target.guide||site)+'/'+target.page+'#'+target.anchor);
-   if(destination)target.page=destination;
+   if(destination){target.page=typeof destination==='string'?destination:destination.page;if(typeof destination==='object'){if(destination.guide!==site)target.guide=destination.guide;else delete target.guide;}}
   }
   await io.writeFile(path,JSON.stringify(map,null,2)+'\n');
  }
@@ -125,12 +152,13 @@ export async function splitGuideTasks(web,io){
    if(url.origin!=='https://released.github.io'||!url.hash)return all;
    const id=decodeURIComponent(url.hash.slice(1)),target=moved.get(url.pathname.slice(1)+'#'+id);
    if(!target&&href.startsWith('#')){
-    const parent=layout.pages[key].parent;if(parent){const dest=moved.get(site+'/'+parent+'.html#'+id);if(dest&&dest!==key+'.html')return ']('+dest+url.hash+')';}
+    const parent=layout.pages[key].parent;if(parent){const dest=moved.get(site+'/'+parent+'.html#'+id);if(dest&&dest!==key+'.html')return ']('+(typeof dest==='string'?dest:'/'+dest.guide+'/'+dest.page)+url.hash+')';}
     return all;
    }
    if(!target)return all;
-   url.pathname=url.pathname.replace(/[^/]+$/,target);
-   return ']('+(url.pathname.startsWith('/'+site+'/')?target: url.pathname)+url.search+url.hash+')';
+   const page=typeof target==='string'?target:target.page;
+   url.pathname=typeof target==='string'?url.pathname.replace(/[^/]+$/,page):'/'+target.guide+'/'+page;
+   return ']('+(url.pathname.startsWith('/'+site+'/')?page:url.pathname)+url.search+url.hash+')';
   });
   await io.writeFile(path,text);
  }

@@ -166,6 +166,7 @@ flowchart TD
     CW --> R
 ```
 
+<!-- GUIDE_TASK_FIELDS -->
 ### Tool 欄位與狀態判讀
 
 - 畫面上的資訊分為離線 BIN、目前連線裝置與本次操作設定。
@@ -452,6 +453,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - [Misc](https://github.com/released/simple_renesas_isp_tool/blob/main/src/main_frame_misc.cpp)
 - [I2C](https://github.com/released/simple_renesas_isp_tool/blob/main/src/main_frame_i2c_image.cpp)
 
+<!-- GUIDE_TASK_PROGRESS -->
 ### 差異表與分階段進度
 
 <a id="force-old-version"></a>
@@ -543,6 +545,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - END 後取消確認不會復原映像。
 
 
+<!-- GUIDE_TASK_REPORTS -->
 ### 自動報告與 Host 診斷
 
 <a id="update-html-report"></a>
@@ -626,6 +629,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - 整體 `FAIL/CANCELED` 與已確認的寫入階段並存，報告保留兩者。
 
 
+<!-- REPORT_PREFLIGHT_BEGIN -->
 <a id="tool-preflight"></a>
 
 ### 更新前檢查摘要
@@ -647,6 +651,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - 開始更新時，UI、worker 與 Device 仍執行各自的即時檢查。
 
 
+<!-- REPORT_PREFLIGHT_END -->
 <a id="tool-error-guidance"></a>
 
 ### 錯誤資訊與檢查指引
@@ -669,6 +674,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - Tool 不因檢查指引而自動重送擦寫或 RUN。
 
 
+<!-- REPORT_COM_HINTS_BEGIN -->
 <a id="tool-com-hints"></a>
 
 ### COM 拔插與裝置提示
@@ -690,6 +696,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - 分享設定、截圖與 log 前可檢查個人資訊。
 
 
+<!-- REPORT_COM_HINTS_END -->
 ### Host 計數器與停留原因
 
 - Host 計數器飽和、可辨識的重設（例如計數回退）或缺少有效快照時顯示 unavailable，不把無法比較的值當成零。
@@ -714,6 +721,11 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 - 定位發生階段時可對照 detailed trace 的原始 `TRACE UART EVENT`，不只看彙整訊息的顯示時間。
 
 
+<!-- REPORT_HOST_REASONS_BEGIN -->
+<a id="host-boot-stay-reasons"></a>
+
+#### Host Boot 停留原因
+
 | Host Boot 停留原因 | 判定 |
 | --- | --- |
 | No valid App | 尚無有效映像標記 |
@@ -724,6 +736,10 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 | Flash failure | Flash 初始化／擦寫失敗 |
 | ENTER request | App 明確要求進 Boot |
 | Update complete | END 驗證完成，等待使用者 RUN |
+
+<!-- REPORT_HOST_REASONS_END -->
+<!-- REPORT_CAN_HEALTH_BEGIN -->
+<a id="can-health-reference"></a>
 
 ### MCU CAN device 健康回覆與唯讀驗證
 
@@ -761,6 +777,7 @@ CRC 範例 `0x12345678` 僅示意兩欄相等，不是這份示例的實測 chec
 | `0E VERSION_DOWNGRADE` | 有效已安裝 App 啟用版控，目標 App 版本較舊<br>一般 START 拒絕，尚未擦寫 |
 | `09 BAD_IMAGE` | 其餘映像／完整性前置條件不符 |
 
+<!-- REPORT_CAN_HEALTH_END -->
 <a id="update-validation-scope"></a>
 
 ### 實板驗證範圍

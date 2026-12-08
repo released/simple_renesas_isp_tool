@@ -74,6 +74,36 @@
         "description": "查看報告、診斷計數、未確認結果及復原條件。",
         "parent": "status-and-reports",
         "taskOrder": 3
+      },
+      "serial-wiring": {
+        "title": "串列接線、工程與安裝產物",
+        "description": "依 MCU 查閱接線、獨立 Log、IDE 與安裝映像。",
+        "parent": "serial-isp",
+        "taskOrder": 1
+      },
+      "serial-app-update": {
+        "title": "串列 App 更新流程",
+        "description": "完成探索、Enter Boot、App 更新與結果確認。",
+        "parent": "serial-isp",
+        "taskOrder": 2
+      },
+      "serial-transfer": {
+        "title": "串列 Custom Transfer 通訊測試",
+        "description": "驗證獨立 Transfer 的收送與 CRC，不擦寫 Flash。",
+        "parent": "serial-isp",
+        "taskOrder": 3
+      },
+      "serial-diagnostics": {
+        "title": "串列 Log 與診斷計數",
+        "description": "查閱獨立 Log、RX／TX、queue 與 Device 診斷。",
+        "parent": "serial-isp",
+        "taskOrder": 4
+      },
+      "i2c-reference": {
+        "title": "G16 I2C Reference 唯讀探索",
+        "description": "讀取 reference sample 資訊與核對唯讀操作範圍。",
+        "parent": "serial-isp",
+        "taskOrder": 5
       }
     },
     "sections": {

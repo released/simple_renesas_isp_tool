@@ -88,7 +88,7 @@ function Get-WebGuideProjection {
 function Sync-WebGuideSection {
     param([string]$Section, [string]$SourcePath, [string]$WebRoot,
           [switch]$CheckOnly, [string[]]$DocTargets = @())
-    if ($Section -ceq 'UPDATE_EVIDENCE') {
+    if ($Section -cin @('UPDATE_EVIDENCE','UART_TOOL_GUIDE','SERIAL_DEVICE_GUIDE')) {
         & node (Join-Path $PSScriptRoot 'sync_bootloader_guides.mjs') $WebRoot $(if ($CheckOnly) {'--check'})
         if ($LASTEXITCODE) { throw 'Task-owned update guide projection failed.' }
         return

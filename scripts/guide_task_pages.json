@@ -1,14 +1,67 @@
 {
   "schema": 1,
   "boot": {
-    "project-integration": {"title":"沿用範例導入自己的應用","description":"選擇配對工程、保留更新服務、建立映像並完成首次更新。","parent":"porting"},
-    "flash-partition": {"title":"修改 Boot Flash 分區","description":"依型號同步修改 Boot、App、IRQ 與映像範圍。","parent":"porting"},
-    "boot-app-contract": {"title":"Boot／App 工程與交接參考","description":"查閱 linker、startup、Flash、RAM 與工程交接條件。","parent":"porting"},
-    "flash-library": {"title":"自訂協定的 Flash 與 IDE 教學","description":"沿用自訂 Host 與協定，建立獨立 Boot／App 工程。","parent":"porting"}
+    "project-integration": {
+      "title": "沿用範例導入自己的應用",
+      "description": "選擇配對工程、保留更新服務、建立映像並完成首次更新。",
+      "parent": "porting"
+    },
+    "flash-partition": {
+      "title": "修改 Boot Flash 分區",
+      "description": "依型號同步修改 Boot、App、IRQ 與映像範圍。",
+      "parent": "porting"
+    },
+    "boot-app-contract": {
+      "title": "Boot／App 工程與交接參考",
+      "description": "查閱 linker、startup、Flash、RAM 與工程交接條件。",
+      "parent": "porting"
+    },
+    "flash-library": {
+      "title": "自訂協定的 Flash 與 IDE 教學",
+      "description": "沿用自訂 Host 與協定，建立獨立 Boot／App 工程。",
+      "parent": "porting"
+    }
   },
   "tool": {
-    "field-reference": {"title":"Tool 欄位與 BIN Details","description":"查閱 BIN、live identity、狀態顏色及映像欄位。","parent":"status-and-reports"},
-    "update-results": {"title":"更新結果與 Warning","description":"判讀完成條件、App 確認、進度、差異及版本政策。","parent":"status-and-reports"},
-    "reports-and-recovery": {"title":"報告、錯誤與復原","description":"查看報告、診斷計數、未確認結果及復原條件。","parent":"status-and-reports"}
+    "field-reference": {
+      "title": "Tool 欄位與 BIN Details",
+      "description": "查閱 BIN、live identity、狀態顏色及映像欄位。",
+      "parent": "status-and-reports"
+    },
+    "update-results": {
+      "title": "更新結果與 Warning",
+      "description": "判讀完成條件、App 確認、進度、差異及版本政策。",
+      "parent": "status-and-reports"
+    },
+    "reports-and-recovery": {
+      "title": "報告、錯誤與復原",
+      "description": "查看報告、診斷計數、未確認結果及復原條件。",
+      "parent": "status-and-reports"
+    },
+    "serial-wiring": {
+      "title": "串列接線、工程與安裝產物",
+      "description": "依 MCU 查閱接線、獨立 Log、IDE 與安裝映像。",
+      "parent": "serial-isp"
+    },
+    "serial-app-update": {
+      "title": "串列 App 更新流程",
+      "description": "完成探索、Enter Boot、App 更新與結果確認。",
+      "parent": "serial-isp"
+    },
+    "serial-transfer": {
+      "title": "串列 Custom Transfer 通訊測試",
+      "description": "驗證獨立 Transfer 的收送與 CRC，不擦寫 Flash。",
+      "parent": "serial-isp"
+    },
+    "serial-diagnostics": {
+      "title": "串列 Log 與診斷計數",
+      "description": "查閱獨立 Log、RX／TX、queue 與 Device 診斷。",
+      "parent": "serial-isp"
+    },
+    "i2c-reference": {
+      "title": "G16 I2C Reference 唯讀探索",
+      "description": "讀取 reference sample 資訊與核對唯讀操作範圍。",
+      "parent": "serial-isp"
+    }
   }
 }

@@ -38,5 +38,5 @@ for(const profile of finderCatalog().profiles)for(const suffix of ['.md','.en.md
   assert.ok(body.includes('id="'+route.hash.slice(1)+'"'),'Concrete selected task '+profile.key+'/'+task);paths++;
  }
 }
-assert.equal(children,21);assert.equal(paths,138);
-console.log('PASS 21 declared task children, six-model/23-profile bilingual task routes, bounded hubs, unique manifests and unchanged ordered code examples');
+assert.equal(children,26);assert.equal(paths,138);
+console.log('PASS 26 declared task children, six-model/23-profile bilingual task routes, bounded hubs, unique manifests and unchanged ordered code examples');

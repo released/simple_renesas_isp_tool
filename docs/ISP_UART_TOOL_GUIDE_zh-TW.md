@@ -1,22 +1,25 @@
 # 串列介面共用操作與接線
 
 <!-- UART_TOOL_GUIDE_BEGIN -->
+<!-- SERIAL_TASK_OVERVIEW_BEGIN -->
 <a id="uart-device-operation"></a>
 <a id="serial-device-operation"></a>
 
 ## 串列介面共用操作
 
-- 本頁集中說明共用接線、映像條件、更新步驟與診斷。
+- 接線、更新、通訊測試與診斷依閱讀任務提供獨立入口。
 - 各介面設定由獨立操作頁說明。
 
 
-**接線速查：** [RL78：F13／F24／G16／G22](#serial-rl78-wiring) · [RH850：UART／Xmodem、I2C 與 Log](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-serial-wiring)。
+<!-- SERIAL_PLATFORM_NAV_BEGIN -->
+**接線速查：** [RL78](#serial-rl78-wiring) · [RH850](https://released.github.io/slide_boot_loader_for_RH850/examples.html#example-wiring) · [RA6](https://released.github.io/slide_boot_loader_for_RA6/serial-device.html#ra6m3-evm-wiring)
 
 | 介面 | 操作入口 | Bootloader／MCU 工程 |
 | --- | --- | --- |
-| I2C | [I2C 操作](https://released.github.io/slide_simple_renesas_isp_tool/i2c.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/i2c-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html) |
-| UART | [UART 操作](https://released.github.io/slide_simple_renesas_isp_tool/uart.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/uart-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/uart-device.html) |
-| Xmodem | [Xmodem 操作](https://released.github.io/slide_simple_renesas_isp_tool/xmodem.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/xmodem-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/xmodem-device.html) |
+| I2C | [I2C 操作](https://released.github.io/slide_simple_renesas_isp_tool/i2c.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/i2c-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html)／[RA6](https://released.github.io/slide_boot_loader_for_RA6/i2c-device.html) |
+| UART | [UART 操作](https://released.github.io/slide_simple_renesas_isp_tool/uart.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/uart-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/uart-device.html)／[RA6](https://released.github.io/slide_boot_loader_for_RA6/uart-device.html) |
+| Xmodem | [Xmodem 操作](https://released.github.io/slide_simple_renesas_isp_tool/xmodem.html) | [RL78](https://released.github.io/slide_boot_loader_for_RL78/xmodem-device.html)／[RH850](https://released.github.io/slide_boot_loader_for_RH850/xmodem-device.html)／[RA6](https://released.github.io/slide_boot_loader_for_RA6/xmodem-device.html) |
+<!-- SERIAL_PLATFORM_NAV_END -->
 
 - Tool 只開啟 bridge 的 Host Link COM。
 - Device 的資料介面與 UART0 診斷文字分開。
@@ -40,11 +43,15 @@
 - UART0 診斷輸出不屬於第二種更新介面。
 
 
+<!-- SERIAL_TASK_OVERVIEW_END -->
+<!-- SERIAL_TASK_WIRING_BEGIN -->
 <a id="serial-wiring"></a>
 
 ### 接線與速度
 
-[RL78 腳位表](#serial-rl78-wiring) · [RH850 UART／Xmodem](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring) · [RH850 I2C](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-i2c-wiring) · [RH850 UART0 Log](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart0-wiring)
+<!-- SERIAL_WIRING_NAV_BEGIN -->
+[RL78](#serial-rl78-wiring) · [RH850](https://released.github.io/slide_boot_loader_for_RH850/examples.html#example-wiring) · [RA6](https://released.github.io/slide_boot_loader_for_RA6/serial-device.html#ra6m3-evm-wiring)
+<!-- SERIAL_WIRING_NAV_END -->
 
 | 通道 | 設定與接法 |
 | --- | --- |
@@ -94,7 +101,12 @@
 Boot／App／Transfer 各自包含來源碼、設定與建置工具，可獨立編譯。
 板上配對的 Boot／App 需使用相容的 Metadata、IRQ、Flash 與通訊契約。
 範例可直接以 CS+ 開啟 `.mtpj`，使用 **Build／Rebuild**。
-工程設定、建置與產物說明集中於 [RL78 工程](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-2)／[RH850 工程](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#guide-serial-device-2)。
+<!-- SERIAL_PROJECT_NAV_BEGIN -->
+工程設定、建置與產物說明集中於 [RL78 工程](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-2)／[RH850 工程](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#guide-serial-device-2)／[RA6 工程](https://released.github.io/slide_boot_loader_for_RA6/serial-device.html#guide-serial-device-2)。
+<!-- SERIAL_PROJECT_NAV_END -->
+
+- RA6M3 以 e² studio 開啟獨立工程。Boot／Transfer 使用 `Debug/*.elf` 或 `Debug/*.hex` 安裝，App 更新使用 `Debug/*_update.bin`。
+- RA6M3 的接線、FSP 與建置設定由上述 RA6 工程頁說明，保留該平台的 Flash／IRQ 契約。
 
 | 產物 | 使用方式 |
 | --- | --- |
@@ -106,6 +118,8 @@ Boot／App／Transfer 各自包含來源碼、設定與建置工具，可獨立�
 分區、容量、metadata 與 ISR 編輯集中於 [串列 device 工程配置](https://released.github.io/slide_boot_loader_for_RL78/#serial-device-engineering)。
 初次 Boot 安裝及 Flash 尾端保留區另見 [Boot 安裝與 App 容量](https://released.github.io/slide_boot_loader_for_RL78/#device-debug-monitor)。
 
+<!-- SERIAL_TASK_WIRING_END -->
+<!-- SERIAL_TASK_UPDATE_BEGIN -->
 <a id="serial-app-update"></a>
 
 ### App 更新操作
@@ -183,6 +197,10 @@ flowchart TD
     H --> I["完成提示 / HTML與JSON報告 / 診斷 Log"]
 ```
 
+<!-- SERIAL_TASK_UPDATE_END -->
+<!-- SERIAL_TASK_TRANSFER_BEGIN -->
+<a id="serial-transfer-test"></a>
+
 ### Custom Transfer 與 Xmodem
 
 安裝所選 standalone Transfer HEX 後，選表中的 Transfer workflow，依序 **Discover Test Target → Transfer Test**。
@@ -194,6 +212,8 @@ flowchart TD
 - 診斷用 RAM sink不啟動 Flash或reset。
 
 
+<!-- SERIAL_TASK_TRANSFER_END -->
+<!-- SERIAL_TASK_DIAGNOSTICS_BEGIN -->
 <a id="serial-device-diagnostics"></a>
 
 ### Device 串列診斷
@@ -238,6 +258,10 @@ flowchart TD
 - 封包欄位集中於[串列診斷格式](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#serial-uart-diagnostics)。
 
 
+<!-- SERIAL_TASK_DIAGNOSTICS_END -->
+<!-- SERIAL_TASK_RECOVERY_BEGIN -->
+<a id="serial-recovery-guidance"></a>
+
 ### 判讀、取消與報告
 
 | 訊息／情況 | 核對方向 |
@@ -255,4 +279,21 @@ flowchart TD
 - 報告欄位與開啟方式見 [Firmware update report](https://released.github.io/slide_simple_renesas_isp_tool/#update-html-report)。
 
 
+<!-- SERIAL_TASK_RECOVERY_END -->
+<!-- SERIAL_TASK_REFERENCE_BEGIN -->
+<a id="4-i2c-master"></a>
+
+## I2C：G16 Reference 探索
+
+選擇 G16 Reference workflow 時，可依指定 port／address 讀取參考裝置資訊。
+UART／Xmodem／I2C App 更新與 Custom Transfer 見[串列 device 操作](https://released.github.io/slide_simple_renesas_isp_tool/serial-isp.html)。
+
+1. Probe Host → I2C Master → IICA0／100kHz。
+2. Slave 使用7-bit位址 `0x09`。
+3. `Probe G16 Reference` 讀取 inquiry／signature／area。
+4. Port、rate 或 address 調整後重新 Probe。
+
+探索回覆用於核對連線與參考資訊。
+此模式提供探索及 BIN CRC16 檢查，Start Firmware Update 顯示 BLOCKED。
+<!-- SERIAL_TASK_REFERENCE_END -->
 <!-- UART_TOOL_GUIDE_END -->
