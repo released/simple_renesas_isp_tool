@@ -295,6 +295,7 @@
     "scripts/guide_task_pages.mjs",
     "scripts/guide_task_routes.mjs",
     "scripts/test_guide_task_pages.mjs",
+    "scripts/test_guide_model_tasks.mjs",
     "scripts/guide_copy_format.mjs",
     "scripts/guide_reader_journeys.mjs",
     "scripts/web_guide_projection.ps1",

@@ -29,11 +29,11 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $env:WEB_OPT_PROFILE_CATALOG=Join-Path $project 'docs\data\boot_flash_usage.json'
   New-Item -ItemType Directory -Path $env:WEB_TEST_OUTPUT | Out-Null
   if(!$Baseline -and !$BrowserOnly){
-   if($TaskPages){
+   if($TaskPages -and $env:WEB_TASK_MODE -ne 'model-labels'){
     & $node (Join-Path $PSScriptRoot 'test_guide_projection_plan.mjs') $WebRoot $run.Work
     if($LASTEXITCODE){throw 'Task-page projection rejection/recovery failed.'}
    }
-   $projectionScript=if($TaskPages){'test_guide_task_pages.mjs'}elseif($FlashWorkshop){'test_flash_workshop.mjs'}elseif($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
+   $projectionScript=if($TaskPages -and $env:WEB_TASK_MODE -eq 'model-labels'){'test_guide_model_tasks.mjs'}elseif($TaskPages){'test_guide_task_pages.mjs'}elseif($FlashWorkshop){'test_flash_workshop.mjs'}elseif($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
    & $node (Join-Path $PSScriptRoot $projectionScript) $WebRoot $run.Work
    if($LASTEXITCODE){throw 'Planned projection regression failed.'}
   }
@@ -59,7 +59,7 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $path=Join-Path $run.Work $name
   if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
  }
- if($TaskPages){foreach($name in @('browser/task-results.json','browser/task-tool-bookmarks.json','browser/task-1366.png','browser/task-390.png')){if(Test-Path -LiteralPath (Join-Path $run.Work $name)){Copy-Item -LiteralPath (Join-Path $run.Work $name) -Destination $guideEvidenceDirectory}}}
+ if($TaskPages){foreach($name in @('model-task-results.json','browser/task-model-results.json','browser/model-task-1366.png','browser/model-task-390.png','browser/task-results.json','browser/task-tool-bookmarks.json','browser/task-1366.png','browser/task-390.png')){if(Test-Path -LiteralPath (Join-Path $run.Work $name)){Copy-Item -LiteralPath (Join-Path $run.Work $name) -Destination $guideEvidenceDirectory}}}
  if($FlashWorkshop -or $TaskPages){foreach($file in Get-ChildItem -LiteralPath (Join-Path $run.Work 'browser') -File | Where-Object {$_.Name -like 'FLASH_LIBRARY_*' -or $_.Name -like 'workshop-*'}){Copy-Item -LiteralPath $file.FullName -Destination $guideEvidenceDirectory}}
 }
 $result.Output | ForEach-Object {Write-Host $_}
