@@ -384,7 +384,8 @@ F13／F24 CAN、CAN FD 的同名工具內容可能與 UART 工程不同。以所
 
 ### 兩種分區範例
 
-G22 此例為 64-KiB Code Flash，保護最後完整 2-KiB erase block：`0xF800–0xFFFF`。App 容量為保護區起點減去 App 起點，包含向量、Metadata、程式、填充與最後四個 CRC32 bytes。
+- G22 此例為 64-KiB Code Flash，保護最後完整 2-KiB erase block：`0xF800–0xFFFF`。
+- App 容量為保護區起點減去 App 起點，包含向量、Metadata、程式、填充與最後四個 CRC32 bytes。
 
 | 項目 | Boot 16 KiB | Boot 32 KiB |
 | --- | --- | --- |

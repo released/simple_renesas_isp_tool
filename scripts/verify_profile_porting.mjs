@@ -1,3 +1,4 @@
+import {readGuideTask} from './guide_task_pages.mjs';
 // All current Boot profiles must have usable interface-specific reading paths.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -24,9 +25,9 @@ export function validateProfilePath(row,porting,mechanism){
  const limit={F13:0x1FC00,F24:0x3FC00,G16:0x7C00,G22:0xF800,RH850:0x100000,RA6M3:0x1F8000}[row.model];assert.ok(limit,'Reviewed current model layout');
  for(const value of [row.reserved_bytes,limit-row.reserved_bytes,limit])assert.ok(body.includes('`'+hex(value)+'`'),'Current profile geometry '+row.key+' '+hex(value));
  const target=row.platform==='RL78'?'boot-partition-'+row.model.toLowerCase():'boot-partition-resize';
- assert.ok(body.includes('](#'+target+')'),'Concrete model layout owner '+row.key);
+ assert.ok(body.includes('](flash-partition.html#'+target+')'),'Concrete model layout owner '+row.key);
  for(const suffix of ['#project-integration-walkthrough','#enter-profile-'+row.key])assert.ok(body.includes(suffix),'Usable common/actual path '+row.key);
- assert.ok(entry.includes('porting.html#porting-profile-'+row.key),'Return to actual integration path '+row.key);
+ assert.ok(entry.includes('project-integration.html#porting-profile-'+row.key),'Return to actual integration path '+row.key);
  const bus=row.interface,can=bus==='CAN'||bus==='CAN FD';
  if(row.platform==='RL78'){
   const generator=row.model==='F24'?'tools/prepare_projects.ps1':'generate_irq_contract.ps1';
@@ -47,12 +48,12 @@ export function validateProfilePath(row,porting,mechanism){
 export async function verifyProfilePorting(web){
  let paths=0;
  for(const row of catalog.rows)for(const suffix of ['.md','.en.md']){
-  const root=join(web,'slide_boot_loader_for_'+row.platform),porting=await read(join(root,'porting'+suffix)),mechanism=await read(join(root,(row.platform==='RA6'?'app-development':'architecture')+suffix));
+  const root=join(web,'slide_boot_loader_for_'+row.platform),porting=await readGuideTask(web,'slide_boot_loader_for_'+row.platform,'porting',suffix),mechanism=await read(join(root,(row.platform==='RA6'?'app-development':'architecture')+suffix));
   assert.match(porting,/後續步驟的工程名稱換成|replace project names in subsequent steps/,'Reference names use the selected interface pair');
   const {body,entry}=validateProfilePath(row,porting,mechanism);
   const page={'CAN':'can-device','CAN FD':'can-fd-device','I2C':'i2c-device','UART':'uart-device','Xmodem':'xmodem-device'}[row.interface];
   const interfaceBody=await read(join(root,page+suffix));
-  assert.ok(interfaceBody.includes('porting.html#porting-profile-'+row.key),'Direct interface integration entry '+row.key);
+  assert.ok(interfaceBody.includes('project-integration.html#porting-profile-'+row.key),'Direct interface integration entry '+row.key);
   assert.ok(interfaceBody.includes('#enter-profile-'+row.key),'Direct interface return entry '+row.key);
   assert.throws(()=>validateProfilePath(row,porting.replace('id="porting-profile-'+row.key+'"','id="removed-profile"'),mechanism),/Unique profile/,'Omitted profile control');
   if(row.key==='g22-i2c')assert.throws(()=>validateProfilePath(row,porting.replace(body,body.replace('0x4054','0x4080')),mechanism),/Interface IRQ/,'UART IRQ substituted for I2C control');

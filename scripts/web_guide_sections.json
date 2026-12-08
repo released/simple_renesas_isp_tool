@@ -38,7 +38,7 @@
   },
   "UPDATE_EVIDENCE": {
     "owner": "slide_simple_renesas_isp_tool",
-    "anchor": "update-confirmation",
+    "anchor": "status-and-report-tasks",
     "title": "更新確認與驗證紀錄",
     "description": "App 確認、metadata 差異表、階段進度、取消、報告與實板測試表集中於 ISP Tool。"
   },

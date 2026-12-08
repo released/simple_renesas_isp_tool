@@ -55,7 +55,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#device-update-timing)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f13-can) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-can)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f13-can) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-can)
 
 <!-- DEVICE_UPGRADE_F13_CAN_END -->
 
@@ -84,7 +84,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f13-uart-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f13-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-uart)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f13-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-uart)
 
 <!-- DEVICE_UPGRADE_F13_UART_END -->
 
@@ -113,7 +113,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f13-i2c-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f13-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-i2c)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f13-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-i2c)
 
 <!-- DEVICE_UPGRADE_F13_I2C_END -->
 
@@ -142,7 +142,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f13-xmodem-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f13-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-xmodem)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f13-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-f13-xmodem)
 
 <!-- DEVICE_UPGRADE_F13_XMODEM_END -->
 
@@ -171,7 +171,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#device-update-timing)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f24-can) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-can)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f24-can) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-can)
 
 <!-- DEVICE_UPGRADE_F24_CAN_END -->
 
@@ -200,7 +200,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#device-update-timing)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f24-can-fd) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-can-fd)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f24-can-fd) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-can-fd)
 
 <!-- DEVICE_UPGRADE_F24_CAN_FD_END -->
 
@@ -229,7 +229,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f24-uart-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f24-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-uart)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f24-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-uart)
 
 <!-- DEVICE_UPGRADE_F24_UART_END -->
 
@@ -258,7 +258,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f24-i2c-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f24-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-i2c)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f24-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-i2c)
 
 <!-- DEVICE_UPGRADE_F24_I2C_END -->
 
@@ -287,7 +287,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#f24-xmodem-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-f24-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-xmodem)
+[逐步移植與本介面差異](project-integration.html#porting-profile-f24-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-f24-xmodem)
 
 <!-- DEVICE_UPGRADE_F24_XMODEM_END -->
 
@@ -319,7 +319,7 @@
 
 - [G16 Boot console / Security ID](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#g16-boot-console-security).
 
-[逐步移植與本介面差異](porting.html#porting-profile-g16-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-uart)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g16-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-uart)
 
 <!-- DEVICE_UPGRADE_G16_UART_END -->
 
@@ -349,7 +349,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#g16-i2c-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-g16-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-i2c)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g16-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-i2c)
 
 <!-- DEVICE_UPGRADE_G16_I2C_END -->
 
@@ -381,7 +381,7 @@
 
 - [G16 Boot console / Security ID](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#g16-boot-console-security).
 
-[逐步移植與本介面差異](porting.html#porting-profile-g16-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-xmodem)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g16-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-g16-xmodem)
 
 <!-- DEVICE_UPGRADE_G16_XMODEM_END -->
 
@@ -410,7 +410,7 @@
 - [此組合的實板結果](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#g22-uart-update-measurements)集中記錄映像大小與驗證結果。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-g22-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-uart)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g22-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-uart)
 
 <!-- DEVICE_UPGRADE_G22_UART_END -->
 
@@ -440,7 +440,7 @@
 - [此組合的實板結果](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#g22-i2c-update-measurements)集中記錄映像大小與驗證結果。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-g22-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-i2c)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g22-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-i2c)
 
 <!-- DEVICE_UPGRADE_G22_I2C_END -->
 
@@ -469,7 +469,7 @@
 - [此組合的實板結果](https://released.github.io/slide_boot_loader_for_RL78/experiments.html#g22-xmodem-update-measurements)集中記錄映像大小與驗證結果。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RL78/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-g22-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-xmodem)
+[逐步移植與本介面差異](project-integration.html#porting-profile-g22-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-g22-xmodem)
 
 <!-- DEVICE_UPGRADE_G22_XMODEM_END -->
 
@@ -498,7 +498,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RH850/experiments.html#rh850-can-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RH850/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-rh850-can) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-can)
+[逐步移植與本介面差異](project-integration.html#porting-profile-rh850-can) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-can)
 
 <!-- DEVICE_UPGRADE_RH850_CAN_END -->
 
@@ -527,7 +527,7 @@
 - [此組合的實驗資料與限制](https://released.github.io/slide_boot_loader_for_RH850/experiments.html#rh850-can-fd-update-measurements)與工程設定分開呈現，沒有實板紀錄的組合不推定為已驗證。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RH850/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-rh850-can-fd) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-can-fd)
+[逐步移植與本介面差異](project-integration.html#porting-profile-rh850-can-fd) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-can-fd)
 
 <!-- DEVICE_UPGRADE_RH850_CAN_FD_END -->
 
@@ -559,7 +559,7 @@
 - [實板量測與確認範圍](https://released.github.io/slide_boot_loader_for_RH850/experiments.html#rh850-uart-update-measurements)集中列出正式 App 與 test BIN 結果<br>standalone Transfer 通訊紀錄與 App 更新結果分開呈現。
 - 程式入口為各工程的 `custom_func.c`：`hardware_init()`、`loop()`<br>移植位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RH850/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-rh850-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-uart)
+[逐步移植與本介面差異](project-integration.html#porting-profile-rh850-uart) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-uart)
 
 <!-- DEVICE_UPGRADE_RH850_UART_END -->
 
@@ -591,7 +591,7 @@
 - [實板量測與確認範圍](https://released.github.io/slide_boot_loader_for_RH850/experiments.html#rh850-i2c-update-measurements)集中記錄 Transfer 與五種 App BIN 的驗證結果。
 - 程式入口為配對工程的 `custom_func.c`：`hardware_init()`／`loop()`<br>移植修改位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RH850/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-rh850-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-i2c)
+[逐步移植與本介面差異](project-integration.html#porting-profile-rh850-i2c) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-i2c)
 
 <!-- DEVICE_UPGRADE_RH850_I2C_END -->
 
@@ -623,6 +623,6 @@
 - [實板量測與確認範圍](https://released.github.io/slide_boot_loader_for_RH850/experiments.html#rh850-xmodem-update-measurements)集中列出正式 App 與 test BIN 結果<br>standalone Transfer 的歷史測試與目前交付版分開記錄。
 - 程式入口為各工程的 `custom_func.c`：`hardware_init()`、`loop()`<br>移植位置見 [Boot／App 移植](https://released.github.io/slide_boot_loader_for_RH850/porting.html)。
 
-[逐步移植與本介面差異](porting.html#porting-profile-rh850-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-xmodem)
+[逐步移植與本介面差異](project-integration.html#porting-profile-rh850-xmodem) · [App 返回 Boot 實作](architecture.html#enter-profile-rh850-xmodem)
 
 <!-- DEVICE_UPGRADE_RH850_XMODEM_END -->

@@ -12,7 +12,7 @@ export async function projectRa6Guide(tool,web,output){
  const site='slide_boot_loader_for_RA6',root=join(web,site);
  const layout=JSON.parse(await read(join(tool,'scripts/web_guide_layout.json')))[site];
  assert.ok(layout,'Registered RA6 layout');
- const keys=Object.keys(layout.pages).filter(key=>key!=='print');
+ const keys=Object.keys(layout.pages).filter(key=>key!=='print'&&!layout.pages[key].parent);
  const evidence=await ra6EvidenceProjection(tool,web,output);
  const footprint=JSON.parse(await read(join(tool,'docs/data/boot_flash_usage.json')));
  const rows=footprint.rows.filter(row=>row.platform==='RA6');

@@ -35,7 +35,7 @@ export function readerSupportJourneys() {
     {id:'D02',goal:'RH850 CAN FD boot flow',steps:[rh,rh+'can-device.html#guide-can-device-4'],terms:['EBASE','INTBP','START','CRC'],diagram:true},
     {id:'S01',goal:'RL78 porting start',steps:[rl,rl+'porting.html#porting-start'],terms:['custom_func.c','Flash','Transfer']},
     {id:'S02',goal:'RH850 porting start',steps:[rh,rh+'porting.html#porting-start'],terms:['FCL','ECC','EBASE','INTBP']},
-    {id:'S03',goal:'Update result and warnings',steps:[tool,tool+'status-and-reports.html'],terms:['APP_READY','WARNING','CRC']},
+    {id:'S03',goal:'Update result and warnings',steps:[tool,tool+'update-results.html'],terms:['APP_READY','WARNING','CRC']},
     ...[
       ['F13','P74','P75','P15','P16'],['F24','P74','P75','P15','P16'],
       ['G16','P11','P10','P03','P04'],['G22','P00','P01','P12','P11']

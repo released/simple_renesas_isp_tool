@@ -12,6 +12,7 @@ import {deviceUpgradeContent} from './device_upgrade_content.mjs';
 import {formatGuideCopy} from './guide_copy_format.mjs';
 import {syncGuideLanguages} from './sync_guide_languages.mjs';
 import {syncReportLanguages} from './guide_report_shell.mjs';
+import {splitGuideTasks} from './guide_task_pages.mjs';
 import {splitWebGuides} from './split_web_guides.mjs';
 import {syncGuideEntries} from './sync_guide_entries.mjs';
 import {projectRa6Guide} from './ra6_guide_content.mjs';
@@ -31,7 +32,7 @@ async function outputRaw(path,text){
   text=text.replace(/\r\n/g,'\n');
   if(path.endsWith('.md'))text=formatGuideCopy(text);
   let old=null;try{old=await utf8(path);}catch(e){if(e.code!=='ENOENT')throw e;}
-  if(old!==text){if(check)throw Error('RH850 guide differs: '+path);pending.set(path,text);}
+  if(old!==text)pending.set(path,text);else pending.delete(path);
 }
 function block(source,name){
   const matches=[...source.matchAll(new RegExp('<!-- '+name+'_BEGIN -->([^]*?)<!-- '+name+'_END -->','g'))];
@@ -256,15 +257,17 @@ const io={
  writeFile:async(path,text)=>{
   path=resolve(path);let old=null;try{old=await utf8(path);}catch(e){if(e.code!=='ENOENT')throw e;}
   text=String(text).replace(/\r\n/g,'\n');
-  if(old!==text){if(check)throw Error('Guide projection differs: '+path);pending.set(path,text);}
+  if(old!==text)pending.set(path,text);
   else pending.delete(path);
  }
 };
+await splitGuideTasks(web,io);
 await splitWebGuides(web,{io});
 await syncGuideEntries(web,{check,io});
 await syncReportLanguages(tool,web,io);
 await syncGuideLanguages(web,{check,io});
 await validateFinderRoutes(web,io);
+if(check)assert.equal(pending.size,0,'Planned guide outputs differ: '+[...pending.keys()].slice(0,8).join(', '));
 if(!check)for(const [path,text] of pending){await mkdir(resolve(path,'..'),{recursive:true});await writeFile(path,text);}
 
 console.log(`PASS common MCU/Tool projection; RH850 chapter/report/256-byte metadata controls: ${pages.length} chapters, ${reports.length} measured report(s)${check?' (read-only)':''}`);

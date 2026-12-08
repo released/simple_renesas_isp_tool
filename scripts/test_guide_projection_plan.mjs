@@ -32,7 +32,7 @@ const stable=await snapshot(webCopy),second=run();assert.equal(second.status,0,s
 const catalogPath=join(toolCopy,'docs/i18n/guide_english.json'),catalogText=await readFile(catalogPath,'utf8');
 const catalog=JSON.parse(catalogText);delete catalog.templates['414006a39b1fa28e'];await writeFile(catalogPath,JSON.stringify(catalog));
 // Force an earlier valid planned change as well as the late translation failure.
-const stalePath=join(webCopy,'slide_boot_loader_for_RL78/porting.md');await writeFile(stalePath,(await readFile(stalePath,'utf8')).replace('## 從配對範例導入自己的應用','## Stale planned content'));
+const stalePath=join(webCopy,'slide_boot_loader_for_RL78/project-integration.md');await writeFile(stalePath,(await readFile(stalePath,'utf8')).replace('## 從配對範例導入自己的應用','## Stale planned content'));
 const before=await snapshot(webCopy),missing=run();assert.notEqual(missing.status,0);assert.match(missing.stderr,/authored English templates/);assert.deepEqual(await snapshot(webCopy),before,'Missing translation must not write earlier projections');
 await writeFile(catalogPath,catalogText);
 const mapPath=join(webCopy,'slide_boot_loader_for_RA6/guide-map.json'),mapText=await readFile(mapPath,'utf8');await writeFile(mapPath,'{invalid');

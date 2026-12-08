@@ -1,3 +1,4 @@
+import {readGuideTask} from './guide_task_pages.mjs';
 // Document arithmetic and paired-language controls, not a firmware geometry model.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -12,7 +13,7 @@ function examples(body){
 }
 export function validatePartitionChapter(family,body){
  assert.equal((body.match(/id="boot-partition-resize"/g)||[]).length,1,'Stable partition topic');
- assert.ok(body.includes('](#boot-partition-resize)'),'Visible starting-point entry');
+ assert.ok(body.includes('](flash-partition.html#boot-partition-resize)'),'Visible starting-point entry');
  assert.match(body,/尚未代表|do not establish/i,'Examples do not claim board acceptance');
  const rows=examples(body),starts=family==='RL78'?[0x4000,0x8000]:[0x8000,0x20000];
  const limit={RL78:0xF800,RH850:0x100000,RA6:0x1F8000}[family];
@@ -56,7 +57,7 @@ export function validatePartitionChapter(family,body){
 export async function verifyBootPartitionGuides(web){
  let count=0;
  for(const family of ['RL78','RH850','RA6']){
-  const root=join(web,'slide_boot_loader_for_'+family),zh=await read(join(root,'porting.md')),en=await read(join(root,'porting.en.md'));
+  const root=join(web,'slide_boot_loader_for_'+family),zh=await readGuideTask(web,'slide_boot_loader_for_'+family,'porting'),en=await readGuideTask(web,'slide_boot_loader_for_'+family,'porting','.en.md');
   count+=validatePartitionChapter(family,zh);validatePartitionChapter(family,en);
   if(family==='RH850'){
    const usage=JSON.parse(await read(join(root,'data/boot_flash_usage.json'))).rows.find(row=>row.interface==='UART');

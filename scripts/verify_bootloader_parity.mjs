@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {primaryPages} from './guide_task_routes.mjs';
+import {readGuideTask} from './guide_task_pages.mjs';
 import {verifyDeviceUpgradePaths} from './verify_device_upgrade_paths.mjs';
 import {verifyReaderJourneys} from './verify_guide_reader_journeys.mjs';
 import {verifyGuideCopy} from './verify_guide_copy.mjs';
@@ -37,13 +39,14 @@ export async function verifyBootloaderParity(web){
   }
   let topics=0;
   for(const [index,site] of sites.entries()){
-    assert.deepEqual(Object.keys(layout[site].pages),['index',...Object.keys(contract)],'same chapter order');
+    assert.deepEqual(Object.keys(primaryPages(layout[site].pages)),['index',...Object.keys(contract)],'same chapter order');
     const home=await read(join(web,site,'index.md'));
     const timing=index?'rh850-update-timing':'device-update-timing';
     assert.ok(home.includes('experiments.html')&&home.includes('architecture.html'),'architecture and experiment owners '+site);
     assert.ok(!home.includes('| 原始 App'),'one full measured-table owner');
     for(const [page,config] of Object.entries(contract)){
-      const md=await read(join(web,site,page+'.md'));
+      const actual=await read(join(web,site,page+'.md'));
+      const md=page==='porting'?actual.split('<!-- TASK_BODY_BEGIN -->')[0]+await readGuideTask(web,site,page):actual;
       const body=md.replace(/<!-- BOOTLOADER_TOPICS_BEGIN -->[^]*?<!-- BOOTLOADER_TOPICS_END -->/,'');
       const prose=body.replace(/^(`{3,}|~{3,})[^\n]*\n[^]*?^\1\s*$/gm,'');
       assert.equal(layout[site].pages[page].title,config.title);
@@ -53,7 +56,8 @@ export async function verifyBootloaderParity(web){
         assert.ok(new RegExp('^#{2,5} '+escape(heading)+'\\s*$','m').test(prose),'real topic body '+site+'/'+page+'/'+label);
         assert.ok(body.includes('id="'+id+'"'),'real topic anchor '+id);
         const peer=sites[1-index],peerId=index?rl:rh;
-        assert.ok(md.includes(`../${peer}/${page}.html#${peerId}`),'counterpart topic link');
+        if(page!=='porting')assert.ok(md.includes(`../${peer}/${page}.html#${peerId}`),'counterpart topic link');
+        else assert.ok(layout[peer].pages['boot-app-contract'].parent==='porting','Declared counterpart task owner');
         topics++;
       }
     }
@@ -64,7 +68,7 @@ export async function verifyBootloaderParity(web){
   assert.equal(htmls[0].match(/<style>[^]*?<\/style>/)[0],htmls[1].match(/<style>[^]*?<\/style>/)[0],'same theme');
   const rhApp=await read(join(web,sites[1],'app-development.md'));
   for(const value of ['0x8501','0x10174','0x1045C','512','EIRET','app_image_config.h','app_irq_handlers.h','test_bins/auto','app_build_report.html','image_metadata_profile.c'])assert.ok(rhApp.includes(value),'RH850 spec '+value);
-  const rhPort=await read(join(web,sites[1],'porting.md'));
+  const rhPort=await readGuideTask(web,sites[1],'porting');
   for(const value of ['0xFEDF4800','0xFEDF8000','R_FCL_CopySections','R_FCL_CMD_PREPARE_ENV','960','Device_Crc32Update'])assert.ok(rhPort.includes(value),'RH850 Flash/RAM spec '+value);
   const rhSerial=(await Promise.all(['serial','uart','i2c','xmodem'].map(page=>read(join(web,sites[1],page+'-device.md'))))).join('\n');
   const profiles=JSON.parse(await read(join(tool,'docs/data/device_upgrade_paths.json')));

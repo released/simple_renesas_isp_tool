@@ -12,11 +12,11 @@
 
 ### 閱讀順序與交付物
 
-1. 先完成本節的共同流程，再選下方型號的 IDE、library 與交接步驟。
+1. 先完成本節的共同流程，再選型號詳細頁的 IDE、library 與交接步驟。
 2. 建立獨立 `Boot` 與 `App` 工程，以及共同的 `boot_layout.h`。
 3. 完成 Flash 與交接後，才接入自訂協定 adapter。
 4. 產出 Boot 安裝 HEX／MOT／ELF、App 安裝映像及固定範圍 raw BIN。
-5. 依本節末尾的驗收順序，在自己的板卡與 Host 驗證。
+5. 依共同驗收順序，在自己的板卡與 Host 驗證。
 
 ### 共同步驟 1：固定記憶體契約
 
@@ -107,7 +107,7 @@
 1. 以 `File → New → Create New Project` 建立獨立 Boot 與 App，選 `RL78`、`CC-RL`，器件使用所選型號步驟中的完整 part number。
 2. 在 Project Tree 選 compiler，於 Property 的 compile／link 設定加入本工程的 include 目錄、library 與 section。使用本機 IDE 的對應語言標籤即可。
 3. F13 使用 Code Generator。F24、G16、G22 使用自己的 Smart Configurator 設定 clock、timer 與所需資料周邊，生成後加入產生碼。
-4. 在檔案群組以 `Add → Add Files` 加入下方列出的 library、adapter、startup 與向量檔。排除重複 startup／vector 及另一工程的 source。
+4. 在檔案群組以 `Add → Add Files` 加入型號詳細頁列出的 library、adapter、startup 與向量檔。排除重複 startup／vector 及另一工程的 source。
 5. 在 linker 的 section start 設定 Boot 及 App 位址，在 ROM-to-RAM 設定資料／程式複製配對。map 必須能對應每個執行區與儲存區。
 6. 兩份工程都保留器件正確的 option 位元組／security ID。App 安裝／更新範圍不包含 Boot 的低位址 option 區。
 7. 以 `Build → Rebuild Project` 重建所選工程，核對輸出目錄、map、HEX 與時間。燒錄配置指定這份絕對輸出路徑，不以最後開啟的 debug session 猜測工程。
@@ -143,7 +143,8 @@ _Device_Jump:
 
 F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份。其他工程若只有 C 的 extern 宣告而沒有 assembly body，必須補入上面的定義，並在 map 核對解析到本工程。
 
-這些 RAM owner／request 是本機 startup／IRQ 契約，與 wire protocol 或範例 Metadata 格式無關。可替換此契約，但 Boot／App、startup 與 vector dispatcher 必須成套修改。
+- 這些 RAM owner／request 是本機 startup／IRQ 契約，與 wire protocol 或範例 Metadata 格式無關。
+- 可替換此契約，但 Boot／App、startup 與 vector dispatcher 必須成套修改。
 
 <a id="flash-only-f13"></a>
 
@@ -153,7 +154,7 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 
 器件 `R5F10BMG`，教學配置沿用串列範例的 CPU `32 MHz`、Boot `8 KiB`。
 
-1. 依上方 CS+ 步驟建立工程。加入原廠 `FSL/lib/fsl.lib`、`fsl.h` 與 `fsl_types.h`，include／library search path 指向本工程的 `FSL/lib`。
+1. 依共用 CS+ 步驟建立工程。加入原廠 `FSL/lib/fsl.lib`、`fsl.h` 與 `fsl_types.h`，include／library search path 指向本工程的 `FSL/lib`。
 2. 對照[完整 Flash adapter](https://github.com/released/RL78_F13_ISP_Boot_loader_UART/blob/main/hal/flash/fsl_flash_interface.c)，建立本工程的 adapter。`init_fcl()` 是此範例的歷史函式名，內部實際使用 FSL。
 3. 等 clock／PLL 確認正常後，descriptor 設 `FULL_SPEED_MODE`、`FREQUENCY_32M`、`INTERNAL_MODE`。呼叫 `FSL_Init()` 並檢查 `FSL_OK`。
 4. 依序呼叫 `FSL_Open()`、`FSL_PrepareFunctions()`、需要擴充功能時的 `FSL_PrepareExtFunctions()`。不可在準備完成前開始擦寫。
@@ -162,9 +163,10 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 7. 擦除 `0x2000` 時 block number 為 `0x2000 >> 10 = 8`。`FSL_BlankCheck(8)` 回 blank error 才呼叫 `FSL_Erase(8)`，其他錯誤直接停止。
 8. 寫入使用 `__near fsl_write_t` 與 RAM source，destination `0x2000`、word count `1` 代表四 位元組。檢查 `FSL_Write()` 結果，再 readback 四 位元組。
 9. 完成後依 library 生命週期呼叫 `FSL_Close()`，確認讀取可用再恢復 IRQ。自訂 Host 在此段採送一段、等待完成回覆的節奏。
-10. App 一般 text 起點沿用 `0x02200`，`0x02000` 起保留完整 IRQ slots。交接 RAM 位址 `0xFF710`、大小 `16`，套用上方 RL78 交接步驟。
+10. App 一般 text 起點沿用 `0x02200`，`0x02000` 起保留完整 IRQ slots。交接 RAM 位址 `0xFF710`、大小 `16`，套用共用 RL78 交接步驟。
 
-此 F13 part 的 FSL self-RAM 為 `0xFDF00..0xFE2FF`，不得配置一般資料。另依[原廠 self-RAM 清單](https://www.renesas.com/en/document/mat/rl78-family-self-ram-list-flash-self-programming-library-rev305)，擦寫期間的 `0xFFE20..0xFFEDF` 不得放 stack、library buffer／arguments、ISR branch destination 或 DMA source／destination。
+- 此 F13 part 的 FSL self-RAM 為 `0xFDF00..0xFE2FF`，不得配置一般資料。
+- 另依[原廠 self-RAM 清單](https://www.renesas.com/en/document/mat/rl78-family-self-ram-list-flash-self-programming-library-rev305)，擦寫期間的 `0xFFE20..0xFFEDF` 不得放 stack、library buffer／arguments、ISR branch destination 或 DMA source／destination。
 
 [F13 Boot 工程與設定](https://github.com/released/RL78_F13_ISP_Boot_loader_UART) · [F13 App startup／IRQ 參照](https://github.com/released/RL78_F13_ISP_Boot_loader_UART_app)
 
@@ -176,7 +178,7 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 
 器件 `R7F124FPJ5xFB`，此路徑以串列範例的 CPU `40 MHz` 為準。CAN 比較範例的 `4 MHz` 不能直接代入。
 
-1. 依上方 CS+ 步驟建立工程。加入本工程 `RFDRL78T02/include` 與 common／Code Flash source，保留其 CC-RL 設定。
+1. 依共用 CS+ 步驟建立工程。加入本工程 `RFDRL78T02/include` 與 common／Code Flash source，保留其 CC-RL 設定。
 2. 使用[完整 adapter](https://github.com/released/RL78_F24_ISP_Boot_loader_UART/blob/main/hal/flash/f24_flash.c)與 [RFD Type02 手冊](https://www.renesas.com/en/document/mat/renesas-flash-driver-rl78-type-02-users-manual-rl78f23-and-rl78f24-rev111)。CPU 時鐘確認後呼叫 `R_RFD_Init(40U)`。
 3. linker 將 ROM 的 `RFD_DATA_n`、`RFD_CMN_f`、`RFD_CF_f`、`DRAM_f` 與對應 RAM 執行區分開。現有 Boot 的 RAM 群組從 `0xF9F00` 起，實際區間依 map 核對。
 4. startup 在第一次 Flash 呼叫前完成 ROM→RAM copy。F24 原工程的手寫投影位於 `generated_projection/cstart.asm`，不是只修改 SC 原始 startup 就會生效。
@@ -197,7 +199,7 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 
 器件 `R5F121BCAFP`，CPU `16 MHz`、Code Flash `32 KiB`、RAM `2 KiB`。沿用 Boot `8 KiB`，本路徑不提供擴大到 `32 KiB` 的 Boot 配置。
 
-1. 依上方 CS+ 步驟建立工程。加入 `RFSPRL78T01/include` 與 common／Code Flash source，不加入 F24／G22 的 RFD driver。
+1. 依共用 CS+ 步驟建立工程。加入 `RFSPRL78T01/include` 與 common／Code Flash source，不加入 F24／G22 的 RFD driver。
 2. 對照[完整 adapter](https://github.com/released/RL78_G16_ISP_Boot_loader_UART/blob/main/hal/flash/device_flash.c)及 [Renesas Flash library 選型入口](https://www.renesas.com/en/software-tool/code-flash-libraries-flash-self-programming-libraries)，使用 G16 的 RFSP Type01。時鐘確認後呼叫 `R_RFSP_Init(16U)`。
 3. G16 使用 CPU stall 模式，不把 F24 的整套 library RAM copy 搬入 `2 KiB` RAM。仍須讓 Host 在每次 Flash 動作完成後才送下一段。
 4. Boot 一般 ROM 從 `0x000D8` 起、App text 從 `0x02200` 起。data／BSS 從 `0xFF720`，stack 保留 `512` 位元組，起點 `0xFFC20`，saddr 從 `0xFFE20` 起。
@@ -205,7 +207,7 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 6. 保存 IRQ 並 DI，進入 `R_RFSP_ENUM_FLASH_MODE_CODE_PROGRAMMING`。擦除 `0x2000` 使用 block `8`，呼叫 `R_RFSP_EraseCodeFlashReq()`。
 7. 等待兩階段 seq end，再讀取 seq error status。寫入使用 `R_RFSP_WriteCodeFlashReq()`，位址與 RAM buffer 對齊四 位元組。
 8. 確認切回 `R_RFSP_ENUM_FLASH_MODE_NONPROGRAMMABLE` 後才恢復 IRQ 與 readback。adapter 的 critical-section Exit 不自行 EI，避免與外層 owner 的 IRQ 還原衝突。
-9. 配置完整 `g16_boot_vectors.asm` 與 App IRQ 表，套用上方 RL78 交接。App 可用區結束 `0x07C00`，不能因為 Boot 可編譯就忽略剩餘容量及 stack。
+9. 配置完整 `g16_boot_vectors.asm` 與 App IRQ 表，套用共用 RL78 交接。App 可用區結束 `0x07C00`，不能因為 Boot 可編譯就忽略剩餘容量及 stack。
 
 [G16 Boot 工程與設定](https://github.com/released/RL78_G16_ISP_Boot_loader_UART) · [G16 App startup／IRQ 參照](https://github.com/released/RL78_G16_ISP_Boot_loader_UART_app)
 
@@ -217,14 +219,14 @@ F24 現有 helper 已包含停止周邊與 handoff，沿用時不另加第二份
 
 器件 `R7F102GGE2DFB`、CPU `32 MHz`，使用 G22 的 RFD Type01，erase 單位是 `2 KiB`。
 
-1. 依上方 CS+ 步驟建立工程。加入本工程 `RFDRL78T01/include` 與 common／Code Flash source，不使用 G16 的 RFSP。
+1. 依共用 CS+ 步驟建立工程。加入本工程 `RFDRL78T01/include` 與 common／Code Flash source，不使用 G16 的 RFSP。
 2. 對照[完整 adapter](https://github.com/released/RL78_G22_ISP_Boot_loader_UART/blob/main/hal/flash/device_flash.c)及 [RFD Type01 手冊](https://www.renesas.com/en/document/man/renesas-flash-driver-rl78-type-01-users-manual-rl78g23)。時鐘確認後呼叫 `R_RFD_Init(32U)`。
 3. Boot ROM 從 `0x000D8` 起。data／BSS 從 `0xFEF20`，RAM 執行 sections 從 `0xFF400`，stack 從 `0xFFC20`，交接區位於 `0xFEF10`／`16` 位元組。
 4. startup 複製 `RFD_DATA_n`、`RFD_CMN_f`、`RFD_CF_f`、`DRAM_f` 至對應 RAM sections。保留緊接執行區的 `RFD_EXEC_TAIL` 與 `10` 位元組 prefetch 餘裕。
 5. 參照 F24 的 RAM call-chain／IRQ 保存流程，但使用本器件的 driver、位址與 enum。擦除 `0x2000` 的 block number 是 `0x2000 >> 11 = 4`，不是 F24 的 `8`。
 6. programming mode 使用 `R_RFD_ENUM_FLASH_MODE_CODE_PROGRAMMING`，四 位元組 program、兩階段 seq end、error status 與 clear register 都由本工程 adapter 處理。
 7. 返回前切到並確認 `R_RFD_ENUM_FLASH_MODE_UNPROGRAMMABLE`。不要把 F24 的 mode 名稱複製到 G22。
-8. App text 從 `0x02200` 起、IRQ slots 從 `0x02000` 起，使用完整 `g22_boot_vectors.asm` 及 App mapping。依上方 RL78 流程保存要求、reset、消費要求並停留 Boot。
+8. App text 從 `0x02200` 起、IRQ slots 從 `0x02000` 起，使用完整 `g22_boot_vectors.asm` 及 App mapping。依共用 RL78 流程保存要求、reset、消費要求並停留 Boot。
 9. 最後保護區從 `0x0F800` 起，必須保留整個 `2 KiB` block，不能只保留 `1 KiB` debug 尾端。
 
 [G22 Boot 工程與設定](https://github.com/released/RL78_G22_ISP_Boot_loader_UART) · [G22 App startup／IRQ 參照](https://github.com/released/RL78_G22_ISP_Boot_loader_UART_app)

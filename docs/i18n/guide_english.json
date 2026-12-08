@@ -27421,6 +27421,258 @@
     "8fb2a7c2ada067e3": {
       "source": "[@@0@@（繁體中文）@@1@@ · [@@2@@（@@3@@）@@4@@",
       "en": "[@@0@@ (Traditional Chinese)@@1@@ · [@@2@@ (@@3@@)@@4@@"
+    },
+    "78ac1c7bf7dd9ca2": {
+      "source": "@@0@@移植、分區與結果查找@@1@@",
+      "en": "@@0@@Porting, partitions and result lookup@@1@@"
+    },
+    "167e1ae89ec568fe": {
+      "source": "導入自己的應用",
+      "en": "Integrate an application"
+    },
+    "f1aeaa5ead166f01": {
+      "source": "[從選工程到首次更新的移植步驟@@0@@",
+      "en": "[From project selection to the first update@@0@@"
+    },
+    "a2e687af4068dde1": {
+      "source": "修改 @@0@@ 分區",
+      "en": "Resize the @@0@@ partition"
+    },
+    "7c27a5508d0e812e": {
+      "source": "自訂協定的 @@0@@／@@1@@",
+      "en": "@@0@@ / @@1@@ with a custom protocol"
+    },
+    "d7405966083964fa": {
+      "source": "**依現象查找：**",
+      "en": "**Find by symptom:**"
+    },
+    "8843cc825e14de7e": {
+      "source": "[連線／交易錯誤@@0@@",
+      "en": "[Connection / transaction errors@@0@@"
+    },
+    "a1294d3ac1626bd9": {
+      "source": "[@@0@@ @@1@@ 未確認@@2@@",
+      "en": "[@@0@@ @@1@@ unconfirmed@@2@@"
+    },
+    "5e0732adf5e42574": {
+      "source": "[更新後 @@0@@@@1@@",
+      "en": "[@@0@@ after an update@@1@@"
+    },
+    "edc0cab384c5a779": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [@@4@@／@@5@@ 移植與 @@6@@@@7@@",
+      "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@ · [@@4@@ / @@5@@ porting and @@6@@@@7@@"
+    },
+    "2f559ae6c89802d3": {
+      "source": "@@0@@／@@1@@ 工程與交接參考",
+      "en": "@@0@@ / @@1@@ project and handoff reference"
+    },
+    "ca7edecbb9bf0abc": {
+      "source": "查閱 @@0@@、@@1@@、@@2@@、@@3@@ 與工程交接條件。",
+      "en": "Look up @@0@@, @@1@@, @@2@@, @@3@@ and project handoff requirements."
+    },
+    "46336d378528438e": {
+      "source": "[閱讀任務@@0@@ · [指南入口@@1@@",
+      "en": "[Reading tasks@@0@@ · [Guide home@@1@@"
+    },
+    "6e04a88b62ebe37d": {
+      "source": "@@0@@ @@1@@ @@2@@ 與 @@3@@ 實作",
+      "en": "@@0@@ @@1@@ @@2@@ and @@3@@ implementation"
+    },
+    "9d60553e695a5204": {
+      "source": "依型號建立 @@0@@／@@1@@，設定 @@2@@、@@3@@、@@4@@ 與交接。",
+      "en": "Create model-specific @@0@@ / @@1@@ projects and configure @@2@@, @@3@@, @@4@@ and handoff."
+    },
+    "f9b5be3c52795538": {
+      "source": "**共同前置步驟：** [記憶體契約、工程建立與驗收@@0@@",
+      "en": "**Common prerequisites:** [Memory contract, project setup and acceptance@@0@@"
+    },
+    "e7ef05ba89f5ef6f": {
+      "source": "自訂協定的 @@0@@ 與 @@1@@ 教學",
+      "en": "@@0@@ and @@1@@ tutorial for a custom protocol"
+    },
+    "19ab0b2e2f5b0799": {
+      "source": "沿用自訂 @@0@@ 與協定，建立獨立 @@1@@／@@2@@ 工程。",
+      "en": "Keep a custom @@0@@ and protocol while creating independent @@1@@ / @@2@@ projects."
+    },
+    "8ab4cbb31b9f5fb6": {
+      "source": "依型號進入實作",
+      "en": "Choose a model implementation"
+    },
+    "ab6fa68e5c82e431": {
+      "source": "修改 @@0@@ @@1@@ 分區",
+      "en": "Resize the @@0@@ @@1@@ partition"
+    },
+    "9b290cce2d5e078e": {
+      "source": "依型號同步修改 @@0@@、@@1@@、@@2@@ 與映像範圍。",
+      "en": "Update @@0@@, @@1@@, @@2@@ and image ranges together for the selected model."
+    },
+    "c4db7fcc96164d91": {
+      "source": "操作路徑",
+      "en": "Task path"
+    },
+    "2d1802875281542e": {
+      "source": "沿用完整範例及 @@0@@ @@1@@",
+      "en": "Use the complete examples and @@0@@ @@1@@"
+    },
+    "aed9bc5d2619cbd9": {
+      "source": "[配對工程與逐步整合@@0@@",
+      "en": "[Paired projects and integration steps@@0@@"
+    },
+    "8f9216b79067c653": {
+      "source": "調整 @@0@@ 保留容量",
+      "en": "Change the reserved @@0@@ capacity"
+    },
+    "fd031f9e39c0b5b5": {
+      "source": "[分區修改範例@@0@@",
+      "en": "[Partition change examples@@0@@"
+    },
+    "95bf064dd6f04e28": {
+      "source": "已有自訂 @@0@@／協定",
+      "en": "An existing custom @@0@@ / protocol"
+    },
+    "574a81a50757ea31": {
+      "source": "[@@0@@ @@1@@ 與 @@2@@ 教學@@3@@",
+      "en": "[@@0@@ @@1@@ and @@2@@ tutorial@@3@@"
+    },
+    "36a39e6b3f78ef5e": {
+      "source": "查閱 @@0@@、@@1@@ 與交接條件",
+      "en": "Look up @@0@@, @@1@@ and handoff requirements"
+    },
+    "ee538321465a8b28": {
+      "source": "[工程與交接參考@@0@@",
+      "en": "[Project and handoff reference@@0@@"
+    },
+    "f3de7e1eea0d1cfa": {
+      "source": "[指南入口@@0@@",
+      "en": "[Guide home@@0@@"
+    },
+    "3fab19359e663ff5": {
+      "source": "沿用範例導入自己的應用",
+      "en": "Integrate an application using the examples"
+    },
+    "8b0e5a887f9a58c0": {
+      "source": "選擇配對工程、保留更新服務、建立映像並完成首次更新。",
+      "en": "Select paired projects, retain update services, build an image and complete the first update."
+    },
+    "19dce1c933c504c1": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [欄位、更新確認與報告@@4@@",
+      "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@ · [Fields, update confirmation and reports@@4@@"
+    },
+    "20f111e43a5ef957": {
+      "source": "@@0@@ 欄位與 @@1@@ @@2@@",
+      "en": "@@0@@ fields and @@1@@ @@2@@"
+    },
+    "fa268a178b2ba238": {
+      "source": "查閱 @@0@@、@@1@@ @@2@@、狀態顏色及映像欄位。",
+      "en": "Look up @@0@@, @@1@@ @@2@@, status colors and image fields."
+    },
+    "bfb5e8aafa124c50": {
+      "source": "報告、錯誤與復原",
+      "en": "Reports, errors and recovery"
+    },
+    "2bd16ce430b2c928": {
+      "source": "查看報告、診斷計數、未確認結果及復原條件。",
+      "en": "Review reports, diagnostic counters, unconfirmed results and recovery conditions."
+    },
+    "a98f10f352cfcb26": {
+      "source": "查閱畫面與 @@0@@ 欄位",
+      "en": "Look up screen and @@0@@ fields"
+    },
+    "4ceff191c1c9cf1b": {
+      "source": "[欄位參考@@0@@",
+      "en": "[Field reference@@0@@"
+    },
+    "0a23764b64464cfc": {
+      "source": "判讀完成、@@0@@ 與未確認結果",
+      "en": "Interpret completion, @@0@@ and unconfirmed results"
+    },
+    "37a4241071615ae5": {
+      "source": "[更新結果@@0@@",
+      "en": "[Update results@@0@@"
+    },
+    "4044b1d49d40d783": {
+      "source": "保存報告、檢查錯誤及復原",
+      "en": "Save reports, check errors and recover"
+    },
+    "e98086712c4438c8": {
+      "source": "[報告與復原@@0@@",
+      "en": "[Reports and recovery@@0@@"
+    },
+    "ad8a28ac1c187dc0": {
+      "source": "更新結果與 @@0@@",
+      "en": "Update results and @@0@@"
+    },
+    "23d8f16dc208fe4e": {
+      "source": "判讀完成條件、@@0@@ 確認、進度、差異及版本政策。",
+      "en": "Interpret completion requirements, @@0@@ confirmation, progress, differences and version policy."
+    },
+    "49853bf0257910d7": {
+      "source": "[欄位參考@@0@@@@1@@[更新結果@@2@@@@3@@[報告與復原@@4@@",
+      "en": "[Field reference@@0@@@@1@@[Update results@@2@@@@3@@[Reports and recovery@@4@@"
+    },
+    "47d01d0e9c80c037": {
+      "source": "此 @@0@@ @@1@@ 的 @@2@@ @@3@@ 為 @@4@@，不得配置一般資料。",
+      "en": "The @@2@@ @@3@@ for this @@0@@ @@1@@ is @@4@@; do not allocate ordinary data there."
+    },
+    "7938865c8f7ab01c": {
+      "source": "另依[原廠 @@0@@ 清單@@1@@，擦寫期間的 @@2@@ 不得放 @@3@@、@@4@@ @@5@@／@@6@@、@@7@@ @@8@@ @@9@@ 或 @@10@@ @@11@@／@@12@@。",
+      "en": "The [vendor @@0@@ list@@1@@ also excludes @@3@@, @@4@@ @@5@@ / @@6@@, @@7@@ @@8@@ @@9@@ and @@10@@ @@11@@ / @@12@@ from @@2@@ during programming."
+    },
+    "df008be83e2637c5": {
+      "source": "這些 @@0@@ @@1@@／@@2@@ 是本機 @@3@@／@@4@@ 契約，與 @@5@@ @@6@@ 或範例 @@7@@ 格式無關。",
+      "en": "These @@0@@ @@1@@ / @@2@@ are local @@3@@ / @@4@@ contracts, independent of the @@5@@ @@6@@ and example @@7@@ format."
+    },
+    "304336e13829751c": {
+      "source": "可替換此契約，但 @@0@@／@@1@@、@@2@@ 與 @@3@@ @@4@@ 必須成套修改。",
+      "en": "This contract may be replaced, but @@0@@ / @@1@@, @@2@@ and the @@3@@ @@4@@ must be updated together."
+    },
+    "870c62f4856caf0b": {
+      "source": "@@0@@ 此例為 @@1@@ @@2@@ @@3@@，保護最後完整 @@4@@ @@5@@ @@6@@：@@7@@。",
+      "en": "This @@0@@ example has @@1@@ @@2@@ @@3@@ and protects the final complete @@4@@ @@5@@ @@6@@: @@7@@."
+    },
+    "a114a43fa9bb1ea4": {
+      "source": "@@0@@ 容量為保護區起點減去 @@1@@ 起點，包含向量、@@2@@、程式、填充與最後四個 @@3@@ @@4@@。",
+      "en": "@@0@@ capacity is the protected-region start minus the @@1@@ start, including vectors, @@2@@, code, padding and the final four @@3@@ @@4@@."
+    },
+    "cfd0f0aabe9d9ccb": {
+      "source": "先完成本節的共同流程，再選型號詳細頁的 @@0@@、@@1@@ 與交接步驟。",
+      "en": "Complete the common workflow, then follow the selected model's @@0@@, @@1@@ and handoff steps in the model detail pages."
+    },
+    "e35ea2a77ecdae0c": {
+      "source": "依共同驗收順序，在自己的板卡與 @@0@@ 驗證。",
+      "en": "Validate on the selected board and @@0@@ in the acceptance order in the common acceptance steps."
+    },
+    "675b529778ebb9e4": {
+      "source": "在檔案群組以 @@0@@ 加入型號詳細頁列出的 @@1@@、@@2@@、@@3@@ 與向量檔。排除重複 @@4@@／@@5@@ 及另一工程的 @@6@@。",
+      "en": "Use @@0@@ in the file groups for the @@1@@, @@2@@, @@3@@ and @@5@@ files listed in the model detail pages. Exclude duplicate @@4@@/vector @@6@@s and sources from the other project."
+    },
+    "a96f71c5fb3cecb1": {
+      "source": "依共用 @@0@@ 步驟建立工程。加入原廠 @@1@@、@@2@@ 與 @@3@@，@@4@@／@@5@@ @@6@@ @@7@@ 指向本工程的 @@8@@。",
+      "en": "Create the projects with the @@0@@ steps in the shared section. Add vendor @@1@@, @@2@@ and @@3@@; use this project's @@8@@ for @@4@@/@@5@@ @@6@@ @@7@@s."
+    },
+    "b3604663cdd2b29d": {
+      "source": "@@0@@ 一般 @@1@@ 起點沿用 @@2@@，@@3@@ 起保留完整 @@4@@ @@5@@。交接 @@6@@ 位址 @@7@@、大小 @@8@@，套用共用 @@9@@ 交接步驟。",
+      "en": "Retain ordinary @@0@@ @@1@@ at @@2@@, with complete @@4@@ @@5@@ from @@3@@. Handoff @@6@@ is @@8@@ bytes at @@7@@; apply the @@9@@ handoff steps in the shared section."
+    },
+    "78512fdb45c3f391": {
+      "source": "依共用 @@0@@ 步驟建立工程。加入本工程 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，保留其 @@6@@ 設定。",
+      "en": "Create the projects with the @@0@@ steps in the shared section. Add this project's @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s, preserving their @@6@@ settings."
+    },
+    "43fe539033919f56": {
+      "source": "依共用 @@0@@ 步驟建立工程。加入 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，不加入 @@6@@／@@7@@ 的 @@8@@ @@9@@。",
+      "en": "Create the projects with the @@0@@ steps in the shared section. Add @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s; do not add the @@6@@/@@7@@ @@8@@ @@9@@."
+    },
+    "8d7a6ac8d4eb7cb5": {
+      "source": "配置完整 @@0@@ 與 @@1@@ @@2@@ 表，套用共用 @@3@@ 交接。@@4@@ 可用區結束 @@5@@，不能因為 @@6@@ 可編譯就忽略剩餘容量及 @@7@@。",
+      "en": "Configure complete @@0@@ and @@1@@ @@2@@ tables, following the @@3@@ handoff in the shared section. @@4@@ ends at @@5@@; a successful @@6@@ compile does not establish spare capacity or @@7@@ safety."
+    },
+    "d3bca419ebe269ec": {
+      "source": "依共用 @@0@@ 步驟建立工程。加入本工程 @@1@@ 與 @@2@@／@@3@@ @@4@@ @@5@@，不使用 @@6@@ 的 @@7@@。",
+      "en": "Create the projects with the @@0@@ steps in the shared section. Add this project's @@1@@ and @@2@@/@@3@@ @@4@@ @@5@@s rather than @@6@@ @@7@@."
+    },
+    "9985fe3f04996239": {
+      "source": "@@0@@ @@1@@ 從 @@2@@ 起、@@3@@ @@4@@ 從 @@5@@ 起，使用完整 @@6@@ 及 @@7@@ @@8@@。依共用 @@9@@ 流程保存要求、@@10@@、消費要求並停留 @@11@@。",
+      "en": "@@0@@ @@1@@ starts at @@2@@, @@3@@ @@4@@ at @@5@@; use complete @@6@@ and @@7@@ @@8@@. Apply the @@9@@ request/@@10@@/consume sequence in the shared section to remain in @@11@@."
     }
   }
 }

@@ -88,6 +88,11 @@ function Get-WebGuideProjection {
 function Sync-WebGuideSection {
     param([string]$Section, [string]$SourcePath, [string]$WebRoot,
           [switch]$CheckOnly, [string[]]$DocTargets = @())
+    if ($Section -ceq 'UPDATE_EVIDENCE') {
+        & node (Join-Path $PSScriptRoot 'sync_bootloader_guides.mjs') $WebRoot $(if ($CheckOnly) {'--check'})
+        if ($LASTEXITCODE) { throw 'Task-owned update guide projection failed.' }
+        return
+    }
     $pattern = '(?s)<!-- '+$Section+'_BEGIN -->.*?<!-- '+$Section+'_END -->'
     $source = [IO.File]::ReadAllText($SourcePath)
     $blocks = [regex]::Matches($source,$pattern)

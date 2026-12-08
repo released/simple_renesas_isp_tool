@@ -38,13 +38,13 @@ export function profileRoutes(profile){
   metadata:root+'app-development.html',
   packets:platformPath('RL78')+packetTargets[profile.bus],
   operation:'/slide_simple_renesas_isp_tool/'+(id==='can'?'can-update':id)+'.html',
-  porting:root+'porting.html#porting-profile-'+profile.key,
-  partition:root+'porting.html#'+model.partition,
-  flash:root+'porting.html#flash-only-'+model.id,
+  porting:root+'project-integration.html#porting-profile-'+profile.key,
+  partition:root+'flash-partition.html#'+model.partition,
+  flash:root+'flash-library-'+model.id+'.html#flash-only-'+model.id,
   examples:root+profile.page+'.html#upgrade-'+profile.key,
   wiring,
   experiments:root+'experiments.html#'+(profile.platform==='RL78'&&can?'rl78-':'')+profile.key+'-update-measurements',
-  errors:'/slide_simple_renesas_isp_tool/status-and-reports.html#tool-error-guidance'
+  errors:'/slide_simple_renesas_isp_tool/reports-and-recovery.html#tool-error-guidance'
  };
 }
 export function finderCatalog(){
@@ -54,8 +54,8 @@ export function finderCatalog(){
   const url=new URL(t.page||platform[t.id],'https://released.github.io'+platformPath(platform.id));
   return {platform:platform.id,task:t.id,url:url.pathname+url.hash};
  }));
- general.push({platform:'Tool',task:'operation',url:'/slide_simple_renesas_isp_tool/index.html#tool-interfaces'},{platform:'Tool',task:'errors',url:'/slide_simple_renesas_isp_tool/status-and-reports.html#tool-error-guidance'});
- for(const platform of navigationEntries.platforms)general.push({platform:platform.id,task:'flash',url:platformPath(platform.id)+'porting.html#flash-library-workshop'});
+ general.push({platform:'Tool',task:'operation',url:'/slide_simple_renesas_isp_tool/index.html#tool-interfaces'},{platform:'Tool',task:'errors',url:'/slide_simple_renesas_isp_tool/reports-and-recovery.html#tool-error-guidance'});
+ for(const platform of navigationEntries.platforms)general.push({platform:platform.id,task:'flash',url:platformPath(platform.id)+'flash-library.html#flash-library-workshop'});
  const data={schema:1,models:navigationEntries.models.map(m=>({id:m.id,label:m.label,platform:m.platform})),buses:[['can','CAN'],['can-fd','CAN FD'],['i2c','I2C'],['uart','UART'],['xmodem','Xmodem']],tasks,profiles,general};
  return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex')};
 }

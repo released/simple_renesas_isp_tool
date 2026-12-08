@@ -1,8 +1,9 @@
-param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports,[switch]$Findability,[switch]$FlashWorkshop,[string]$EvidenceDirectory)
+param([Parameter(Mandatory=$true)][string]$WebRoot,[switch]$Baseline,[switch]$BrowserOnly,[switch]$Maintenance,[switch]$Reports,[switch]$Findability,[switch]$FlashWorkshop,[switch]$TaskPages,[string]$EvidenceDirectory)
 $ErrorActionPreference='Stop'
 if($Baseline -and $Maintenance){throw 'Select baseline or maintenance verification separately.'}
 if($Reports -and ($Baseline -or $Maintenance)){throw 'Select report verification separately.'}
 if($Findability -and ($Reports -or $Maintenance)){throw 'Select findability verification separately.'}
+if($TaskPages -and ($Reports -or $Maintenance -or $Findability -or $Baseline -or $FlashWorkshop)){throw 'Select task-page verification separately.'}
 if($FlashWorkshop -and ($Reports -or $Maintenance -or $Findability -or $Baseline)){throw 'Select Flash workshop verification separately.'}
 $project=Split-Path -Parent $PSScriptRoot
 $hub=[IO.Path]::GetFullPath((Join-Path $project '..\#READ_ME_FIRST#'))
@@ -28,11 +29,15 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $env:WEB_OPT_PROFILE_CATALOG=Join-Path $project 'docs\data\boot_flash_usage.json'
   New-Item -ItemType Directory -Path $env:WEB_TEST_OUTPUT | Out-Null
   if(!$Baseline -and !$BrowserOnly){
-   $projectionScript=if($FlashWorkshop){'test_flash_workshop.mjs'}elseif($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
+   if($TaskPages){
+    & $node (Join-Path $PSScriptRoot 'test_guide_projection_plan.mjs') $WebRoot $run.Work
+    if($LASTEXITCODE){throw 'Task-page projection rejection/recovery failed.'}
+   }
+   $projectionScript=if($TaskPages){'test_guide_task_pages.mjs'}elseif($FlashWorkshop){'test_flash_workshop.mjs'}elseif($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
    & $node (Join-Path $PSScriptRoot $projectionScript) $WebRoot $run.Work
    if($LASTEXITCODE){throw 'Planned projection regression failed.'}
   }
-  $mode=if($FlashWorkshop){'--flash-workshop'}elseif($Findability){$(if($Baseline){'--guide-findability-baseline'}else{'--guide-findability'})}elseif($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
+  $mode=if($TaskPages){'--guide-task-pages'}elseif($FlashWorkshop){'--flash-workshop'}elseif($Findability){$(if($Baseline){'--guide-findability-baseline'}else{'--guide-findability'})}elseif($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
   $worker=Start-Process -FilePath $node -WindowStyle Hidden -PassThru -ArgumentList @(('"{0}"' -f (Join-Path $WebRoot 'scripts\test_web_runtime.mjs')),$mode) -RedirectStandardOutput (Join-Path $run.Work 'stdout.txt') -RedirectStandardError (Join-Path $run.Work 'stderr.txt')
   [void]$worker.Handle
   Register-HubTestProcess -Run $run -ProcessId $worker.Id
@@ -54,7 +59,8 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   $path=Join-Path $run.Work $name
   if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
  }
- if($FlashWorkshop){foreach($file in Get-ChildItem -LiteralPath (Join-Path $run.Work 'browser') -File | Where-Object {$_.Name -like 'FLASH_LIBRARY_*' -or $_.Name -like 'workshop-*'}){Copy-Item -LiteralPath $file.FullName -Destination $guideEvidenceDirectory}}
+ if($TaskPages){foreach($name in @('browser/task-results.json','browser/task-tool-bookmarks.json','browser/task-1366.png','browser/task-390.png')){if(Test-Path -LiteralPath (Join-Path $run.Work $name)){Copy-Item -LiteralPath (Join-Path $run.Work $name) -Destination $guideEvidenceDirectory}}}
+ if($FlashWorkshop -or $TaskPages){foreach($file in Get-ChildItem -LiteralPath (Join-Path $run.Work 'browser') -File | Where-Object {$_.Name -like 'FLASH_LIBRARY_*' -or $_.Name -like 'workshop-*'}){Copy-Item -LiteralPath $file.FullName -Destination $guideEvidenceDirectory}}
 }
 $result.Output | ForEach-Object {Write-Host $_}
 $result | Select-Object Success,Outcome,CleanupRemoved,Errors | ConvertTo-Json -Depth 5

@@ -1,3 +1,4 @@
+import {readGuideTask} from './guide_task_pages.mjs';
 // Check reader tasks per model, not merely the presence of a family chapter.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -45,19 +46,19 @@ export async function verifyGuideIntegration(web){
  for(const family of guidePlatforms.map(p=>p.id)){
   const root=join(web,'slide_boot_loader_for_'+family);
   for(const suffix of ['.md','.en.md']){
-   const body=await read(join(root,'porting'+suffix));checkWalkthrough(family,body);
+   const body=await readGuideTask(web,'slide_boot_loader_for_'+family,'porting',suffix);checkWalkthrough(family,body);
    assert.throws(()=>checkWalkthrough(family,body.replaceAll('](#profile-porting-paths)','](#missing-profile)')),/Selected-interface API owner/,'Missing selected-profile owner control');
    if(family==='RL78')for(const id of ['f13','f24','g16']){
     const section=checkModelExamples(id,body);cases+=suffix==='.md'?2:0;
     assert.throws(()=>checkModelExamples(id,body.replace(section,section.replace(/\| (?:App 完整容量|Complete App capacity)[^\n]*/i,'| App capacity | `0x1234` | `0x1234` |'))),/Model App capacity/,'Wrong per-model capacity control');
    }
   }
-  for(const page of ['index','porting','app-development','can-device','can-fd-device','i2c-device','uart-device','xmodem-device']){
+  for(const page of ['index','app-development','can-device','can-fd-device','i2c-device','uart-device','xmodem-device']){
    const body=await read(join(root,page+'.md'));assert.equal(body.split('<!-- GUIDE_ENTRY_HINTS_BEGIN -->').length,2,'Single visible entry block '+family+'/'+page);assert.ok(body.includes(guideEntryHints(family)),'Complete entry block '+family+'/'+page);
   }
  }
  for(const model of entryCatalog.models){
-  const body=await read(join(web,'slide_boot_loader_for_'+model.platform,'porting.md'));assert.ok(body.includes('id="'+model.partition+'"'),'Resolvable direct model entry '+model.id);
+  const body=await readGuideTask(web,'slide_boot_loader_for_'+model.platform,'porting');assert.ok(body.includes('id="'+model.partition+'"'),'Resolvable direct model entry '+model.id);
  }
  for(const page of ['index','can-update','can-fd','i2c','uart','xmodem'])assert.ok((await read(join(web,'slide_simple_renesas_isp_tool',page+'.md'))).includes(guideEntryHints('Tool')),'Tool mechanism/model entries '+page);
  const rh=await read(join(web,'slide_boot_loader_for_RH850/architecture.md'));assert.ok(rh.includes('RuntimeStart()')&&rh.includes('RuntimePoll()'));assert.ok(!rh.includes('IspProjectPoll()'),'No obsolete RH850 call');

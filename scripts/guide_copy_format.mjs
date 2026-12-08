@@ -49,3 +49,19 @@ export function formatGuideCopy(source) {
   }
   return output.join('\n').replace(/\n*$/, '\n');
 }
+
+// English task pages also need rendered clause breaks; code and URLs stay literal.
+export function formatEnglishTaskCopy(source){
+ let fence='';const output=[];
+ for(const line of source.split('\n')){
+  const marker=/^\s*(`{3,}|~{3,})/.exec(line);
+  if(marker){if(!fence)fence=marker[1][0];else if(fence===marker[1][0])fence='';output.push(line);continue;}
+  if(fence||!line.trim()||/^\s*(?:#{1,6}\s|<)/.test(line)){output.push(line);continue;}
+  if(/^\s*(?:\||[-*+]\s|\d+[.)]\s|>)/.test(line)){
+   output.push(outsideCode(line,part=>part.replace(/;\s*/g,'<br>')));continue;
+  }
+  const split=outsideCode(line,part=>part.replace(/;\s*/g,'\u0001')).split('\u0001');
+  if(split.length>1)output.push(...split.map(part=>'- '+part.trim()));else output.push(line);
+ }
+ return output.join('\n');
+}

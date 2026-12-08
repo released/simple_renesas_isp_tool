@@ -290,7 +290,18 @@
     "scripts/sync_rl78_porting_guide.ps1",
     "scripts/guide_report_shell.mjs",
     "scripts/guide_report_catalog.json",
-    "scripts/test_report_languages.mjs"
+    "scripts/test_report_languages.mjs",
+    "scripts/guide_task_pages.json",
+    "scripts/guide_task_pages.mjs",
+    "scripts/guide_task_routes.mjs",
+    "scripts/test_guide_task_pages.mjs",
+    "scripts/guide_copy_format.mjs",
+    "scripts/guide_reader_journeys.mjs",
+    "scripts/web_guide_projection.ps1",
+    "docs/RA6_BOOTLOADER_en.pdf",
+    "docs/RA6_BOOTLOADER_zh-Hant.pdf",
+    "scripts/bootloader_guide_contract.json",
+    "scripts/web_guide_sections.json"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",

@@ -122,7 +122,7 @@ export async function toolTopicPages(tool,web,output,layout){
     guideEntryHints('Tool'),'',readerTasks('Tool'),'<a id="tool-interfaces"></a>','','## 依介面選擇操作','','<!-- ISP_MODE_NAV_BEGIN -->','| 介面 | Tool 操作 | MCU 工程與實驗資料 |','| --- | --- | --- |'];
   for(const [label,page,device] of interfaces)home.push(`| ${label} | [設定、更新與通訊測試](${page}.html) | `+guidePlatforms.map(p=>`[${p.id}](${guideRoot(p.id)+device}.html)`).join('／')+' |');
   home.push('<!-- ISP_MODE_NAV_END -->','','## 共用功能','','| 主題 | 直接入口 |','| --- | --- |',
-    '| BIN／live 欄位、完成與錯誤判讀 | [欄位與報告](status-and-reports.html) |',
+    '| BIN／live 欄位、完成與錯誤判讀 | [欄位參考](field-reference.html)<br>[更新結果](update-results.html)<br>[報告與復原](reports-and-recovery.html) |',
     '| I2C／UART／Xmodem 接線與共用更新流程 | [串列共用操作](serial-isp.html) |',
     '| CAN 通訊測試 | [Custom Transfer](custom-transfer.html) |',
     '| Tool、Host、Device 的資料流 | [CAN 協定逐層導讀](can-protocol.html) |',

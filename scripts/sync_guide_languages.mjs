@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {transformGuideMarkdown,prepareLanguageShell,labelChinesePdfDownloads} from './guide_localization.mjs';
 import {guidePlatforms} from './guide_entry_content.mjs';
 import {reportPaths} from './guide_report_shell.mjs';
+import {formatEnglishTaskCopy} from './guide_copy_format.mjs';
 
 export const guideSites=[...guidePlatforms.map(p=>'slide_boot_loader_for_'+p.id),'slide_simple_renesas_isp_tool'];
 const excluded=new Set(['AGENTS.md','SCREENSHOT_CHECKLIST.md','PUBLIC_CONTENT_GUIDELINES_zh-TW.md']);
@@ -24,7 +25,7 @@ function headings(source){
   }
   return rows.filter(row=>row.level<4).concat(rows.filter(row=>row.level===4)).map(row=>row.text);
 }
-export async function readerFiles(web){
+export async function readerFiles(web,io={}){
   const files=[];
   async function walk(folder){for(const entry of await readdir(folder,{withFileTypes:true})){
     const path=join(folder,entry.name);
@@ -32,7 +33,11 @@ export async function readerFiles(web){
     else if(entry.name.endsWith('.md')&&!entry.name.endsWith('.en.md')&&!excluded.has(entry.name))files.push(path);
   }}
   for(const site of guideSites)await walk(join(web,site));
-  return files.sort();
+  if(io.readFile)for(const site of guideSites){
+    const declaration=JSON.parse(await io.readFile(join(web,site,'web-site.json'),'utf8'));
+    for(const reader of declaration.localizedReaders)files.push(join(web,site,reader.source));
+  }
+  return [...new Set(files)].sort();
 }
 export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={}){
   const read=path=>(io.readFile||readFile)(path,'utf8').then(text=>text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
@@ -42,7 +47,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
   assert.equal(catalog.schema,1);assert.equal(catalog.language,'en');
   const pending=new Map(),missing=new Map(),maps={};
   const reports=(await reportPaths(tool)).map(path=>'/'+path);
-  const files=await readerFiles(web);
+  const files=await readerFiles(web,io);
   if(selected){
     assert.ok(Array.isArray(selected)&&selected.length,'An explicit private selection cannot be empty');
     assert.equal(new Set(selected).size,selected.length,'Private selection must be unique');
@@ -56,7 +61,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
     if(selected&&!selected.includes(route))continue;
     const site=route.split('/')[0],key=route.slice(site.length+1);
     const source=stripLinks(await read(path));
-    const english=labelChinesePdfDownloads(transformGuideMarkdown(source,unit=>{
+    let english=labelChinesePdfDownloads(transformGuideMarkdown(source,unit=>{
       if(!Object.hasOwn(catalog.templates,unit.id)){
         missing.set(unit.id,{id:unit.id,template:unit.template,source:unit.source,file:route});
         // Collection only: nothing is written if a translation is missing.
@@ -66,6 +71,7 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
       assert.equal(entry.source,unit.template,'Translation source binding changed: '+unit.id);
       return entry.en;
     }));
+    if(source.includes('<!-- TASK_BODY_BEGIN -->'))english=formatEnglishTaskCopy(english);
     const englishName=basename(path).replace(/\.md$/,'.en.md');
     const englishPath=path.replace(/\.md$/,'.en.md');
     const title=/^#\s+(.+)$/m.exec(english)?.[1];assert.ok(title,'A translated reader title is required: '+route);
@@ -82,7 +88,9 @@ export async function syncGuideLanguages(web,{check=false,selected=null,io={}}={
   }
   if(missing.size){
     const sample=[...missing.values()].slice(0,8);
-    throw Error('Missing '+missing.size+' authored English templates; no output written.\n'+JSON.stringify(sample,null,2));
+    const error=Error('Missing '+missing.size+' authored English templates; no output written.\n'+JSON.stringify(sample,null,2));
+    Object.defineProperty(error,'missingUnits',{value:[...missing.values()]});
+    throw error;
   }
   if(!selected){
     const expected=[];

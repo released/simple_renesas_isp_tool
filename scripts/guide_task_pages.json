@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "boot": {
+    "project-integration": {"title":"沿用範例導入自己的應用","description":"選擇配對工程、保留更新服務、建立映像並完成首次更新。","parent":"porting"},
+    "flash-partition": {"title":"修改 Boot Flash 分區","description":"依型號同步修改 Boot、App、IRQ 與映像範圍。","parent":"porting"},
+    "boot-app-contract": {"title":"Boot／App 工程與交接參考","description":"查閱 linker、startup、Flash、RAM 與工程交接條件。","parent":"porting"},
+    "flash-library": {"title":"自訂協定的 Flash 與 IDE 教學","description":"沿用自訂 Host 與協定，建立獨立 Boot／App 工程。","parent":"porting"}
+  },
+  "tool": {
+    "field-reference": {"title":"Tool 欄位與 BIN Details","description":"查閱 BIN、live identity、狀態顏色及映像欄位。","parent":"status-and-reports"},
+    "update-results": {"title":"更新結果與 Warning","description":"判讀完成條件、App 確認、進度、差異及版本政策。","parent":"status-and-reports"},
+    "reports-and-recovery": {"title":"報告、錯誤與復原","description":"查看報告、診斷計數、未確認結果及復原條件。","parent":"status-and-reports"}
+  }
+}

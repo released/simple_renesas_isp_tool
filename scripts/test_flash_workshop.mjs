@@ -1,3 +1,5 @@
+import {readGuideTask} from './guide_task_pages.mjs';
+import {formatEnglishTaskCopy} from './guide_copy_format.mjs';
 // Source-backed documentation checks; no target build or board operation.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -23,11 +25,12 @@ for(const platform of Object.keys(expectations)){
  assert.ok(!/TODO|TBD|\.\.\./.test(source),'No incomplete platform placeholders');
  const prefix='<!-- FLASH_LIBRARY_WORKSHOP_BEGIN -->',suffix='<!-- FLASH_LIBRARY_WORKSHOP_END -->';
  for(const [lang,text] of [['zh-Hant',source],['en',english]]){
-  const page=await readFile(join(web,'slide_boot_loader_for_'+platform,'porting'+(lang==='en'?'.en':'')+'.md'),'utf8');
+  const page=await readGuideTask(web,'slide_boot_loader_for_'+platform,'porting',lang==='en'?'.en.md':'.md');
   const actual=page.split(prefix)[1]?.split(suffix)[0].trim();
   // Existing public-copy projection owns punctuation and rendered breaks.
-  const expected=text.split(prefix)[1].split(suffix)[0].trim();
-  assert.equal(actual,expected,'Canonical workshop parity '+platform+' '+lang);
+  const expected=(lang==='en'?formatEnglishTaskCopy(text):text).split(prefix)[1].split(suffix)[0].trim();
+  const normalized=s=>s.replace(/\]\((?:[^\s)]*\/)?(?:porting|project-integration|flash-partition|flash-library(?:-[a-z0-9]+)?|boot-app-contract)\.html#/g,'](#').replace(/\n{3,}/g,'\n\n');
+  assert.equal(normalized(actual),normalized(expected),'Canonical workshop parity '+platform+' '+lang);
  }
  for(const profile of finderCatalog().profiles.filter(p=>p.platform===platform)){
   assert.ok(source.includes('id="flash-only-'+profile.model+'"'),'Real selected model destination '+profile.key);profiles++;
