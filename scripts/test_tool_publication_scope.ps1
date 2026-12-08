@@ -5,6 +5,15 @@ $root=Split-Path -Parent $PSScriptRoot
 $config=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'github_repository.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $target=@{HostOnly=$true;ReviewedFirmwarePaths=@($config.shared_firmware_paths)}
 $checks=0
+foreach($path in @('firmware/RL78_F24_Bridge_boot/README.md','firmware/RL78_F24_Bridge_app/README.md')) {
+    if(!(Test-HostBridgeDocumentationPath $path) -or (Test-PublishHostWithheld $target $path)) { throw 'Host README documentation was withheld.' }
+    $checks++
+}
+foreach($path in @('firmware/RL78_F24_Bridge_boot/custom_func.c','firmware/RL78_F24_Bridge_app/README.en.md',
+    'firmware/RL78_F24_Bridge_app/README.md.bak','firmware/RL78_F24_Bridge_app/../README.md')) {
+    if(Test-HostBridgeDocumentationPath $path) { throw 'Host README exception accepted another path.' }
+    $checks++
+}
 foreach($path in $config.allowed_paths) {
     if(!(Test-ToolPublicationPath $path)){throw ('Pinned scope is withheld: '+$path)}
     if($path -cmatch '^firmware/' -and (Test-PublishHostWithheld $target $path)) {
@@ -33,7 +42,7 @@ foreach($path in @('docs/ARCHITECTURE_V2.md','docs/internal/private.json',
 }
 $catalog='docs/i18n/firmware_readme_zh_tw.json'
 $expected=$config.reviewed_content_sha256.$catalog
-$accepted=(Invoke-PublishGit $root @('show',('HEAD:'+$catalog))).Text
+$accepted=[IO.File]::ReadAllText((Join-Path $root $catalog)).Replace("`r`n","`n").Replace("`r","`n")
 Assert-PublishReviewedText $catalog $accepted $expected
 $checks++
 Assert-PublishReviewedText $catalog ($accepted.Replace("`n","`r`n")+"`r`n") $expected

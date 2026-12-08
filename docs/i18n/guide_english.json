@@ -1766,10 +1766,6 @@
       "source": "@@0@@ 的來源不指向另一份 @@1@@ 工程。",
       "en": "@@0@@ sources do not point into another @@1@@ project."
     },
-    "ec5d6a8e6c3f037e": {
-      "source": "選用：命令列建置",
-      "en": "Optional: command-line build"
-    },
     "a8a2069c72118831": {
       "source": "需要自動化建置時，可在所選工程根目錄使用同一份 @@0@@：",
       "en": "For automated builds, the same @@0@@ can be used from the selected project's root:"
@@ -3721,10 +3717,6 @@
     "a90560cd8f55775a": {
       "source": "以 @@0@@ 開啟所選工程的 @@1@@，選擇 @@2@@ 並執行 **@@3@@／@@4@@**。",
       "en": "Open the selected project's @@1@@ in @@0@@, select @@2@@, and run **@@3@@/@@4@@**."
-    },
-    "58ef8db999a026d8": {
-      "source": "選用命令列入口見 [@@0@@ 建置與選用命令列@@1@@。",
-      "en": "The optional command-line entry is described in [@@0@@ builds and optional command line@@1@@."
     },
     "e715b5f114ced885": {
       "source": "@@0@@ @@1@@ 依序執行產表與封裝。",
@@ -7009,10 +7001,6 @@
     "fe02b53e701f88c6": {
       "source": "來源搬移或改名時，@@0@@／@@1@@／@@2@@、@@3@@ 與輸出檔名一併調整。",
       "en": "When moving or renaming sources, update @@0@@/@@1@@/@@2@@ paths, the @@3@@, and output filenames together."
-    },
-    "639ab459f30370a9": {
-      "source": "@@0@@ 操作與選用命令列集中於 [產生與建置@@1@@。",
-      "en": "@@0@@ operation and the optional command line are owned by [generation and builds@@1@@."
     },
     "70664deef20c0d1a": {
       "source": "@@0@@ 操作見 [@@1@@ @@2@@ 更新@@3@@。",
@@ -27837,6 +27825,50 @@
     "b837a9f1195b9289": {
       "source": "@@0@@ 的 @@1@@／@@2@@、@@3@@、位址與計數上限以[平台設定@@4@@及各介面工程為準。",
       "en": "@@0@@ @@1@@/@@2@@, @@3@@, addresses and counter limits follow the [platform settings@@4@@ and the selected interface projects."
+    },
+    "97bd589aeb99fb69": {
+      "source": "@@0@@ 建置與產物核對",
+      "en": "@@0@@ build and artifact checks"
+    },
+    "d3bc10c4d1d33caa": {
+      "source": "工程既有的 @@0@@ 由 @@1@@ 自動執行，須保留其設定。",
+      "en": "Keep the existing project @@0@@ configuration; @@1@@ runs them automatically."
+    },
+    "c6a230ec40d7fb5b": {
+      "source": "@@0@@ 建置流程見 [@@1@@ 建置與產物核對@@2@@。",
+      "en": "For the @@0@@ build workflow, see [@@1@@ build and artifact checks@@2@@."
+    },
+    "eae8f45c6425d1b9": {
+      "source": "在 @@0@@ 開啟所選工程的 @@1@@，選擇 @@2@@。",
+      "en": "Open the selected project's @@1@@ in @@0@@ and select @@2@@."
+    },
+    "644fa45e1d7cf045": {
+      "source": "使用工程設定的 @@0@@，執行 **@@1@@／@@2@@**。",
+      "en": "Use the project's configured @@0@@ and select **@@1@@ / @@2@@**."
+    },
+    "5c61cd2cae7f9f96": {
+      "source": "在 @@0@@ 確認編譯、連結及工程既有的 @@1@@ 檢查成功。",
+      "en": "Check @@0@@ for successful compilation, linking and the existing project @@1@@ checks."
+    },
+    "19aa08ae5bee95b8": {
+      "source": "依下表核對所選 @@0@@ 工程的輸出。",
+      "en": "Check the selected @@0@@ project's outputs against the table below."
+    },
+    "24aa6c748212ae94": {
+      "source": "@@0@@ 建置與產物核對集中於 [產生與建置@@1@@。",
+      "en": "@@0@@ build and artifact checks are covered in [generation and builds@@1@@."
+    },
+    "81182c70f5758ce6": {
+      "source": "在 @@0@@ 開啟所選 @@1@@ 的 @@2@@，選擇 @@3@@。",
+      "en": "Open the selected @@1@@ project's @@2@@ in @@0@@ and select @@3@@."
+    },
+    "3a86d60ed07b6b7d": {
+      "source": "使用工程設定的 @@0@@ 執行 **@@1@@／@@2@@**。",
+      "en": "Use the project's configured @@0@@ and select **@@1@@ / @@2@@**."
+    },
+    "87430e910686e654": {
+      "source": "在 @@0@@ 確認編譯、連結及 @@1@@ 檢查成功。",
+      "en": "Check @@0@@ for successful compilation, linking and @@1@@ checks."
     }
   }
 }

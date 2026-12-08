@@ -15,6 +15,7 @@ from urllib.parse import unquote, urlsplit
 from firmware_readme_model import units
 from firmware_readme_scfg import check_scfg_transport
 from firmware_boot_flows import check_readme_flow
+from firmware_doc_policy import check_firmware_build_copy
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[1] / "docs/i18n/firmware_readme_zh_tw.json"
 NAV = "[繁體中文](README.zh-TW.md) | [English](README.md)"
@@ -43,6 +44,7 @@ def diagram_edges(text):
 
 
 def check_text(text, label, nav=NAV):
+    check_firmware_build_copy(text, label)
     if re.search(r"\?{3,}|\ufffd|[\x00-\x08\x0b\x0c\x0e-\x1f]|\)\s+\?\s+\[", text):
         raise ValueError(label + ": damaged text or control character")
     if nav not in text.split("\n\n", 2)[1:2]:

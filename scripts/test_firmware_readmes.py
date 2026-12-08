@@ -10,9 +10,23 @@ import unittest
 from sync_firmware_readmes import NAV, check_local_links, check_text, digest, prepare, render_translation
 from firmware_readme_scfg import check_scfg_transport, scfg_paragraph
 from firmware_boot_flows import check_readme_flow, profiles, readme_entry
+from firmware_doc_policy import check_firmware_build_copy
 
 
 class ReadmeTests(unittest.TestCase):
+    def test_public_build_workflow_is_ide_only(self):
+        for text in ('powershell -File .\\build.ps1', '[Build](build.ps1)',
+                     '<summary>Optional command-line build</summary>',
+                     '- 下列命令列建置為選用入口。',
+                     'After generation, run Rebuild or the same build.ps1 entry.'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'command-line build'):
+                check_firmware_build_copy(text, 'fixture')
+        for text in ('Open `.mtpj` in CS+, then **Rebuild**.',
+                     'Pre-build runs `prepare_f24_app_irq.ps1 -AppProject "."` automatically.',
+                     '| `tools/device_build.ps1` | Image checks |',
+                     '.\\generate_test_bins.ps1'):
+            check_firmware_build_copy(text, 'fixture')
+
     def test_model_specific_flow_links(self):
         for row in profiles():
             for name in (row["boot"], row["app"], row["transfer"]):

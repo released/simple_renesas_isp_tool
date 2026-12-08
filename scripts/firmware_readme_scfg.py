@@ -25,11 +25,11 @@ def scfg_paragraph(project, language):
     if language == "en":
         return ("- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\n"
                 "- After editing, use **Generate Code**, then **Rebuild** in CS+.\n"
-                "- The command-line build below is optional.\n- " + route[0])
+                "- " + route[0])
     if language == "zh-TW":
         return ("- 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n"
                 "- 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n"
-                "- 下列命令列建置為選用入口。\n- " + route[1])
+                "- " + route[1])
     raise ValueError("Unsupported README language")
 
 

@@ -34,10 +34,12 @@ See the [confirmation and report guide](../../docs/UPDATE_VALIDATION_zh-TW.md).
 Use [Host App engineering](../../docs/SHARED_CONSOLE_BRIDGE_GUIDE_zh-TW.md#host-app-engineering)
 for the C-header metadata/IRQ editing steps and portable parser APIs.
 
-App start0x5000, capacity235KiB, last1KiB protected. Only after reference SC
-regeneration run scripts/prepare_f24_bridge_projects.ps1 -Kind app. Routine
-scripts/build_f24_bridge.ps1 -Kind app performs a clean build and artifact
-audit without reference-project preparation. CS+ pre/post-build run automatically.
+App start0x5000, capacity235KiB, last1KiB protected.
+
+- Open this App project's `.mtpj` in CS+ with CC-RL and select `DefaultBuild`.
+- Select **Build / Rebuild**, then check Output for compiler, linker and image checks.
+- Existing pre/post-build hooks run automatically.
+- After reference SC regeneration, reconcile the App source registrations and projections before rebuilding.
 
 Each app owns app_irq_handlers.h and app_image_config.h. Pre-build runs
 scripts/prepare_f24_app_irq.ps1 -AppProject "." to validate registered normal
@@ -47,9 +49,8 @@ app_image_config.h. Regenerating headers cannot relabel already linked code.
 Never edit generated outputs. App ISR pragmas have no vect=; all return RETI.
 Reserved/BRK vector keys, ordinary/static/unregistered handlers are rejected.
 
-Build an independent compatible app with:
-
-    scripts/build_f24_bridge.ps1 -Kind app -AppProject <app-folder>
+Build an independent compatible App by opening its own `.mtpj` in CS+,
+selecting `DefaultBuild`, then **Build / Rebuild**.
 
 The folder must contain exactly one MTPJ and retain this split-app startup,
 linker/RAM and BRIDGE_SPLIT_APP contract. When copying to another directory,

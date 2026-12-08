@@ -6,244 +6,244 @@
   },
   "projects": {
     "RL78_F24_UART_Transfer": {
-      "english_sha256": "09a9057e5d00915336ac98d7eb488687fe65097b2050004bfe023f127541efa6",
-      "chinese_sha256": "e20c0f58c5052456c135fac4d55e3604f8d9e729737dac5e44a695910407cfa3"
+      "english_sha256": "afc2541f4311cbdbb3b8c605e0d7ab3857cca1e73d67ed876ac0bc485c171382",
+      "chinese_sha256": "edcece0c4dfcf2795dbcd965a377c8a01ca24f0538a6b493a03986c2b225fc6a"
     },
     "RL78_F24_ISP_Boot_loader_UART": {
-      "english_sha256": "1890bbebd1f9e280c679b505a90cbc7bc939bc0b7f718e4948a756e23d001625",
-      "chinese_sha256": "6ed8c308f312c321ba03ac14949f2558cfb2a9941034ae8cefdf3f97b7827d3f"
+      "english_sha256": "c8117a98547266f4c97fab8034a0fd3d2f06224b842e1a11f6964c9d873cdcab",
+      "chinese_sha256": "a06017727788b7f64fac258b496060ca89f64a3123bbee8e95bfde1f792eabe5"
     },
     "RL78_F24_ISP_Boot_loader_UART_app": {
-      "english_sha256": "b45d2cc8c8e97c07f9b4da14e4ff500373c3eb19e0f76247ee7a9fee987b9b98",
-      "chinese_sha256": "f48a5562ee5ec087e2906b68453df57a6be0f1266a7557bbc9a2b5a55d901759"
+      "english_sha256": "50132f7d70e4ae99d6bcda2e22b9694235d93943f8ad00aa1fb734734c4ff3bf",
+      "chinese_sha256": "31bea6dc207e1739ec733381777c6928ee28056b3095a6167f9436ea6bda0204"
     },
     "RL78_F24_Xmodem_Transfer": {
-      "english_sha256": "fe6f587ceb7b2a908ae6de47ace6fb5ab4ecc55a6c144dd10118dd4c9738d294",
-      "chinese_sha256": "86885790fc8d5e36439b920759e203d7f4afe3f33f34d43112008e064ff14d07"
+      "english_sha256": "0fac29c951e14ba4677476d2b97814cc70b0d9bf72974dc13ff8de815d8ce7ba",
+      "chinese_sha256": "f700057281bacb0b9e78b425153d440aa38bb0ab9ab66410293bf96856dcef4b"
     },
     "RL78_F24_ISP_Boot_loader_Xmodem": {
-      "english_sha256": "fbfb99188b8b7aa3f03e166006b4c1118bd61141ea83d618263f5750dc7642a2",
-      "chinese_sha256": "84f6fdad6bdeeb7b61833ba1d576c80dc9ebfdbe7cfcc6dd54fac52831ee5345"
+      "english_sha256": "f985c60eae0c3dfefa9ee497e4822d162fd3d97fc2abf2819290b6a4ba8eb273",
+      "chinese_sha256": "60ae66ba460b80fea0c363aad3a046ef3011f175775d0db9f7849c7da8600f80"
     },
     "RL78_F24_ISP_Boot_loader_Xmodem_app": {
-      "english_sha256": "80c888b5d3e4253917684eaeb6b039bc16f7e0d47f4be0dd7d36606f7e1e40f5",
-      "chinese_sha256": "07aff97a1a4d48f50914403bc2f56b668d04dffff2956e88073d52058776327f"
+      "english_sha256": "418631b94ea9b6d67e10afba87fa6c85749cebae54cc3b3bab70484ae03b4808",
+      "chinese_sha256": "a8e591026dfe315701253a66048b883a2d3bc3b5c250eccf425f4b001f55269b"
     },
     "RL78_F13_CAN_Transfer": {
-      "english_sha256": "1e5e2753d42052d960c44e5330bc75fb710422f2f0a3fd6e15b3f455adc1d691",
-      "chinese_sha256": "6031514120de597c867a818d7ab37a522f3f33acfdaaa16e9a8a785f8d5df61d"
+      "english_sha256": "dad48e258ac38c2f328a46b77502102ce0428a66787a64df52e48679581f8b53",
+      "chinese_sha256": "50885e3c4689b619bdd57157059e8205ee471ce5a23535237b8b111e2ab8c82c"
     },
     "RL78_F13_Boot_loader_CAN": {
-      "english_sha256": "ddc07271614c3e690877bc2e4261da7c775100ae930beec2baa8e100837c8479",
-      "chinese_sha256": "b390d7b82de79a5f0ba10d0b27f97b9bc8f528834f52934f55fdbe517370f4f5"
+      "english_sha256": "0cbd837066a901ba84e6bf6f936d27e79fd7ca38ffba6843511b874b5f5027f4",
+      "chinese_sha256": "e1a30031c511b2e68f9a818816bbf1852d2a7d26f1fe2bc17a41ff1e744073cc"
     },
     "RL78_F13_Boot_loader_CAN_app": {
-      "english_sha256": "b5f049e09a3ea4a393012b1da47a3f1f4a5ea1b22c05600b9280da9ad41aa979",
-      "chinese_sha256": "98e9bbe6842c2aa59104508307866004cd8dc149e39c1531466c25e89b215ad3"
+      "english_sha256": "593ef1b77df029275ea57c6e58b8e7db8f676297ca9e0beb5da972d58d7e0a45",
+      "chinese_sha256": "1c805cce47299f7d91baa39081f44137c3cfb8810520384db99987d9b934068a"
     },
     "RL78_F13_I2C_Slave_Transfer": {
-      "english_sha256": "da69938c6bb027f78a0bc36ac0da947ec8648429709ea2ff409795c3f930a521",
-      "chinese_sha256": "6fc62ac3d0ae7e214cd66de0683225128d04dc3b09786fdbea8f002f0553949c"
+      "english_sha256": "db13b566c1d9199e675c18bd1c44c18c72c338e3fd6914f943a1ec5be3b4a4d1",
+      "chinese_sha256": "6327c8acc569df5cf52cb271833171dab604387d6d62368849fd5d81b4b9cde8"
     },
     "RL78_F13_ISP_Boot_loader_I2C": {
-      "english_sha256": "b5164bccc8d29033b7a590c6f74ae9b01ad7f1508c03b3506ffb3731a7054910",
-      "chinese_sha256": "d738876f22e22f77b9b19f9dfea6d14ea2dae719604f17a53fb079b9df35ba93"
+      "english_sha256": "510f48c61dce55062ee7c56c3860b49124a74880ee51c5759dc36b450326157c",
+      "chinese_sha256": "55d446f05ea25fc1325bdd3b6b7529a30afc0e22743b6e3c1261a96a9ecb485d"
     },
     "RL78_F13_ISP_Boot_loader_I2C_app": {
-      "english_sha256": "eaa2219ead64e1426dfeb3814a3e5799658f5d701a970c8804b8b0b9188ceea2",
-      "chinese_sha256": "3fcb5df925711b54f58ead2b2ef84e2d6f25c261cb7f19e340fd06e498bae072"
+      "english_sha256": "0e10dbd786aa18d3a05b3d27ca91eee42fd30c8ecfdf8ff14326339f0b5299a9",
+      "chinese_sha256": "4d8bb9c3a227490fd987fd296fdfd72b67dab809ef853d5a69c23647454cd6dd"
     },
     "RL78_F13_UART_Transfer": {
-      "english_sha256": "d3ee3ee1d25d618464ea915db2a446542e906e8a78db6528536c80de0da60636",
-      "chinese_sha256": "00275bf800b50e86debd9e793a0c9d4aee8a5dbe24b150d0612167e9f6953f18"
+      "english_sha256": "551241f1e8ed148ad43d0052b2dd551186d3adceeb968e5814499476bc885fb8",
+      "chinese_sha256": "edc9d21aef2aadac95801347f51e29d28444ff8f9b3e2f791d6df62553fd0e09"
     },
     "RL78_F13_ISP_Boot_loader_UART": {
-      "english_sha256": "8ba373a609e30a6d77aa0a2d3cc13c0f2a194257e13ba8cb9ad343d91ce2c391",
-      "chinese_sha256": "b011d96acd87b1ceeb5e228c42ed28cb47f519c1d766bbcf1c50d8c2ab88a84e"
+      "english_sha256": "f396c68a5820dbbbf297a42730a7cfb86c8db5558b19bdd05b3f6a38fb46ddca",
+      "chinese_sha256": "0a97ff9d7202d8b63cdb4cb82efc2dce34789007386e1fb32d0e8c74612452e3"
     },
     "RL78_F13_ISP_Boot_loader_UART_app": {
-      "english_sha256": "fc219b060bda53da1e02350d041996fd6f2ea9fb277c96e25e02dcfd9a25f9c8",
-      "chinese_sha256": "d45451b76209d883882d19d4acc6cea04ccffb67d3ed6900dd83f520b5ac14b7"
+      "english_sha256": "b048ef1e004d6c031729e68fa637db431dbd956d5bb2d96730d5db2e9897c432",
+      "chinese_sha256": "e62c31994cf6ad46580268c99e7bf085f68ba228040b10deb663fbb9613f212a"
     },
     "RL78_F13_Xmodem_Transfer": {
-      "english_sha256": "0061202f3ada4560fc8ff5200499776bcf4115c81be2fa578e83d08c1783a335",
-      "chinese_sha256": "eccbc62f2825f6eadb73ded99018a26ccfa1c86f0ebce710265e2120af16cce4"
+      "english_sha256": "08df4ccd58b8f478e2d285845e24fd344eaeaa10a80bae165ea6f642ccc96e63",
+      "chinese_sha256": "31c2d657da5e308c14af48ba22ccb19769d898970ed4610a9994bda03082411c"
     },
     "RL78_F13_ISP_Boot_loader_Xmodem": {
-      "english_sha256": "a46dd31e319314839e6e9938c7e4a150cecd25f8683edb4daf4edce24b25ce29",
-      "chinese_sha256": "95b893aa31596eba2e310088f8f000d72ea33dffa67116b190de475a57294f92"
+      "english_sha256": "e5b5383a4a55dece5a1b9434d6865b96ad4fd7689773af37f8ccc2d0930bdb22",
+      "chinese_sha256": "bd73beb4212434eb7e7173997570910f1d7928a3d7d91b6111e45a4328a61e25"
     },
     "RL78_F13_ISP_Boot_loader_Xmodem_app": {
-      "english_sha256": "ac0f4cd77693fa46060c93de6d44e76ed202b0e0c86c59f9d84d29536e468350",
-      "chinese_sha256": "8da85f6c9ae125f2ffb7a6f19678e8bcd2aedaf92281f9a55c76e0437b3cab5d"
+      "english_sha256": "d127d2a4b21637db54fccdb7f6359c57bc2978bc9a70ba20d8b6f767e5e15323",
+      "chinese_sha256": "f04e6ad6d82e9a2a7d59337aff53e82b900b02c7cc818fe83af9ed2b5523afef"
     },
     "RL78_F24_CAN_Transfer": {
-      "english_sha256": "5788bc1339dea27109be6c5b5650c27a02c46eda48b9f3cfcd7775a76da8c80f",
-      "chinese_sha256": "f98b1e26f0d6eff2ac49677b991818fd944640545c3f08367a8b8d2cdf209b0a"
+      "english_sha256": "7e7cc03912e41483f9fb8d05d839fdfd0a51ac6dab8ce171d8585e84d828a715",
+      "chinese_sha256": "9cb0d3e8692df125e9f9afefc1b70f79b5d8b53cd5b18b15aebc0cea1a32bcb5"
     },
     "RL78_F24_Boot_loader_CAN": {
-      "english_sha256": "745691f78f2d058e6e8f32bda987a74f1beccb995e2bb1efd40e9330ee341786",
-      "chinese_sha256": "6078178be994e991bcfe2be40675659d0cb6bac417fbbee61073ebca60be8aef"
+      "english_sha256": "62e34174b1acd400e51f148c789f586019ac485a95e12be878fc62d676f124cb",
+      "chinese_sha256": "7c4ff2c1ce2bbf14af5ffafbfcb821105933edc72af6cf64599e5d48e2df0af4"
     },
     "RL78_F24_Boot_loader_CAN_app": {
-      "english_sha256": "7b903d1d182857c1924fb3a5ca159645946f5e4dc74ee3710c84469824f662de",
-      "chinese_sha256": "d8867d6093bfac3437d2b36d90f69330ad45cb609f361d419b07e11782992f6b"
+      "english_sha256": "57d6b9429426822b17bce6fb46e6c0f28a5c16b26dc30451c35a9347a60299d5",
+      "chinese_sha256": "edb1d09f2df73d13142f460f0a6f9d8fbe5eb24879a34da722103341a7deab12"
     },
     "RL78_F24_CAN_FD_Transfer": {
-      "english_sha256": "ef3a8d0e43eb6f2878174b7b4324a93a128cf1cffba8e293b72f5d9f90d853fb",
-      "chinese_sha256": "e2a05b33de87ce3f0fe8012c4973b3d06df5cde69031c34f6b100ba4cbd9e6a5"
+      "english_sha256": "191ff26421a8482061302ea12f00c57562062a9876d6997100b0bc286c071fa3",
+      "chinese_sha256": "1b6eef8cdb5db2d25d319b03321cab34ddc78957e96c10e680345cb8e7054cc5"
     },
     "RL78_F24_Boot_loader_CAN_FD": {
-      "english_sha256": "1bf8c1f2d35d762f3ba3c4b3a6dc11f3c46643ae002bfd6fda399331b0d84637",
-      "chinese_sha256": "9a98a61ea04c375f8f5d17a160793cc1c47058807884472023d355ea0f25ea95"
+      "english_sha256": "fe257f682c5fa2cc4dc573235627eaf994add8f61954256163762593d99a8b22",
+      "chinese_sha256": "73db304bea7fdcfd3c671e0b51061487be7c3e6a9d1cb586b749323ce9e31fe8"
     },
     "RL78_F24_Boot_loader_CAN_FD_app": {
-      "english_sha256": "b07f670dabab8d082db9fdf7846155bcba49b63103d2694ed812e9e181f855c6",
-      "chinese_sha256": "e9582dac6e1689c89a1b680cc2871e6216ebe14ff260dc7abba04679fbbeeebf"
+      "english_sha256": "86fa2024ca75ba1b7e69c880dc7d05b802bdd278bd92f09b58a8072df3641bf0",
+      "chinese_sha256": "d965bdc6e199aef67e85ad9fdddd51e480756826af00aa3e48b028d076dc0e2a"
     },
     "RL78_F24_I2C_Slave_Transfer": {
-      "english_sha256": "deb9788461537c7c785d2b6c4fc99fcd474a51a032acd7ee24a17704e8f0f192",
-      "chinese_sha256": "601faceb7ded6f21fbb6f997633af5b8c9ab7955343271541c8d520091cd310f"
+      "english_sha256": "8476890304b1aa0cf301d5182c21083dd19a71c099a3e637a5455eba499960fc",
+      "chinese_sha256": "974c3aea3fa1a63987d64d66ba8ff4a7cfbee97f11ab2791e784fed0a9d1a9cc"
     },
     "RL78_F24_ISP_Boot_loader_I2C": {
-      "english_sha256": "e00c9c98e0f7938fb280fe242dfb647064ee94a1a4938b7d0afc1e1b9b2e9556",
-      "chinese_sha256": "3b069943df9afec6f1c3b773eaa490c5b297e632d71040bbad8f77d573c12556"
+      "english_sha256": "a2b42a5d349c6653c0549f99f45a9d7971f7ceb34733d81b552f6c753969f88c",
+      "chinese_sha256": "af10ebaac5ce5f53eb7a1a901fb86d5d3aee88508946aee36a8a8b3323c90d37"
     },
     "RL78_F24_ISP_Boot_loader_I2C_app": {
-      "english_sha256": "c37911dbaf4c8df4142e680df297603abbbd322688140bcee7035cb9f2acd1fe",
-      "chinese_sha256": "85404197d0f1ec79eb9b2f16cfca16f861b1d90e9923a61696cdae3e98c9fd5f"
+      "english_sha256": "bee01b8c478ac8d29c0114461aa2e54cb7167726e14927978be0bbc7bf3c7012",
+      "chinese_sha256": "318a6858ac337bb46a55ebf54852717f29592e920b3d6a7cabb411daded402c3"
     },
     "RL78_G16_I2C_Slave_Transfer": {
-      "english_sha256": "422762b0b54fd7f7e906f62c9633ae05e27ea57531efc6e7edd87735f10214df",
-      "chinese_sha256": "7fda00fad790de533d7e0faf9d06c79549fd7ef42a40f1f5e75df38fbedc907f"
+      "english_sha256": "25d065bd8d9e3b133d255fc3d42991d94f0bf61e140a9af45f1d3bf2b90a03e3",
+      "chinese_sha256": "34401f9c4268405743f4609d4f252739399c0abad22b3509dc387b77151ddf30"
     },
     "RL78_G16_ISP_Boot_loader_I2C": {
-      "english_sha256": "fda3a9df09f85a82cf0ad4e2b08c14ac6f94488d7cfe265a10bb4ba3cdd30d0b",
-      "chinese_sha256": "64248e5880a36a14be0634347a1ba7c841f16ee57a1b1f9fd039791b28fa74ec"
+      "english_sha256": "aff3e559a024e1a000ccf85e67ffe4ad124f744d0c1948fd31f82f31ae926705",
+      "chinese_sha256": "02702ec0f3b9e53b75334559fc28c50f9bf8f9f7fbda090659d07044947b0152"
     },
     "RL78_G16_ISP_Boot_loader_I2C_app": {
-      "english_sha256": "6e2e0151579f911f8bfad006cfcc805ddd79af89d1c17fc774979e33a9e6f757",
-      "chinese_sha256": "41d4df5f29e3761c0ae336743ea4d62c54feac74ba6e3503d79a4bb4d51db2c7"
+      "english_sha256": "36e2fd07ad326b2f83db41b30ccd98a4541d00da70c5d0b649a9226f40e93bd3",
+      "chinese_sha256": "d165901d2593572a7ae07c0a08432e8d62f757d1b6d65209580ce48a48e3a0d3"
     },
     "RL78_G16_UART_Transfer": {
-      "english_sha256": "a28be3f602af0d0ef6da99f904f701a373c7567dd541ba5cfd2f082d3af2b350",
-      "chinese_sha256": "af149c0435dc54d1b0c6cc8101e3db7b45bd4e869842dfc9c6a3bac14b5c9bc5"
+      "english_sha256": "808adbf909f4418200ee930437eb4a22c79eb78be4bd19485cc41a5187f7aa4e",
+      "chinese_sha256": "64f59f4e312aa2b1ddce7b4ddaa67628c8af7049330f7a068ae62a474824b927"
     },
     "RL78_G16_ISP_Boot_loader_UART": {
-      "english_sha256": "0baa4a2e6d31bc1e8cf1822a1892119e23dd983accf25d81ba54e0ee2439222c",
-      "chinese_sha256": "b028f7aa3cb18105f3460c29e9b1c093508ef1b19888af7585cb22605d392dd5"
+      "english_sha256": "1be4f0a583237df72ddb8f2155b0104332c5c8e7551f5d766a5704d98c55b9cd",
+      "chinese_sha256": "3e224455d492fe5b44293000ded69c13b8868c372e9b257d5c5b2cc68f1817e5"
     },
     "RL78_G16_ISP_Boot_loader_UART_app": {
-      "english_sha256": "2bca31de389f35f5bdd35ff907c2321e81bd3f01f19f853409bd0ae8495b1491",
-      "chinese_sha256": "4e7e86bfc6c3ff7a60d07b70bddeb0842adc8a6054fec00180c788a37cbb2ce7"
+      "english_sha256": "49a31e1fb4abdd2e9627375b88b39bbc61113f9575390dbfc85e9a4ae6bdf0a3",
+      "chinese_sha256": "071c3523e82e71cd6a8c788bc5fcf514f31e513cc979ed261961500b5746d5ac"
     },
     "RL78_G16_Xmodem_Transfer": {
-      "english_sha256": "d9a8f767aff399874865fbc47f6ed49dd52a1ba4f3bc50910004d214b5f42772",
-      "chinese_sha256": "1fd1edbcdf786659646e215fc659d6e2f7063d51abf465d59ff5b6bc49facd33"
+      "english_sha256": "d54b64edb782071518b8493cd5ea2b2754afae4ea49c026ce5fafb88852f0cbc",
+      "chinese_sha256": "9a0a2c91979a28b14993ae7f34b61d32a583a3fce2ebb79aa35a27e271156eb0"
     },
     "RL78_G16_ISP_Boot_loader_Xmodem": {
-      "english_sha256": "1ce91d5e9fc5496c4698da10689b1d5535409466ee9ec73f523aea8fc8217eb1",
-      "chinese_sha256": "9493ae5ff4150afb0777faeecfcb94ee0904ca76a1db72aabe6f1bd351d186f7"
+      "english_sha256": "8cfea16976c872f45e28d08d1905387aa4e3814c72f55866f84210a92dcdbad2",
+      "chinese_sha256": "c1c53623e9360f7648c5a99466179992c832c46d3fe5dc440291f22fff02053a"
     },
     "RL78_G16_ISP_Boot_loader_Xmodem_app": {
-      "english_sha256": "6a7f56f4b2c7fd7e19113a6c0aaa23bd41c31b2cf8be91db15b4d897ed843a62",
-      "chinese_sha256": "f20bf3864935d65f19e15f1f12584ade4cba9d577bd490e94db24e13cf3d5930"
+      "english_sha256": "ed65958e60e55248370aff482be21cfeb568096eda0c767935903ffd6626d983",
+      "chinese_sha256": "ed8ae01bb5f75f2f22d962823812004f4fd8df32f47c1864b1e0d00ae9215ca0"
     },
     "RL78_G22_I2C_Slave_Transfer": {
-      "english_sha256": "de8142c6ced21053d7497cf31ee24089e4487a0fe47db4af51161842d47acba3",
-      "chinese_sha256": "16ee501bd3913ee319d62d76fce705ed17af6abc1faacb6ef85e9ce80f6e5aae"
+      "english_sha256": "e09d733404b9bd0dad1b00d927722e56c82edda0f9c44cef281ee265712c1a12",
+      "chinese_sha256": "7eabc500357f985dbd7a547112392011b60917535c7625750415be877295d7b4"
     },
     "RL78_G22_ISP_Boot_loader_I2C": {
-      "english_sha256": "480427efec8b24daa8f650cdeaf29c286ca8e857b57248020370e57905565bd2",
-      "chinese_sha256": "da97f6f47756311dee1d4ef449d80b329c46526ad8273aa00cbb51eefbccb941"
+      "english_sha256": "04ef09ae47ea33a1915cd8a54ed948abe5b36843391ea789d16cd715117c9bc4",
+      "chinese_sha256": "128f447fbc2a9202f517bc6328f3b176a62c8ca1b30cc548fceb3fbd5ca764c3"
     },
     "RL78_G22_ISP_Boot_loader_I2C_app": {
-      "english_sha256": "5944a9583210e310a4c7e4d8ad9e65f7c7e497533f9065793fd1096167de6658",
-      "chinese_sha256": "4b9050b8c05ccf03d6031f0f4c67990764a2aa808217a10860827e4c645a86fa"
+      "english_sha256": "dca91816b3de773d51adf6072c36ddc7a36cf7ac8432abbd0bb0471d345549ff",
+      "chinese_sha256": "a53854ecf0fb17889d758d0b14fb6b3bfafeb63d623f61052f8e41027a962373"
     },
     "RL78_G22_UART_Transfer": {
-      "english_sha256": "3ca0fbf57b7c72c347a3dc942b5716342f9f91414f5370604cfd76c1106e92ee",
-      "chinese_sha256": "c6c4f363d4afadf5c83960ff603acf2e99bca953e92101410a270a62cd287e71"
+      "english_sha256": "c44c09d18c4b7d1f2eae36a9a769873b37880ce45991536271e9a3b1fcd25849",
+      "chinese_sha256": "f678845862297accbc207afa0817d2ee8000cd3a24e4f8b48e7c292703207b64"
     },
     "RL78_G22_ISP_Boot_loader_UART": {
-      "english_sha256": "a9b26abad10b32e1d852a87738a67f1608bbb12a9ca4ada42d9fd569a6f5a500",
-      "chinese_sha256": "347af4c393b11d1ed70df15ddeba65dfd8f8ab621e9bf35e6965394e51ad4fdf"
+      "english_sha256": "de8202fa6c752607133d5407cc38b63c4caf5c51111095187089999b5df14ebe",
+      "chinese_sha256": "b1768cfe9bdeb2da1543955771c8201ac58c2e077bd9bf35485dad9221815f1c"
     },
     "RL78_G22_ISP_Boot_loader_UART_app": {
-      "english_sha256": "7e36dfe7662351eb6a4c5f3fdb2f3a536020a24f6e8948b8a46a179c559ed308",
-      "chinese_sha256": "ca5e59b84e60d2d8b85d5f07bd545c59def6dd71f57ebd3940915725cbafab06"
+      "english_sha256": "14f9096c1e665a3c2aea055dadfc889e91887c48bf1b32563253e7f8d1c2e7fa",
+      "chinese_sha256": "f11d88f53cfcb13e8e1fe56891afad640981ed2925fbd786a1414791c44cb152"
     },
     "RL78_G22_Xmodem_Transfer": {
-      "english_sha256": "3a9686ac3d80e96211d2b68ed2bcfe01e5578213486aed798042afa7f9a484ef",
-      "chinese_sha256": "7affd1e9e1a859564a36338536c3492e62c9dd799af9851aa14fa512b3aac18a"
+      "english_sha256": "13d71ffb54b5b9a6ebbf26a49ecf2522c57b7d12afcf3a83e05d3a284629fb5b",
+      "chinese_sha256": "59a24ae65ec72008e8b0c43a5ad1c304ca7051cab2b6efbbf9273ebe8b2ae6bf"
     },
     "RL78_G22_ISP_Boot_loader_Xmodem": {
-      "english_sha256": "d5bb63926375609c730d211a35917393e0b7235fc171ddf9edcad67ce7ed0c62",
-      "chinese_sha256": "497ebda840ce506d1f74b7fa4ef3deb9cd40ffa762709632cd2cab5743f66253"
+      "english_sha256": "84a45398f0a762586324d06be44354dcefd6311fc36aad3e4531cccaf58cbebd",
+      "chinese_sha256": "c5277793740d283ea2d7a3a184cc0df4c95a19398cb39b76d088f7a968504b36"
     },
     "RL78_G22_ISP_Boot_loader_Xmodem_app": {
-      "english_sha256": "ee5389946c002aadcb8d4241f52ce8eeecd6aa1e998c2e033e6f38cbf8781f30",
-      "chinese_sha256": "44a84ad25f3b5082731990838adeaba8d3b72cf4669c30f263a3bc98d540ccaa"
+      "english_sha256": "d1954e8264f79353d13be27e37ac48c39f5320a6c138625650fc6d4d8bc0d47c",
+      "chinese_sha256": "3157552b83659cf26b52a5528995630e6f4c2eeed08b66730a3e15ccec93aa7f"
     },
     "Sample_Project_RH850_S1_CAN_Transfer": {
-      "english_sha256": "e717872ee1dc7b5a7df9d865b9ee7e966a719bda16d977d81660247da5fed4c3",
-      "chinese_sha256": "c7e8668ced9d4056f53251bdfa8036714a47e32894ad5dd83a1aee714fc553b2"
+      "english_sha256": "40266d2c7926ac08be4869e39dd110c73259fa0525ca5a04513224c0a3d51648",
+      "chinese_sha256": "aa5d5e76d2636f9e194f4f2cdeb3b360556424a25f8caa69244d6718426cbbe0"
     },
     "Sample_Project_RH850_S1_Boot_loader_CAN": {
-      "english_sha256": "4a5ac2791c4ced3c3492a9f6351f3879a6d50bca93975fb1ba5068127b69d67e",
-      "chinese_sha256": "a45b505cf65c7407c4773738a86741059209c56a2af5d6fc1ee677359e39c8e3"
+      "english_sha256": "5991be9db7b06a754d028ef7cb4ccd7616667a5d7388857ae2c3af650269b0e6",
+      "chinese_sha256": "22f2f7265f669292a23cc21a449289cf7f6a64d23ed054a33fb2a77a7231ecb1"
     },
     "Sample_Project_RH850_S1_Boot_loader_CAN_app": {
-      "english_sha256": "a29e60d97245f379b8289f29c14730ab890aed6634f9b17e439f115cfea7ca9d",
-      "chinese_sha256": "66dac1636297848b896375b17d51d0db2f9b27e8e53eeeed496b0e30f51d7276"
+      "english_sha256": "905a90204aa01c40c5932aca2544014d55f9a974f4619d42ac7146800fbfd955",
+      "chinese_sha256": "ff99e38e6196f8b109186eb87ffd821a58a409571745840f9563118d437c3b24"
     },
     "Sample_Project_RH850_S1_CAN_FD_Transfer": {
-      "english_sha256": "c2ccb9a21feaa6537be48cbfe5c70ed86a0f0583e99dfcb5411e0c4e04f0d096",
-      "chinese_sha256": "ff5c69e77eee27c084c80ebba6252d66bb396ac0ab9397ecb8fdf17eb092dfde"
+      "english_sha256": "78fc90ff95fa3daa051fa39e63f1e5c937dc8115b2b56aa6258f8c69d7c3c493",
+      "chinese_sha256": "630e7c2befaf269c3162340bc85861f726d633bf5015b08b9defcaac7c7f9c4a"
     },
     "Sample_Project_RH850_S1_Boot_loader_CAN_FD": {
-      "english_sha256": "7b8be28e06764d4d133ebb1a0cd6c83684c8467663f35a433a4b1b3299af9164",
-      "chinese_sha256": "76ea0d8e0f3e5d8fbe49a22e096314f6d197e1fa44a74050a197bedd33ccf272"
+      "english_sha256": "fcdf7494ba8887a06a35b33f065c5f05823b4a3d17d395da12902fb7a2f788bf",
+      "chinese_sha256": "d9a975df1e8f49c9f13022611dcbaac4717010da4884be846cce16c114570d20"
     },
     "Sample_Project_RH850_S1_Boot_loader_CAN_FD_app": {
-      "english_sha256": "044c931dd8dc3a983e42a9ee04a3fb1d9bc7940d61e1ac5389112e57b35f8f4b",
-      "chinese_sha256": "ab946a0e0c799e58b278c27a9b5718d82b999b26bd62ad1fa799d02c325b8741"
+      "english_sha256": "d5830f222f93ecd64569a5be3ecc8b3b791525f65bc33594d92bd860455def64",
+      "chinese_sha256": "d61e168dc39d74a8c2765caaf34f1acf5fe531a2c1b032e52b3bec037390ce66"
     },
     "Sample_Project_RH850_S1_I2C_Slave_Transfer": {
-      "english_sha256": "99679056128ec7e77921432848cb9d656ba02edeab1b6c54f921557ab340838b",
-      "chinese_sha256": "92e642b33b87bdae4f71da70f2802c8afdddff69a172b83a176feb04fb421f16"
+      "english_sha256": "3ed9096ec3d5272b3002b1ab6ecaca3be2dc967355166f472a2ceadf1f0b7400",
+      "chinese_sha256": "b1fe8542569d8b60809d0ed1bac2d8fed4911002bed1469a61d9912a377070e0"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_I2C": {
-      "english_sha256": "32491c3caf7969776e89d58f7c63c5974b294729f5b6fff60b2b53c620af7a5f",
-      "chinese_sha256": "afc49ae6e75cb843d7cb08f372effbdf997dd0f763ea09d236751ad91004e8ac"
+      "english_sha256": "353b09a15f7496866e1cb031f54077cd26e87dcd87e92664442b45123ec4bf3e",
+      "chinese_sha256": "eff92a08397c979c1cedb1ba2d1312f9f41af56dd462ef3e8d564de4ef95bd73"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app": {
-      "english_sha256": "9bc327722fcb08f7eb3e9d21683024832ce841b109e22bde4069bfaf77b31684",
-      "chinese_sha256": "ed8f1b4a8bf3336fac0a08b325ce6895a2cec5912dc227cf47f4a68e1a3f732a"
+      "english_sha256": "1cc2b0a697da5bcef2fa858b3192da8a1b81e91699b75e85ea0a8b0a4a03305e",
+      "chinese_sha256": "4d2b3863e45b17016840ca91144cf2673240c719a85ba9271e4cd1f40cb267bc"
     },
     "Sample_Project_RH850_S1_UART_Transfer": {
-      "english_sha256": "3a0e3ff81db8765abcc01f4350c4bd8f87113477130f2210e37b2e369fd634da",
-      "chinese_sha256": "74fa6b7de9fc574ad703fa55898827d6e0a9c885c375ee4b6f7a0ec4c1a6d8e2"
+      "english_sha256": "5c3b763a582bc172ce42561d46fcaebdce3464fb25ddf12abf0de5b662feeb1d",
+      "chinese_sha256": "4e5b89e7703a8b48f8a6386b143660b5d73143146d64aad315742dbcf58ea859"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_UART": {
-      "english_sha256": "6e6b16b2f1a475e8b1d451b3c0ee6c18cc324da6c3da94c980c9ea2d055f4c0c",
-      "chinese_sha256": "baadda1e03c7d2c6355f3d787ac1484b6bb96057ba330bcd3ca6433971e60228"
+      "english_sha256": "b847890026f9e83e010a25b9bf6cf1f1f8832f79fb361d80f6ebf14ddec1d926",
+      "chinese_sha256": "80243ebdb39589dd3a803e5385fce518b868840cf9f6a12ecc5039671a904283"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_UART_app": {
-      "english_sha256": "fd97c74171470db124d1b7cb97ad3bbfef8020adf8c8441e79a58df68ff9cc30",
-      "chinese_sha256": "ddf402e20312e66f7edfd1c955d96668071f72bad4c58412d5ed8576b004e803"
+      "english_sha256": "2d06f1cd3a72600b24abea23f859e6a6a388a4c3694e2da8a4635b0bd1ac709b",
+      "chinese_sha256": "c20d538efec1d24cae8f7628d47e0460936f2e46b1cdbeaae0d62374809c8afb"
     },
     "Sample_Project_RH850_S1_Xmodem_Transfer": {
-      "english_sha256": "a5d40294d6fffb27661577d0f0a6838d4a5d41b048578dbd5be7880e0a883762",
-      "chinese_sha256": "8e4b8f4741de3a2a9f7631bf1e1b68d2d43788c346ee1d6ef2d46a81c64fc9fa"
+      "english_sha256": "8c383c5c4c1f6fe1f1804f10caf5cac7c75a4f380b09e67f5b645928355ba738",
+      "chinese_sha256": "9bbda3428f19fcfdf173e8a51447a07cc8d24244d493b2253262a6f5d4a3934f"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem": {
-      "english_sha256": "2b999a604f1f9efe41a0a13a36f0fafa302f1665e8e57542a5ee300b613c16ab",
-      "chinese_sha256": "3ae89da10ea02d23df158bfa395a90c7758ce7fb9ba6014589730ea12b077209"
+      "english_sha256": "b6fd7f61f7355279be8f0606de5dcb4def498ea4f1f391d5c9ae33874a8cef19",
+      "chinese_sha256": "11a130239b4b4c28ee26e0357ceae182aa132a6a1d85894feb1056e378dc4374"
     },
     "Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem_app": {
-      "english_sha256": "5955b910a7b4187c5e0f7dc9449aeb87dd6590092ea42f7c1640716f21ac375a",
-      "chinese_sha256": "f78e8f6b155f6c0de362eb548da092bf55566b15d3463d14f0cbe0b02bb5f7bc"
+      "english_sha256": "208ded096e05983c275e001c1f4a2bdf9ab3009aa93dc22d0089df7370449f64",
+      "chinese_sha256": "42b5e3e38b4c7dd5ccb4689813b02ada3ac3f94c79993cddf1ecf1576592f90d"
     },
     "Sample_Project_RA6M3_I2C_Slave_Transfer": {
       "languages": {
@@ -339,7 +339,7 @@
     "The existing runtime retains ISR, queue, mailbox, protocol and vector handling.\nConfiguration steps are in the\n[SC workflow](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#serial-scfg-workflow).": "既有 runtime 保留 ISR、queue、mailbox、protocol 與 vector 處理。設定步驟見 [SC workflow](https://released.github.io/slide_boot_loader_for_RL78/serial-device.html#serial-scfg-workflow)。",
     "## Build and files": "## 建置與檔案",
     "Open `RL78_F24_UART_Transfer.mtpj` in CS+ with the installed CC-RL toolchain, then select **Build / Rebuild**.": "以 CS+ 與已安裝的 CC-RL toolchain 開啟 `RL78_F24_UART_Transfer.mtpj`，執行 **Build／Rebuild**。",
-    "The project hooks generate and check the selected image. The optional command-line wrapper is [`build.ps1`](build.ps1).": "專案鉤子會產生並檢查所選映像。[`build.ps1`](build.ps1) 是選用的命令列入口。",
+    "The existing CS+ project hooks generate and check the selected image automatically.": "CS+ 既有工程 hooks 會自動產生並檢查所選映像。",
     "| File under DefaultBuild | Use |\n| --- | --- |\n| `RL78_F24_UART_Transfer.hex` | Programmer installation of this standalone reset-based diagnostic image |": "| DefaultBuild 內的檔案 | 用途 |\n| --- | --- |\n| `RL78_F24_UART_Transfer.hex` | 以燒錄器安裝、由自己的 reset 入口啟動的獨立診斷映像 |",
     "This is neither an App update BIN nor a Boot-only HEX. It reports device/protocol identity, not installed Boot/App metadata.": "此檔不是 App 更新 BIN，也不是 Boot-only HEX。它回報 Device／protocol identity，不回報已安裝的 Boot／App metadata。",
     "## Tool operation and protocol": "## Tool 操作與協定",
@@ -416,7 +416,7 @@
     "For a comparison capture:": "比對擷取流程：",
     "1. Flash this project with CS+/E2 Lite, leave debug mode, and disconnect the\n   programmer as required by the board setup.\n2. Capture the F13 UART0 output to a text file.\n3. In FirmwareUpgradeTool, select `Custom Transfer`, enable\n   `Detailed trace (slower)`, select `Start Log`, then run discovery and the\n   transfer test.\n4. Compare each PC `TRACE CAN TX id=0x710` line with the target\n   `TRACE CT RX id=0x710` line, and each target `TRACE CT TX id=0x711` line\n   with the PC `TRACE CAN RX id=0x711` line. The ID, DLC, all eight data bytes,\n   sequence, command, and CRC result must match. Timestamps are local to each\n   endpoint and are not comparison keys.": "1. 使用 CS+／E2 Lite 安裝此專案，離開 debug，並依板級設定拔除燒錄器。\n2. 將 F13 UART0 輸出擷取至文字檔。\n3. 在 FirmwareUpgradeTool 選擇 `Custom Transfer`、啟用 `Detailed trace (slower)`、選擇 `Start Log`，再執行 discovery 與 transfer test。\n4. 逐筆比對 PC `TRACE CAN TX id=0x710` 與目標 `TRACE CT RX id=0x710`，以及目標 `TRACE CT TX id=0x711` 與 PC `TRACE CAN RX id=0x711`。ID、DLC、完整八個 data bytes、sequence、command 與 CRC 結果須一致。兩端 timestamp 各自計時，不作為比對鍵。",
     "Set `CAN_TRANSFER_UART_TRACE_ENABLE` to `0` and rebuild for throughput, queue,\nor timing stress measurements. Blocking text output at 115200 baud changes the\ntarget's main-loop timing and therefore must not be present in a performance\nmeasurement.": "量測 throughput、queue 或 timing stress 時，將 `CAN_TRANSFER_UART_TRACE_ENABLE` 設為 `0` 後重建。115200 baud 的阻塞文字輸出會改變目標主迴圈時序，因此不能放在效能量測路徑中。",
-    "This project includes its own source files, configuration headers and build tools.\nA sibling Boot, App or Transfer checkout is not required to compile it.\nKeep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.\nBuild with CS+ Rebuild, or run the local PowerShell entry:": "此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：",
+    "- This project includes its own source files, configuration headers and build tools.\n- A sibling Boot, App or Transfer checkout is not required to compile it.\n- Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.\n- Open the project in CS+, select `DefaultBuild`, then **Build / Rebuild**. Existing project hooks run automatically.": "- 此專案包含自己的來源碼、設定 header 與建置工具。\n- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。\n- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。\n- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。",
     "| Location | Responsibility |\n| --- | --- |\n| `custom_func.c` | Project initialization in `hardware_init()` and recurring work in `loop()`; runtime orchestration stays here |\n| `hal/can` | CAN service, controller driver and CAN adapter, when used by this project |\n| `hal/device` | Device, clock, peripheral and CPU handoff APIs |\n| `hal/image` | Metadata parser/profile, image validation and software CRC |\n| `hal/flash` | Flash access/geometry APIs, when required by the selected image |\n| `hal/isp` | Update/Transfer protocol and transport processing APIs |\n| Root configuration headers | Local MCU/Flash, handoff and communication contract |\n| `tools` and root PowerShell helpers | Local metadata/IRQ generation and linked-image checks |\n| `src` | Code Generator or Smart Configurator peripheral sources |": "| 位置 | 責任 |\n| --- | --- |\n| `custom_func.c` | `hardware_init()` 初始化、`loop()` 週期工作與 runtime orchestration |\n| `hal/can` | 此專案使用的 CAN service、controller driver 與 adapter |\n| `hal/device` | Device、clock、peripheral 與 CPU handoff APIs |\n| `hal/image` | Metadata parser／profile、映像驗證與軟體 CRC |\n| `hal/flash` | 所選映像需要的 Flash 存取與 geometry APIs |\n| `hal/isp` | Update／Transfer protocol 與 transport APIs |\n| 根目錄設定 header | 本地 MCU／Flash、handoff 與通訊契約 |\n| `tools` 與根目錄 PowerShell helpers | 本地 metadata／IRQ 產生與已連結映像檢查 |\n| `src` | Code Generator 或 Smart Configurator 周邊原始碼 |",
     "## UART0 local reset": "## UART0 本機 reset",
     "- Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.\n- Sending `z` or `Z` requests a normal MCU reset from the foreground loop.\n- App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.": "- 診斷 UART0 使用 115200、8-N-1。Terminal TX 接 Device UART0 RX，兩端共地。\n- 傳送 `z` 或 `Z`，由前景迴圈要求一般 MCU reset。\n- App 重啟沿用既有 Boot／App 驗證流程。Tool Enter Boot 仍為獨立的更新模式操作。",
@@ -509,8 +509,7 @@
     "Vector values are physical byte addresses, not channel numbers. UART0 carries text only. Cross UART TX/RX, or connect matching SCL/SDA with voltage-compatible pull-ups; share ground and verify logic levels.": "- Vector 值為實體 byte 位址，不是 channel 編號。UART0 只傳送文字。\n- UART 的 TX／RX 交叉連接，SCL／SDA 同名相接並使用相容電壓的上拉。須共地並確認邏輯電位。",
     "Boot is 0x0000..0x1FFF (8 KiB), with at least 512 bytes spare. App vectors are 0x2000..0x20FF, metadata is 0x2100..0x21FF (256 bytes), and App code starts at 0x2200.\nMaximum complete App BIN is 119 KiB; 0x1FC00..0x1FFFF is protected. Size includes vectors, metadata, padding and the four-byte CRC32.\nBoot owns physical vectors: AA selects Boot handlers; 55 forwards through the App table. Normal handlers use RETI; BRK retains RETB.": "- Boot 區域為 0x0000..0x1FFF，共 8 KiB，至少保留 512 bytes 餘裕。\n- App 向量位於 0x2000..0x20FF。Metadata 位於 0x2100..0x21FF，共 256 bytes。App code 從 0x2200 開始。\n- 完整 App BIN 上限為 119 KiB。0x1FC00..0x1FFFF 為保護區。映像大小包含向量、metadata、padding 與四個 bytes 的 CRC32。\n- Boot 持有實體向量。AA 選擇 Boot handler，55 透過 App table 轉送。一般 handler 使用 RETI，BRK 保留 RETB。",
     "- `image_metadata_config.h`: neutral MCU/Flash/format/Boot identity.\n- `isp_transport_config.h`: selected ISP bus/protocol settings; metadata readers use the same values.\n- `boot_app_handoff.h`: reserved RAM and AA/55 owner.\n- `hal/isp/`: protocol/update engine and board transport/Flash adapters.\n- `image_metadata.c/.h`, `image_metadata_profile.c`: independent parser and expected profile.": "- `image_metadata_config.h`：中立的 MCU／Flash／format／Boot identity。\n- `isp_transport_config.h`：選用的 ISP bus／protocol 設定，metadata reader 使用相同值。\n- `boot_app_handoff.h`：保留 RAM 與 AA／55 owner。\n- `hal/isp/`：protocol／update engine 與 board transport／Flash adapters。\n- `image_metadata.c/.h`、`image_metadata_profile.c`：獨立 parser 與 expected profile。",
-    "Run in this project root using installed CS+/CC-RL and Windows PowerShell:": "可直接使用已安裝的 CS+／CC-RL 建置。以下為在工程根目錄透過 Windows PowerShell 執行的替代入口：",
-    "Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.": "- 不同 CS+ 安裝路徑可使用 `-Compiler <CubeSuite+.exe>`。韌體編寫與建置不需要 Python 或 JSON editor。\n- 產生的 INC／identity 檔案為輸出，不作為設定輸入。App／Transfer wrapper 只建置各自工程。",
+    "- Generated INC/identity files are outputs, not inputs.\n- Each App or Transfer project builds independently in CS+.": "- 產生的 INC／identity 檔案為輸出，不作為設定輸入。\n- App 與 Transfer 各自在 CS+ 獨立建置。",
     "| File under DefaultBuild | Use |\n| --- | --- |\n| `RL78_F13_I2C_Slave_Transfer.hex` | Programmer installation of this standalone reset-based diagnostic image |": "| DefaultBuild 內的檔案 | 用途 |\n| --- | --- |\n| `RL78_F13_I2C_Slave_Transfer.hex` | 以燒錄器安裝、由自己的 reset 入口啟動的獨立診斷映像 |",
     "Install the standalone HEX with a programmer. Select **I2C > Custom Transfer**, then **Discover Test Target > Transfer Test**. A BIN is not required. Flash update commands and ENTER are rejected; INFO capability 0x10 identifies this role.": "先以燒錄器安裝 standalone HEX，再選 **I2C > Custom Transfer**，執行 **Discover Test Target > Transfer Test**。不需要 BIN。Flash update commands 與 ENTER 會被拒絕，INFO capability 0x10 用來識別此角色。",
     "I2C sends one STOP-delimited request (maximum 110 bytes), then polls a fixed 111-byte read window: status 00=busy or A5=ready, followed by the framed reply and FF padding. Main-loop processing performs Flash work; the IICA ISR only moves mailbox bytes. ENTER/END reset waits for the complete ready read, final NACK and STOP.": "- I2C 每次傳送一個以 STOP 結束的 request，最大 110 bytes，再輪詢固定 111-byte read window。\n- Status 00 代表 busy，A5 代表 ready，後接 framed reply 與 FF padding。\n- Main loop 執行 Flash 工作，IICA ISR 只搬移 mailbox bytes。ENTER／END reset 等待完整 ready read、最後 NACK 與 STOP 後才執行。",
@@ -564,7 +563,6 @@
     "The main loop captures/clears Classical CAN flags and updates GET_STATS\nwarning/passive/bus-off counters and last flags. UART summaries are throttled\nto once per 250 ms. Repeated flags can coalesce; counters describe captured\nobservations, not every physical error. See [Custom Transfer diagnostics](https://released.github.io/slide_simple_renesas_isp_tool/#transfer-diagnostics).": "- Main loop 擷取並清除 Classical CAN flags，更新 GET_STATS 的 warning／passive／bus-off counters 與 last flags。\n- UART 摘要最多每 250 ms 一次。重複 flags 可能合併，counter 代表擷取到的觀察，不保證涵蓋每次實體錯誤。\n- 詳見 [Custom Transfer 診斷](https://released.github.io/slide_simple_renesas_isp_tool/#transfer-diagnostics)。",
     "1. Build/install `DefaultBuild/RL78_F24_CAN_Transfer.hex` with the programmer.\n2. Capture device UART0 at 115200 baud.\n3. Probe Host in Tool, select Custom Transfer, enable `Detailed trace (slower)`\n   and `Start Log`, then discover and run Transfer Test.\n4. Match PC TX to device RX and device TX to PC RX: ID, DLC, all eight bytes,\n   sequence, command and CRC. Timestamps belong to different clocks.": "1. 建置並以燒錄器安裝 `DefaultBuild/RL78_F24_CAN_Transfer.hex`。\n2. 以 115200 baud 擷取 Device UART0。\n3. Tool 執行 Probe Host，選 Custom Transfer，啟用 `Detailed trace (slower)` 與 `Start Log`，再 discovery 與 Transfer Test。\n4. 比較 PC TX 對 Device RX、Device TX 對 PC RX：ID、DLC、全部八 bytes、sequence、command 與 CRC。Timestamp 分屬不同時鐘。",
     "Verified Tool/UART captures are in the [F24 device Transfer example](https://released.github.io/slide_simple_renesas_isp_tool/#f24-custom-transfer-example).\nFor throughput/queue/timing measurements, set the trace define to `0U` and\nclean rebuild. Error capture/GET_STATS remain active; blocking UART text\notherwise changes main-loop timing.": "- 已驗證的 Tool／UART 擷取見 [F24 Device Transfer 範例](https://released.github.io/slide_simple_renesas_isp_tool/#f24-custom-transfer-example)。\n- 量測 throughput／queue／timing 時，將 trace define 設為 `0U` 並 clean rebuild。Error capture／GET_STATS 仍保留，blocking UART 文字則會改變 main-loop timing。",
-    "Run from this Transfer directory with Windows PowerShell 5.1 and CS+/CC-RL:": "可直接使用 CS+／CC-RL 建置。以下為在此 Transfer 目錄透過 Windows PowerShell 5.1 執行的替代入口：",
     "The helper prepares the project, invokes a clean build, checks the CS+ summary\nand packages the HEX. No Python or SRecord installation is required.": "Helper 準備工程、呼叫 clean build、檢查 CS+ summary 並封裝 HEX，不需要安裝 Python 或 SRecord。",
     "| File | Purpose |\n| --- | --- |\n| `DefaultBuild/RL78_F24_CAN_Transfer.hex` | Standalone programmer image; retained for Git distribution |\n| `DefaultBuild/RL78_F24_CAN_Transfer.mot` / `.map` | Local compiler/section-check inputs; regenerated by build |": "| 檔案 | 用途 |\n| --- | --- |\n| `DefaultBuild/RL78_F24_CAN_Transfer.hex` | Standalone 燒錄映像，Git 發布保留此檔 |\n| `DefaultBuild/RL78_F24_CAN_Transfer.mot`／`.map` | 本地 compiler／section 檢查輸入，建置時重新產生 |",
     "Local `tmp/` outputs are excluded. [Publication](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)\narchives other DefaultBuild files without deleting the recovery copies.": "本地 `tmp/` outputs 不納入發布。[發布流程](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)封存其他 DefaultBuild 檔案，不刪除復原副本。",
@@ -593,7 +591,6 @@
     "Invalid images, SW1 and App ENTER retain Boot. Clock failure blocks\nprogression; CAN initialization failure in recovery prevents programming.\nENTER from a valid App enables 30-second inactivity before accepted START.\nAccepted request traffic refreshes the timer; expiry revalidates App before\nreturning. Invalid-App recovery and entry only through SW1 do not enable it.": "- 無效映像、SW1 與 App ENTER 都會保留 Boot。Clock failure 阻止後續執行，recovery 期間 CAN 初始化失敗則禁止 programming。\n- 從有效 App ENTER 後，accepted START 前有 30 秒 inactivity window。接受的 request traffic 會刷新 timer，到期後重新驗證 App 再返回。\n- Invalid-App recovery 或僅由 SW1 進入 Boot 時，不啟用此 timer。",
     "After accepted START, timeout, ABORT or fatal update errors retain Boot.\nSuccessful END validates metadata/CRC, records update provenance and resets.\nReset repeats installed-image checks before handoff. The\n[device Boot flow](https://released.github.io/slide_boot_loader_for_RL78/#f24-can-device)\ncontains the full gate/timeout details.": "- Accepted START 後，timeout、ABORT 或 fatal update error 都會留在 Boot。\n- 成功 END 會驗證 metadata／CRC、記錄更新 provenance 並 reset。Reset 後重做 installed-image 檢查，再 handoff。\n- 完整 gate／timeout 說明見 [Device Boot 流程](https://released.github.io/slide_boot_loader_for_RL78/#f24-can-device)。",
     "CAN v5 stages all 256 metadata bytes in RAM: RESET `0x0A`, ordered METADATA\n`0x08` chunks and SEAL `0x09` before START. Data uses 64-byte blocks: BEGIN\n`0x0B`, raw frames on `0x720..0x727`, COMMIT `0x0C` and one ACK.\nCRC/sequence checks precede writes; replaying the last committed block does\nnot rewrite Flash. See the [CAN update walkthrough](https://released.github.io/slide_simple_renesas_isp_tool/#can-update-walkthrough).": "- CAN v5 在 RAM 暫存全部 256 metadata bytes：先 RESET `0x0A`、依序 METADATA `0x08` chunks，再 SEAL `0x09`，完成後才 START。\n- Data 使用 64-byte blocks：BEGIN `0x0B`、`0x720..0x727` 上的 raw frames、COMMIT `0x0C`，每個 block 一次 ACK。\n- CRC／sequence 檢查先於寫入，重送最後 committed block 不會再次寫 Flash。詳見 [CAN 更新流程](https://released.github.io/slide_simple_renesas_isp_tool/#can-update-walkthrough)。",
-    "Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.\nRun from this Boot directory:": "可直接使用 CS+／CC-RL 建置，不需要 Python 或 SRecord。以下為使用 Windows PowerShell 5.1／.NET，在此 Boot 目錄執行的替代入口：",
     "- The helper builds the selected project, checks the CS+ summary and packages outputs. CS+ pre/post-build hooks run `tools/prepare_projects.ps1` and `tools/package_images.ps1`.\n- After SC regeneration, reconcile the selected project before building. Normal App work uses **Rebuild** in the App project to preserve Boot.": "- Helper 建置所選工程、檢查 CS+ summary 並封裝產物。CS+ pre／post-build hooks 執行 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。\n- SC 重新產生後，在建置前調整所選工程的 projection。一般 App 工作在 App 工程使用 **Rebuild**，保留 Boot。",
     "| File | Purpose |\n| --- | --- |\n| `DefaultBuild/boot0000_1FFF.hex` | Programmer-installed Boot-only image |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN.mot` / `.map` | Local compiler/section/RFD checks and combined-image input |\n| App root `boot_app.hex` | Initial combined Boot/App installation |\n| App `DefaultBuild/RL78_F24_Boot_loader_CAN_app_update.bin` | Tool CAN App update |": "| 檔案 | 用途 |\n| --- | --- |\n| `DefaultBuild/boot0000_1FFF.hex` | 以燒錄器安裝的 Boot-only 映像 |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN.mot`／`.map` | 本地 compiler／section／RFD 檢查及合併映像輸入 |\n| App 根目錄 `boot_app.hex` | 初次合併 Boot／App 安裝 |\n| App `DefaultBuild/RL78_F24_Boot_loader_CAN_app_update.bin` | Tool CAN App 更新 |",
     "Git distribution retains only the Boot HEX in DefaultBuild; `tmp/` logs/tests\nremain local. [Publication](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)\narchives other outputs. Rebuild after pruning before artifact tests or\ncombined-image regeneration.": "Git 發布時 DefaultBuild 只保留 Boot HEX，`tmp/` logs／tests 留在本地。[發布流程](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)封存其他產物。整理產物後，須重新建置才能執行 artifact tests 或重新產生合併映像。",
@@ -618,8 +615,7 @@
     "For analyzer discovery send standard `0x700`, DLC 2, `07 00`; App replies\non `0x701`, DLC 8, INFO page 0 with application state. ENTER `0x06`, DLC 1,\nis acknowledged before recording the request at `0xFF71C` and resetting.\nBoot consumes it and starts the valid-App inactivity window.\nTool operation is `Discover Target` -> `Enter Boot` -> `Start Device Update`;\ndiscovery already reporting Boot skips ENTER. The [operation guide](https://released.github.io/slide_simple_renesas_isp_tool/#mcu-can-device)\ncovers the 30-second pre-START timeout and re-discovery.": "- Analyzer discovery 使用 standard `0x700`、DLC 2、`07 00`。App 在 `0x701`、DLC 8 回覆 INFO page 0 與 application state。\n- ENTER `0x06`、DLC 1 在 ACK 後，才於 `0xFF71C` 記錄 request 並 reset。Boot 消費該 request，啟動有效 App 的 inactivity window。\n- Tool 操作為 `Discover Target` → `Enter Boot` → `Start Device Update`。Discovery 已回報 Boot 時省略 ENTER。\n- [操作指南](https://released.github.io/slide_simple_renesas_isp_tool/#mcu-can-device)說明 START 前的 30 秒 timeout 與重新 discovery。",
     "Local `can_boot_config.h` owns IDs/rate declarations and must remain compatible with the paired Boot. `hal/device/f24_device_config.h` owns timing overrides. For a different bitrate, update matching Boot/App configuration and follow the [250K/500K/1M steps](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate). Host Link baud and diagnostic UART baud are independent.": "本地 `can_boot_config.h` 定義 IDs／rate declarations，並與配對 Boot 保持相容。`hal/device/f24_device_config.h` 負責 timing overrides。不同 bitrate 須同步 Boot／App 設定，依 [250K／500K／1M 步驟](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate)處理。Host Link baud 與診斷 UART baud 各自獨立。",
     "`APP_IMAGE_VERSION_CONTROL` defaults to `0U`. An installed valid App with `1U`\nallows ordinary same/newer App semantic versions. Boot/App releases are\nindependent; minimum Boot and IRQ/layout contracts establish compatibility.\nSee [version policy and maintenance](https://released.github.io/slide_simple_renesas_isp_tool/#force-old-version).\nCRC and version ordering are not cryptographic authentication.": "- `APP_IMAGE_VERSION_CONTROL` 預設為 `0U`。已安裝的有效 App 若設定 `1U`，一般更新只允許同版／新版 App semantic version。\n- Boot／App 發布各自獨立，minimum Boot 與 IRQ／layout 契約決定相容性。\n- 見[版本政策與維護](https://released.github.io/slide_simple_renesas_isp_tool/#force-old-version)。CRC 與版本排序不提供密碼學認證。",
-    "Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.\nFrom this App directory:": "可直接使用 CS+／CC-RL 建置，不需要 Python 或 SRecord。以下為使用 Windows PowerShell 5.1／.NET，在此 App 目錄執行的替代入口：",
-    "- For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently; optional `build.ps1` builds the selected project only.\n- An App-only release does not rebuild Boot. MTPJ pre/post-build hooks run local `tools/prepare_projects.ps1` and `tools/package_images.ps1`.": "- 初次合併安裝先建置 Boot，再建置 App。Transfer、Boot 與 App 各自獨立建置，選用 `build.ps1` 只建置所選工程。\n- App-only 發布不重建 Boot。MTPJ pre／post-build hooks 執行本地 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。",
+    "- For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently.\n- An App-only release does not rebuild Boot. MTPJ pre/post-build hooks run local `tools/prepare_projects.ps1` and `tools/package_images.ps1`.": "- 初次合併安裝先建置 Boot，再建置 App。Transfer、Boot 與 App 各自獨立建置。\n- App-only 發布不重建 Boot。MTPJ pre／post-build hooks 執行本地 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。",
     "Packaging validates linked S-record/map, metadata and ISR targets, derives\nthe aligned image length, patches metadata size and appends CRC32.\nNo manual image-size define is needed. Clean rebuild after source/header\nchanges instead of repackaging stale outputs.": "- 封裝驗證 linked S-record／map、metadata 與 ISR targets，推導對齊後的映像長度、寫入 metadata size 並附加 CRC32。\n- 不需要手動定義 image size。Source／header 變更後應 clean rebuild，不直接重新封裝過時產物。",
     "| File | Purpose |\n| --- | --- |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_app_update.bin` | Tool CAN App update |\n| `DefaultBuild/flash_app_variable_CRC.hex` | Packaged App-only programmer image |\n| `DefaultBuild/flash2000_3FBFF.hex` | Same App HEX named for the allowed partition; populated length remains variable |\n| `DefaultBuild/app_build_report.html` | Offline actual BIN metadata, byte addresses, CRC/SHA-256 and vector table |\n| Root `boot_app.hex` / `boot_app.bin` | Combined initial installation, generated when validated Boot MOT/map are available |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_app.mot` / `.map` | Raw compiler/debug/packaging inputs; not Tool update images |": "| 檔案 | 用途 |\n| --- | --- |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_app_update.bin` | Tool CAN App 更新 |\n| `DefaultBuild/flash_app_variable_CRC.hex` | 封裝的 App-only 燒錄映像 |\n| `DefaultBuild/flash2000_3FBFF.hex` | 依允許 partition 命名的相同 App HEX，實際 populated length 仍可變 |\n| `DefaultBuild/app_build_report.html` | 離線實際 BIN metadata、byte 位址、CRC／SHA-256 與 vector table |\n| 根目錄 `boot_app.hex`／`boot_app.bin` | 初次合併安裝，validated Boot MOT／map 可用時產生 |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_app.mot`／`.map` | 原始 compiler／debug／packaging 輸入，不是 Tool 更新映像 |",
     "The packager excludes device-file physical/debug records from raw MOT.\nUse packaged HEX or combined HEX for programmer installation, and update BIN\nfor Tool. Git distribution retains only the update BIN in DefaultBuild;\nrebuild to recreate reports/HEX/compiler outputs. Root combined images remain.\nSee [publication and recovery](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)\nand the [browser build summary](https://released.github.io/slide_boot_loader_for_RL78/#device-app-build-report).": "- Packager 從 raw MOT 排除 device-file physical／debug records。燒錄器安裝使用 packaged HEX 或 combined HEX，Tool 使用 update BIN。\n- Git 發布時 DefaultBuild 只保留 update BIN。Reports／HEX／compiler outputs 可由重建產生，根目錄 combined images 保留。\n- 見[發布與復原](https://github.com/released/simple_renesas_isp_tool/blob/main/docs/GITHUB_PUBLISH_zh-TW.md)及[瀏覽器建置摘要](https://released.github.io/slide_boot_loader_for_RL78/#device-app-build-report)。",
@@ -666,7 +662,7 @@
     "## Editing and build": "## 編輯與建置",
     "Edit `app_image_config.h` for release identity/version policy and `app_irq_handlers.h` for App-local ISR mappings.\nUse global,no-vect interrupt handlers; Boot and App are separately linked images.\nGenerated `ftable.inc`,`app_identity.h`,`app_irq_table.inc` and ASM are not manual inputs.\nEngineering contracts are local configuration headers.": "- `app_image_config.h` 設定 release identity／version policy，`app_irq_handlers.h` 設定 App 本地 ISR mappings。\n- 使用 global、no-vect interrupt handlers，Boot／App 為分別 linked 的映像。\n- 產生的 `ftable.inc`、`app_identity.h`、`app_irq_table.inc` 與 ASM 不是手動設定輸入，工程契約位於本地 configuration headers。",
     "The App builds using its own source tree and PowerShell helpers.": "App 使用自己的 source tree 與 PowerShell 建置工具。",
-    "From this App directory (optional command-line entry):": "從此 App 目錄執行選用的命令列入口：",
+    "Open this App project in CS+ with CC-RL, select `DefaultBuild`, then **Build / Rebuild**.": "在 CS+ 以 CC-RL 開啟此 App 工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。",
     "Use CS+ CC-RL with Windows PowerShell5.1/.NET.\nPre-build generates metadata/vectors; post-build validates actual linked bytes and emits the packaged image/report.\nApp code starts0x2200,table0x2000,metadata0x2100..0x21FF.\nCapacity is0x3DC00; final1KiB is protected.": "- CS+ CC-RL 建置使用既有 Windows PowerShell 5.1／.NET hooks。Pre-build 產生 metadata／vectors，post-build 驗證實際 linked bytes 並輸出 packaged image／report。\n- App code 從 0x2200 開始，table 位於 0x2000，metadata 為 0x2100..0x21FF。容量為 0x3DC00，最後 1 KiB 保留。",
     "## Artifacts and operation": "## 產物與操作",
     "| Artifact | Purpose |\n| --- | --- |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_FD_app_update.bin` | Tool CAN FD App update |\n| `DefaultBuild/flash_app_variable_CRC.hex` | Programmer App installation |\n| `DefaultBuild/flash2000_3FBFF.hex` | Fixed-range programmer App image |\n| `boot_app.hex` / `boot_app.bin` | Combined programmer image; raw BIN starts0 |\n| `DefaultBuild/app_build_report.html` | Browser-readable actual build summary |": "| 產物 | 用途 |\n| --- | --- |\n| `DefaultBuild/RL78_F24_Boot_loader_CAN_FD_app_update.bin` | Tool CAN FD App 更新 |\n| `DefaultBuild/flash_app_variable_CRC.hex` | 燒錄器安裝 App |\n| `DefaultBuild/flash2000_3FBFF.hex` | 固定範圍 App 燒錄映像 |\n| `boot_app.hex`／`boot_app.bin` | 合併燒錄映像，raw BIN 從 0 開始 |\n| `DefaultBuild/app_build_report.html` | 瀏覽器可讀的實際 build summary |",
@@ -804,7 +800,6 @@
     "Open `Sample_Project_RH850_S1_CAN_Transfer.mtpj` in CS+ CC and rebuild with\nCC-RH V2.07.00. The selected device is R7F701684.": "在 CS+ CC 開啟 `Sample_Project_RH850_S1_CAN_Transfer.mtpj`，以 CC-RH V2.07.00 Rebuild。所選 Device 為 R7F701684。",
     "The programmer image is:": "燒錄器映像為：",
     "It starts at address zero and contains the standalone runtime.\nIt is not a Boot-only image and is not a Tool CAN Upgrade BIN.": "此映像從位址零開始，包含 standalone runtime，不是 Boot-only 映像，也不是 Tool CAN Upgrade BIN。",
-    "From the companion `simple_renesas_isp_tool` checkout, the PowerShell entry is:": "配套 `simple_renesas_isp_tool` checkout 也提供選用的 PowerShell 入口：",
     "`-DeviceProject` is the relative or absolute location of this checkout.\n`-Prepare` reconciles only owned source registrations and the generated vector\nprojection, preserving the SC sources and backing up the MTPJ under Tool tmp.\nRun it after SC regeneration. It excludes the copied demo runtime and per-slot\ndummy ISR source without deleting those files.\nNo Python runtime is used to build firmware. Native model tests additionally\nuse the existing Visual Studio C/C++ developer tools.": "- `-DeviceProject` 為此 checkout 的相對或絕對位置。\n- `-Prepare` 只核對受管理的 source registrations 與 generated vector projection，保留 SC sources，並在 Tool tmp 備份 MTPJ。SC 重新產生後執行此入口。\n- 此流程從建置排除複製的 demo runtime 與 per-slot dummy ISR source，不刪除原檔。\n- 韌體建置不需要 Python runtime。Native model tests 另使用既有 Visual Studio C／C++ developer tools。",
     "The local CS+ post-build hook `tools/verify_transfer.ps1` checks the actual\nMOT/map,all512 vector destinations and RAM/stack below the debugger reservation.\nIt is carried with this standalone project;normal Rebuild needs no Tool checkout.": "本地 CS+ post-build hook `tools/verify_transfer.ps1` 檢查實際 MOT／map、全部 512 vector destinations，以及 debugger reservation 以下的 RAM／stack。Hook 隨此 standalone 工程提供，一般 Rebuild 不需要 Tool checkout。",
     "## Source map": "## 來源碼導覽",
@@ -877,21 +872,21 @@
     "# Sample_Project_RH850_S1_I2C_Slave_Transfer": "# Sample_Project_RH850_S1_I2C_Slave_Transfer",
     "Independent RH850/F1KM-S1 I2C transfer project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 I2C Transfer 工程。",
     "| Item | Configuration |\n| --- | --- |\n| Boot/App | Boot64KiB,App10000,metadata10100/256bytes,EBASE10200,INTBP10400/512entries,code11000 |\n| I2C data | RIIC1 SCL P8_1,SDA P8_0,7-bit0x20,100kHz |\n| Diagnostic Log | RLIN30 TX P0_2 / RX P0_3, 115200 8-N-1, on-board UART/USB via J14 |\n| Flash | FCL32KiB App erase,256-byte page write;RAM copy/ECC-safe read guards |": "| 項目 | 設定 |\n| --- | --- |\n| Boot／App | Boot 64 KiB、App 10000、metadata 10100／256 bytes、EBASE 10200、INTBP 10400／512 entries、code 11000 |\n| I2C data | RIIC1 SCL P8_1、SDA P8_0，7-bit 0x20、100 kHz |\n| 診斷 Log | RLIN30 TX P0_2／RX P0_3，115200 8-N-1，經 J14 連至板載 UART／USB |\n| Flash | FCL 32 KiB App erase、256-byte page write，RAM copy／ECC-safe read guards |",
-    "- App identity and IRQ settings belong to app_image_config.h and app_irq_handlers.h in the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- This standalone image supports Discover Test Target and Transfer Test for PING, ECHO and counters.": "- App identity 與 IRQ 由配對 App 的 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- 此 standalone 映像支援 Discover Test Target 與 Transfer Test，檢查 PING、ECHO 及 counters。",
+    "- App identity and IRQ settings belong to app_image_config.h and app_irq_handlers.h in the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- This standalone image supports Discover Test Target and Transfer Test for PING, ECHO and counters.": "- App identity 與 IRQ 由配對 App 的 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- 此 standalone 映像支援 Discover Test Target 與 Transfer Test，檢查 PING、ECHO 及 counters。",
     "## Related examples and operation": "## 相關範例與操作",
     "[Boot](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C) | [App](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app) | [RH850 I2C guide](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)": "[Boot](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C) | [App](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app) | [RH850 I2C 指南](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)",
     "# Sample_Project_RH850_S1_ISP_Boot_loader_I2C": "# Sample_Project_RH850_S1_ISP_Boot_loader_I2C",
     "Independent RH850/F1KM-S1 I2C boot project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 I2C Boot 工程。",
-    "- App identity and IRQ settings belong to app_image_config.h and app_irq_handlers.h in the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- The Boot HEX covers addresses 0x00000-0x0FFFF.\n- Boot validates metadata and CRC before starting the installed App.": "- App identity 與 IRQ 由配對 App 的 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- Boot HEX 涵蓋 0x00000-0x0FFFF，啟動 installed App 前會驗證 metadata 與 CRC。",
+    "- App identity and IRQ settings belong to app_image_config.h and app_irq_handlers.h in the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- The Boot HEX covers addresses 0x00000-0x0FFFF.\n- Boot validates metadata and CRC before starting the installed App.": "- App identity 與 IRQ 由配對 App 的 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- Boot HEX 涵蓋 0x00000-0x0FFFF，啟動 installed App 前會驗證 metadata 與 CRC。",
     "[Transfer](https://github.com/released/Sample_Project_RH850_S1_I2C_Slave_Transfer) | [App](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app) | [RH850 I2C guide](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)": "[Transfer](https://github.com/released/Sample_Project_RH850_S1_I2C_Slave_Transfer) | [App](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app) | [RH850 I2C 指南](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)",
     "# Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app": "# Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app",
     "Independent RH850/F1KM-S1 I2C app project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 I2C App 工程。",
-    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- The project-named _update.bin is the input to I2C ISP.\n- The installed App reports readiness and its metadata after startup.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- I2C ISP 使用以工程命名的 _update.bin。Installed App 在 startup 後回報 readiness 與 metadata。",
+    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- An I2C command that requests a reset takes effect after the complete reply and STOP.\n- Source warnings are cleared; the current CC-RH environment still reports license diagnostics and the reviewed prebuilt-library .text alignment mismatch.\n- The project-named _update.bin is the input to I2C ISP.\n- The installed App reports readiness and its metadata after startup.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。\n- I2C ISP 使用以工程命名的 _update.bin。Installed App 在 startup 後回報 readiness 與 metadata。",
     "[Transfer](https://github.com/released/Sample_Project_RH850_S1_I2C_Slave_Transfer) | [Boot](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C) | [RH850 I2C guide](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)": "[Transfer](https://github.com/released/Sample_Project_RH850_S1_I2C_Slave_Transfer) | [Boot](https://github.com/released/Sample_Project_RH850_S1_ISP_Boot_loader_I2C) | [RH850 I2C 指南](https://released.github.io/slide_boot_loader_for_RH850/i2c-device.html#upgrade-rh850-i2c)",
     "# Sample_Project_RH850_S1_UART_Transfer": "# Sample_Project_RH850_S1_UART_Transfer",
     "Independent RH850/F1KM-S1 UART transfer project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 UART Transfer 工程。",
     "| Item | Configuration |\n| --- | --- |\n| Image role | Standalone Transfer; independent of paired Boot/App installation |\n| UART/Xmodem data | RLIN31 TX P0_5,RX P0_4,115200/8-N-1 |\n| Diagnostic Log | RLIN30 TX P0_2 / RX P0_3, 115200 8-N-1, on-board UART/USB via J14 |\n| Data handling | PING/ECHO/counters; no Flash erase/program commands |": "| 項目 | 設定 |\n| --- | --- |\n| 映像角色 | Standalone Transfer，獨立於配對 Boot／App 安裝 |\n| UART／Xmodem data | RLIN31 TX P0_5、RX P0_4，115200／8-N-1 |\n| 診斷 Log | RLIN30 TX P0_2／RX P0_3，115200 8-N-1，經 J14 連至板載 UART／USB |\n| 資料處理 | PING／ECHO／counters，無 Flash erase／program commands |",
-    "- App identity and IRQ settings belong to the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- A failed reply cancels the pending protocol reset.": "- App identity 與 IRQ 由配對 App 工程設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 必須等待完整 reply 成功傳送。Reply 失敗會取消 pending protocol reset。",
+    "- App identity and IRQ settings belong to the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- A failed reply cancels the pending protocol reset.": "- App identity 與 IRQ 由配對 App 工程設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 必須等待完整 reply 成功傳送。Reply 失敗會取消 pending protocol reset。",
     "## Hardware connection and image roles": "## 硬體連接與映像角色",
     "- Data uses RLIN31 TX P0_5 and RX P0_4, crossed to the bridge UART at 115200, 8-N-1 with common ground.\n- Disconnect shared CAN/LPS branches. Remove J21 3-4 and 5-6 on BLDC Starter Kit V2; the 10 kOhm pull-down branches affect UART idle bias during reset.\n- Diagnostic UART0 uses RLIN30 P0_2/P0_3 through J14, separate from binary data.\n- [RH850 wiring](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring) owns the board pin/switch table.\n- [UART operation](https://released.github.io/slide_simple_renesas_isp_tool/uart.html) owns Tool steps; [RH850 UART](https://released.github.io/slide_boot_loader_for_RH850/uart-device.html#upgrade-rh850-uart) owns paired image settings and mechanisms.": "- Data 使用 RLIN31 TX P0_5、RX P0_4，與 bridge UART 交叉連接，設定 115200、8-N-1 並共地。\n- 斷開共用 CAN／LPS branches。BLDC Starter Kit V2 移除 J21 3-4 及 5-6，其 10 kOhm 下拉支路會影響 reset 期間的 UART idle bias。\n- 診斷 UART0 使用 RLIN30 P0_2／P0_3，經 J14 連接，與 binary data 獨立。\n- 完整 board pin／switch table 見 [RH850 接線](https://released.github.io/slide_boot_loader_for_RH850/serial-device.html#rh850-uart-wiring)。\n- [UART 操作](https://released.github.io/slide_simple_renesas_isp_tool/uart.html)提供 Tool 步驟，[RH850 UART](https://released.github.io/slide_boot_loader_for_RH850/uart-device.html#upgrade-rh850-uart)提供配對映像設定與機制。",
     "Install this project's standalone HEX. Transfer needs no App BIN and performs no Flash update. The complete 960 KiB App BIN limit belongs to the paired Boot/App contract.": "安裝本工程的 standalone HEX。Transfer 不需要 App BIN，也不執行 Flash 更新。完整 960 KiB App BIN 上限屬於配對 Boot／App 契約。",
@@ -903,7 +898,7 @@
     "```mermaid\nflowchart TD\n  accTitle: UART Boot and App update\n  accDescr: Complete ENTER reply precedes reset. Boot validates framed metadata and DATA offsets before END image CRC32 and App startup.\n  A[App receives ENTER] --> B{Complete reply sent?}\n  B -->|No| C[Cancel pending reset]\n  B -->|Yes| D[RAM handoff and reset to Boot]\n  D --> E[Validate metadata and START]\n  E --> F[Check frame CRC32 and DATA offset]\n  F --> G[Accumulate and write Flash pages]\n  G --> H{END image CRC32 and IRQ valid?}\n  H -->|No| I[Remain in Boot recovery]\n  H -->|Yes| J[Complete ACK and reset]\n  J --> K[Boot validates and starts App]\n  K --> L[APP_READY and installed metadata]\n```": "```mermaid\nflowchart TD\n  accTitle: UART Boot 與 App 更新\n  accDescr: 完整 ENTER reply 送出後才 reset。Boot 檢查 framed metadata 與 DATA offset，再於 END 驗證 image CRC32 並啟動 App。\n  A[App 收到 ENTER] --> B{完整 reply 已送出？}\n  B -->|否| C[取消 pending reset]\n  B -->|是| D[RAM handoff 並 reset 至 Boot]\n  D --> E[驗證 metadata 與 START]\n  E --> F[檢查 frame CRC32 與 DATA offset]\n  F --> G[累積並寫入 Flash pages]\n  G --> H{END image CRC32 與 IRQ 有效？}\n  H -->|否| I[留在 Boot recovery]\n  H -->|是| J[完成 ACK 並 reset]\n  J --> K[Boot 驗證並啟動 App]\n  K --> L[APP_READY 與 installed metadata]\n```",
     "# Sample_Project_RH850_S1_ISP_Boot_loader_UART_app": "# Sample_Project_RH850_S1_ISP_Boot_loader_UART_app",
     "Independent RH850/F1KM-S1 UART app project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 UART App 工程。",
-    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- A failed reply cancels the pending protocol reset.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 必須等待完整 reply 成功傳送。Reply 失敗會取消 pending protocol reset。",
+    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- A failed reply cancels the pending protocol reset.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 必須等待完整 reply 成功傳送。Reply 失敗會取消 pending protocol reset。",
     "# Sample_Project_RH850_S1_Xmodem_Transfer": "# Sample_Project_RH850_S1_Xmodem_Transfer",
     "Independent RH850/F1KM-S1 Xmodem transfer project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 Xmodem Transfer 工程。",
     "| Item | Configuration |\n| --- | --- |\n| Image role | Standalone Transfer; independent of paired Boot/App installation |\n| UART/Xmodem data | RLIN31 TX P0_5,RX P0_4,115200/8-N-1 |\n| Diagnostic Log | RLIN30 TX P0_2 / RX P0_3, 115200 8-N-1, on-board UART/USB via J14 |\n| Data sink | RAM only; no Flash erase/program commands |": "| 項目 | 設定 |\n| --- | --- |\n| 映像角色 | Standalone Transfer，獨立於配對 Boot／App 安裝 |\n| UART／Xmodem data | RLIN31 TX P0_5、RX P0_4，115200／8-N-1 |\n| 診斷 Log | RLIN30 TX P0_2／RX P0_3，115200 8-N-1，經 J14 連至板載 UART／USB |\n| Data sink | 僅 RAM，無 Flash erase／program commands |",
@@ -912,17 +907,16 @@
     "Install only this project's standalone HEX. Transfer uses PING/ECHO, read-only counters and a CRC128 RAM sink; it does not erase/program Flash and needs no App BIN. The 960 KiB App limit belongs to the paired Boot/App contract.": "只安裝本工程的 standalone HEX。Transfer 使用 PING／ECHO、read-only counters 與 CRC128 RAM sink，不擦寫 Flash，也不需要 App BIN。960 KiB App 上限屬於配對 Boot／App 契約。",
     "```mermaid\nflowchart TD\n  accTitle: Standalone Xmodem Transfer\n  accDescr: Foreground framed commands and CRC128 blocks are validated in RAM without Flash writes.\n  A[hardware_init] --> B[loop and framed request]\n  B --> C{Valid request?}\n  C -->|No| B\n  C -->|PING or ECHO or INFO| D[Send framed reply]\n  C -->|Transfer stream| E[Validate blocks and RAM CRC32]\n  E --> D\n  D --> B\n```": "```mermaid\nflowchart TD\n  accTitle: 獨立 Xmodem Transfer\n  accDescr: 在前景驗證 framed commands 與 RAM 中的 CRC128 blocks，不寫入 Flash。\n  A[hardware_init] --> B[loop 處理 framed request]\n  B --> C{Request 有效？}\n  C -->|否| B\n  C -->|PING 或 ECHO 或 INFO| D[送出 framed reply]\n  C -->|Transfer stream| E[驗證 blocks 與 RAM CRC32]\n  E --> D\n  D --> B\n```",
     "This project includes its own source files, configuration headers and build tools.\nA sibling Boot, App or Transfer checkout is not required to compile it.\nKeep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.\nCS+ **Build / Rebuild** is the normal build entry. The registered pre/post-build hooks\nrun automatically with the installed CS+/CC-RH toolchain.": "- 本工程包含自己的來源碼、configuration headers 與建置工具，編譯不需要相鄰 Boot、App 或 Transfer checkout。\n- 工程目錄名稱與 `.mtpj` 檔名保持一致，必要時移除 ZIP 下載後綴。\n- CS+ **Build／Rebuild** 為正常建置入口，已註冊的 pre／post-build hooks 透過安裝的 CS+／CC-RH toolchain 自動執行。",
-    "<details>\n<summary>Optional command-line build for automation</summary>": "<details>\n<summary>選用：自動化命令列建置</summary>",
     "This optional entry uses the same project and checks. Windows PowerShell remains\npart of the existing hooks when building from CS+.": "此替代入口使用相同工程與檢查。從 CS+ 建置時，既有 hooks 仍使用 Windows PowerShell。",
     "</details>": "</details>",
     "# Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem": "# Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem",
     "Independent RH850/F1KM-S1 Xmodem boot project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 Xmodem Boot 工程。",
-    "- App identity and IRQ settings belong to the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- In the Xmodem variant, a control-byte TX failure cancels streaming without reset.": "- App identity 與 IRQ 由配對 App 工程設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 等待完整 reply 成功傳送。Xmodem control-byte TX 失敗時取消 streaming，不 reset。",
+    "- App identity and IRQ settings belong to the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- In the Xmodem variant, a control-byte TX failure cancels streaming without reset.": "- App identity 與 IRQ 由配對 App 工程設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 等待完整 reply 成功傳送。Xmodem control-byte TX 失敗時取消 streaming，不 reset。",
     "Boot installation uses `DefaultBuild/boot0000_FFFF.hex`. App updates use the paired App's `_update.bin`; the complete App BIN limit is 960 KiB, including metadata, vectors, padding and CRC. Each project builds independently; App-only builds leave Boot unchanged.": "Boot 安裝使用 `DefaultBuild/boot0000_FFFF.hex`。App 更新使用配對 App 的 `_update.bin`，完整 App BIN 上限 960 KiB，包含 metadata、vectors、padding 與 CRC。各工程獨立建置，App-only 建置不改動 Boot。",
     "```mermaid\nflowchart TD\n  accTitle: Xmodem Boot and App update\n  accDescr: Complete ENTER reply precedes reset. Boot validates metadata, CRC128 blocks and whole-image CRC32 before App startup.\n  A[App receives ENTER] --> B{Complete reply sent?}\n  B -->|No| C[Cancel pending reset]\n  B -->|Yes| D[RAM handoff and reset to Boot]\n  D --> E[Validate staged metadata and START]\n  E --> F[Check CRC16 and ordered CRC128 blocks]\n  F --> G[Accumulate Flash pages]\n  G --> H{EOT and image CRC32 valid?}\n  H -->|No| I[Remain in Boot recovery]\n  H -->|Yes| J[ACK complete and reset]\n  J --> K[Boot validates App and starts App]\n  K --> L[APP_READY and installed metadata]\n```": "```mermaid\nflowchart TD\n  accTitle: Xmodem Boot 與 App 更新\n  accDescr: 完整 ENTER reply 送出後才 reset。Boot 在 App startup 前驗證 metadata、CRC128 blocks 與完整映像 CRC32。\n  A[App 收到 ENTER] --> B{完整 reply 已送出？}\n  B -->|否| C[取消 pending reset]\n  B -->|是| D[RAM handoff 並 reset 至 Boot]\n  D --> E[驗證 staged metadata 與 START]\n  E --> F[檢查 CRC16 與依序的 CRC128 blocks]\n  F --> G[累積 Flash pages]\n  G --> H{EOT 與 image CRC32 有效？}\n  H -->|否| I[留在 Boot recovery]\n  H -->|是| J[完成 ACK 並 reset]\n  J --> K[Boot 驗證 App 並啟動]\n  K --> L[APP_READY 與 installed metadata]\n```",
     "# Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem_app": "# Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem_app",
     "Independent RH850/F1KM-S1 Xmodem app project for EVM R7F701684/16MHz.": "EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 Xmodem App 工程。",
-    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Optional build.ps1 runs from this project root.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- In the Xmodem variant, a control-byte TX failure cancels streaming without reset.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 等待完整 reply 成功傳送。Xmodem control-byte TX 失敗時取消 streaming，不 reset。",
+    "- Edit app_image_config.h and app_irq_handlers.h for App identity and IRQs. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.\n- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.\n- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.\n- The build report summarizes actual linked data.\n- After Smart Configurator Generate Code, use **Rebuild** in CS+.\n- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.\n- App-only builds preserve the paired Boot.\n- ENTER/END reset waits for a successfully transmitted complete reply.\n- In the Xmodem variant, a control-byte TX failure cancels streaming without reset.": "- App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。\n- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。\n- Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。\n- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。\n- ENTER／END reset 等待完整 reply 成功傳送。Xmodem control-byte TX 失敗時取消 streaming，不 reset。",
     "# Sample_Project_RA6M3_I2C_Slave_Transfer": "# Sample_Project_RA6M3_I2C_Slave_Transfer",
     "[繁體中文](README.md) | [English](README.en.md)": "[繁體中文](README.md) | [English](README.en.md)",
     "Standalone I2C transfer example for EK-RA6M3, with PING, ECHO and counters.": "EK-RA6M3 的 I2C 獨立傳輸測試範例，提供 PING、ECHO 與計數器。",
@@ -966,10 +960,10 @@
     "Command `0x24` starts the XMODEM-CRC128 stream into a diagnostic RAM sink and checks CRC32.": "XMODEM-CRC128 串流由 command `0x24` 啟動，寫入診斷 RAM sink 並核對 CRC32。",
     "- SCI7 Log uses 115200 baud, 8-N-1, independently of the ISP data interface.\n- MCU Log TX: P613/J23-2. MCU Log RX: P614/J23-1. USB-UART and EVB share a ground and use 3.3 V compatible signals.\n- Terminal commands `Z`, `z`, `X` and `x` request a normal MCU software reset, without Enter.\n- Foreground `UARTx_Process()` owns these keys. An active ISP stream, incomplete packet or outstanding reply defers reset until idle.\n- The reset message completes before reset. This does not send Tool Enter Boot or set an ENTER cookie.\n- Each ALIVE line increments the independent `uint32_t g_u32_counter` by 1: `count=1, 2, 3...`. Startup initializes it to 0.\n- `get_tick()` remains the 1 ms timer and timeout source. Boot has no terminal command handler.": "- SCI7 Log 使用 115200 baud、8-N-1，與 ISP 資料介面分開。\n- MCU Log TX：P613／J23-2。MCU Log RX：P614／J23-1。USB-UART 與 EVB 共地，使用 3.3 V 相容訊號。\n- Terminal 傳送 `Z`、`z`、`X` 或 `x` 會要求一般 MCU 軟體重置，不必按 Enter。\n- 按鍵由前景 `UARTx_Process()` 處理。ISP 串流、未完成的封包或回覆仍占用資料介面時，重置延後至閒置。\n- 重置訊息完成傳送後才重置。此操作不發送 Tool Enter Boot，也不設定 ENTER cookie。\n- 每筆 ALIVE 使用獨立的 `uint32_t g_u32_counter` 加 1，顯示 `count=1, 2, 3...`。開機時初始化為 0。\n- `get_tick()` 保留給 1 ms 計時與 timeout。Boot 不提供 terminal 按鍵功能。",
     "- Custom Transfer and App use the same framed RX/TX trace format as RL78/RH850: sequence, command, length and complete payload.\n- Payload bytes use uppercase hexadecimal, 8 bytes per CRLF row. The final row shorter than 8 bytes also ends with CRLF; empty payloads use `data=[]`.\n- The foreground handles formatting through the complete `tiny_printf()` formatter. Interrupt callbacks only queue data.\n- A bounded 4-record queue keeps protocol handling active when Log output cannot keep up. Overflow is reported as `TRACE ISP LOG_DROP=0xNNNN`.\n- I2C TX is logged after physical reply completion. An abandoned reply is not logged as delivered.\n- ALIVE waits for a packet trace to finish, preserving the pending timer event.\n- Xmodem framed commands use the UART trace label. CRC128 streaming remains serviced without logging every raw block.\n- `RA6M3_LOG_ENABLE` in `src/isp_project_config.h` controls diagnostic trace and periodic Log. Boot excludes packet trace.": "- Custom Transfer 與 App 沿用 RL78／RH850 的 framed RX／TX 格式，包含 sequence、command、length 與完整 payload。\n- Payload 使用大寫十六進位，每行 8 bytes，以 CRLF 換行。最後不足 8 bytes 的資料也以 CRLF 完整換行，空 payload 顯示 `data=[]`。\n- 格式化由前景透過完整 `tiny_printf()` 處理。中斷 callback 僅排入資料。\n- 4 筆有界佇列讓資料協定在 Log 輸出跟不上時仍可繼續處理。佇列滿時顯示 `TRACE ISP LOG_DROP=0xNNNN`。\n- I2C TX 於實體回覆完成後才列印。放棄的回覆不列為已送達。\n- 每秒 ALIVE 等待封包 trace 結束後再輸出，期間保留 timer 事件。\n- Xmodem 的 framed command 沿用 UART trace 標籤。CRC128 串流持續服務，不逐一列印所有 raw block。\n- `src/isp_project_config.h` 的 `RA6M3_LOG_ENABLE` 控制診斷 trace 與週期 Log。Boot 不加入封包 trace。",
-    "Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\nAfter editing, use **Generate Code**, then **Rebuild** in CS+.\nThe command-line build below is optional. I2C updates use IICA0. UART0 carries diagnostic text only.": "從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n下列命令列建置為選用入口。I2C 更新使用 IICA0。UART0 僅傳送診斷 Log。",
-    "Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\nAfter editing, use **Generate Code**, then **Rebuild** in CS+.\nThe command-line build below is optional. Framed UART updates use UART1. UART0 carries diagnostic text only.": "從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n下列命令列建置為選用入口。Framed UART 更新使用 UART1。UART0 僅傳送診斷 Log。",
-    "- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\n- After editing, use **Generate Code**, then **Rebuild** in CS+.\n- The command-line build below is optional.\n- I2C updates use IICA0. UART0 carries diagnostic text only.": "- 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n- 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n- 下列命令列建置為選用入口。\n- I2C 更新使用 IICA0。UART0 僅傳送診斷 Log。",
-    "- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\n- After editing, use **Generate Code**, then **Rebuild** in CS+.\n- The command-line build below is optional.\n- Framed UART updates use UART1. UART0 carries diagnostic text only.": "- 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n- 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n- 下列命令列建置為選用入口。\n- Framed UART 更新使用 UART1。UART0 僅傳送診斷 Log。",
+    "Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\nAfter editing, use **Generate Code**, then **Rebuild** in CS+.\nI2C updates use IICA0. UART0 carries diagnostic text only.": "從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\nI2C 更新使用 IICA0。UART0 僅傳送診斷 Log。",
+    "Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\nAfter editing, use **Generate Code**, then **Rebuild** in CS+.\nFramed UART updates use UART1. UART0 carries diagnostic text only.": "從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\nFramed UART 更新使用 UART1。UART0 僅傳送診斷 Log。",
+    "- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\n- After editing, use **Generate Code**, then **Rebuild** in CS+.\n- I2C updates use IICA0. UART0 carries diagnostic text only.": "- 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n- 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n- I2C 更新使用 IICA0。UART0 僅傳送診斷 Log。",
+    "- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.\n- After editing, use **Generate Code**, then **Rebuild** in CS+.\n- Framed UART updates use UART1. UART0 carries diagnostic text only.": "- 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。\n- 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。\n- Framed UART 更新使用 UART1。UART0 僅傳送診斷 Log。",
     "## Boot startup and RAM execution": "## Boot 啟動與 RAM 執行",
     "- Reset first executes `__wrap_SystemInit()` from Boot Flash.\n- `Ra6m3BootCopyWords()` loads the FSP RAM-code section before `SystemInit()` initializes C data. This copy uses no uninitialized state or libc helpers.\n- FSP then continues its normal startup. Flash-busy IRQ handlers and their complete execution chain remain in RAM. App and Transfer keep their normal FSP startup.\n- The normal Boot build audits the linked startup order. Boot remains silent.": "- Reset 先執行位於 Boot Flash 的 `__wrap_SystemInit()`。\n- `Ra6m3BootCopyWords()` 在 `SystemInit()` 初始化 C 資料前，先載入 FSP 的 RAM-code section。此複製不使用未初始化的狀態或 libc helpers。\n- 接著由 FSP 繼續正常啟動。Flash busy 期間的 IRQ handlers 與完整執行鏈維持在 RAM，App 與 Transfer 保留正常 FSP startup。\n- 一般 Boot 建置會檢查實際 linked startup 順序。Boot 保持靜默。",
     "- Reset first executes `__wrap_SystemInit()` from Boot Flash.\n- `Ra6m3BootCopyWords()` loads the FSP RAM-code section before `SystemInit()` initializes C data. This copy uses no uninitialized state or libc helpers.\n- FSP then continues its normal startup. Flash-busy IRQ handlers and their complete execution chain remain in RAM. App and Transfer keep their normal FSP startup.\n- The normal Boot build audits the linked startup order. Boot remains silent.\n- Boot releases its MSP/PSP stack monitors before switching to the App stack.\n- The App's FSP `SystemInit()` installs and enables its own stack-monitor bounds.": "- Reset 先執行位於 Boot Flash 的 `__wrap_SystemInit()`。\n- `Ra6m3BootCopyWords()` 在 `SystemInit()` 初始化 C 資料前，先載入 FSP 的 RAM-code section。此複製不使用未初始化的狀態或 libc helpers。\n- 接著由 FSP 繼續正常啟動。Flash busy 期間的 IRQ handlers 與完整執行鏈維持在 RAM，App 與 Transfer 保留正常 FSP startup。\n- 一般 Boot 建置會檢查實際 linked startup 順序。Boot 保持靜默。\n- Boot 切換至 App stack 前，先解除自己的 MSP/PSP stack monitor。\n- App 的 FSP `SystemInit()` 會設定並啟用自己的 stack-monitor 範圍。",
@@ -983,7 +977,6 @@
     "- Role: Transfer.\n- [F13 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Transfer。\n- [F13／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: Boot.\n- [F13 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Boot。\n- [F13／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.": "以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。",
-    "<details><summary>Optional command-line build</summary>": "<details><summary>選用命令列建置</summary>",
     "- Role: App.\n- [F13 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：App。\n- [F13／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: Transfer.\n- [F13 / I2C Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-i2c).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Transfer。\n- [F13／I2C Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-i2c)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: Boot.\n- [F13 / I2C Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-i2c).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Boot。\n- [F13／I2C Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-i2c)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
@@ -1022,7 +1015,7 @@
     "- Role: Boot.\n- [G22 / Xmodem Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g22-xmodem).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Boot。\n- [G22／Xmodem Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g22-xmodem)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: App.\n- [G22 / Xmodem Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g22-xmodem).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：App。\n- [G22／Xmodem Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g22-xmodem)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "Open this project's `.mtpj` in CS+ with CC-RH and select **Build / Rebuild**. Existing project build hooks run automatically.": "以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。",
-    "Open `Sample_Project_RH850_S1_CAN_Transfer.mtpj` in CS+ CC and rebuild with\nCC-RH V2.07.00. The selected device is R7F701684.\n\nThe programmer image is:\n\n`DefaultBuild/Sample_Project_RH850_S1_CAN_Transfer.mot`\n\nIt starts at address zero and contains the standalone runtime.\nIt is not a Boot-only image and is not a Tool CAN Upgrade BIN.\n\nFrom the companion `simple_renesas_isp_tool` checkout, the PowerShell entry is:": "在 CS+ CC 開啟 `Sample_Project_RH850_S1_CAN_Transfer.mtpj`，以 CC-RH V2.07.00 Rebuild。所選 Device 為 R7F701684。\n\n燒錄器映像為：\n\n`DefaultBuild/Sample_Project_RH850_S1_CAN_Transfer.mot`\n\n此映像從位址零開始，包含 standalone runtime，不是 Boot-only 映像，也不是 Tool CAN Upgrade BIN。\n\n配套 `simple_renesas_isp_tool` checkout 也提供選用的 PowerShell 入口：",
+    "Open `Sample_Project_RH850_S1_CAN_Transfer.mtpj` in CS+ CC and rebuild with\nCC-RH V2.07.00. The selected device is R7F701684.\n\nThe programmer image is:\n\n`DefaultBuild/Sample_Project_RH850_S1_CAN_Transfer.mot`\n\nIt starts at address zero and contains the standalone runtime.\nIt is not a Boot-only image and is not a Tool CAN Upgrade BIN.": "在 CS+ CC 開啟 `Sample_Project_RH850_S1_CAN_Transfer.mtpj`，以 CC-RH V2.07.00 Rebuild。所選 Device 為 R7F701684。\n\n燒錄器映像為：\n\n`DefaultBuild/Sample_Project_RH850_S1_CAN_Transfer.mot`\n\n此映像從位址零開始，包含 standalone runtime，不是 Boot-only 映像，也不是 Tool CAN Upgrade BIN。",
     "- Role: Transfer.\n- [RH850 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Transfer。\n- [RH850／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: Boot.\n- [RH850 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：Boot。\n- [RH850／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",
     "- Role: App.\n- [RH850 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can).\n- Transfer uses its own programmer HEX and has no Flash-update path. Boot and App must retain matching image and IRQ contracts.": "- 角色：App。\n- [RH850／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can)。\n- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。Boot 與 App 維持配對的映像及 IRQ 契約。",

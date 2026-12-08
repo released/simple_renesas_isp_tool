@@ -4,6 +4,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {verifyFirmwareBuildCopy} from './verify_guide_copy.mjs';
 
 const [deviceArg,workArg,evidenceArg,catalogArg]=process.argv.slice(2);
 assert.ok(deviceArg&&workArg&&evidenceArg&&catalogArg);
@@ -69,7 +70,8 @@ try{
     const name=path.split('/')[1];
     const flow=await evaluate(`(()=>{const c=document.querySelector('#content');const a=[...c.querySelectorAll('a')].filter(a=>a.hash.startsWith('#boot-flow-'));return {links:a.map(a=>a.href),details:[...c.querySelectorAll('details')].map(d=>({open:d.open,summary:d.querySelector('summary')?.textContent,previous:d.previousElementSibling?.textContent}))};})()`);
     assert.equal(flow.links.length,1,path+' one direct model-flow entry');
-    for(const d of flow.details){assert.equal(d.open,false,path+' optional commands initially folded');assert.ok(d.previous.includes('CS+'),path+' IDE-first build outside optional commands');}
+    verifyFirmwareBuildCopy(source,path);
+    assert.ok(!/(?:command[ -]line build|選用命令列|命令列建置)/i.test(r.text),path+' rendered IDE workflow');
     if(language==='zh-Hant'&&samples.has(name))await capture(name+'_desktop');
     if(language==='zh-Hant'&&name==='RL78_G22_ISP_Boot_loader_I2C_app'){
       await evaluate(`([...document.querySelectorAll('#content h2')].find(h=>h.textContent==='Smart Configurator')).scrollIntoView()`);

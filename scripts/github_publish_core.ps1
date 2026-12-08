@@ -1,4 +1,9 @@
 # Original local publisher adaptation: pinned visibility, host-only updates and optional exact scope.
+function Test-HostBridgeDocumentationPath([string]$Path) {
+    return $Path -cin @('firmware/RL78_F24_Bridge_boot/README.md',
+                       'firmware/RL78_F24_Bridge_app/README.md')
+}
+
 function Get-PublishExpectedVisibility($Target) {
     if ($Target.ContainsKey('Visibility')) { return $Target.Visibility.ToUpperInvariant() }
     return 'PRIVATE'
@@ -8,6 +13,7 @@ function Get-PublishObservedVisibility($Remote) {
     return $(if ($Remote.Private) { 'PRIVATE' } else { 'PUBLIC' })
 }
 function Test-PublishHostWithheld($Target,[string]$Path) {
+    if (Test-HostBridgeDocumentationPath $Path) { return $false }
     if (!$Target.ContainsKey('HostOnly') -or !$Target.HostOnly -or
         $Path -notmatch '^(firmware|demo_code|mcu|sample_projects)/') { return $false }
     return !($Target.ContainsKey('ReviewedFirmwarePaths') -and

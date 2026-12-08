@@ -308,7 +308,18 @@
     "scripts/web_guide_sections.json",
     "scripts/tool_reading_tasks.mjs",
     "scripts/guide_topic_terms.json",
-    "scripts/test_guide_readability.mjs"
+    "scripts/test_guide_readability.mjs",
+    "scripts/firmware_doc_policy.json",
+    "scripts/firmware_doc_policy.py",
+    "scripts/test_firmware_doc_policy.mjs",
+    "docs/DEVICE_METADATA_VECTOR_WORKSHOP_zh-TW.md",
+    "docs/DEVICE_METADATA_VECTOR_WORKSHOP_zh-TW.pdf",
+    "docs/F24_CAN_DEVICE_DESIGN_zh-TW.md",
+    "docs/FirmwareUpgradeTool_Shared_Console_Bridge_Guide_zh-TW.pdf",
+    "docs/RH850_CAN_DEVICE_GUIDE_zh-TW.md",
+    "docs/RH850_CAN_DEVICE_GUIDE_zh-TW.pdf",
+    "firmware/RL78_F24_Bridge_app/README.md",
+    "firmware/RL78_F24_Bridge_boot/README.md"
   ],
   "shared_firmware_paths": [
     "firmware/common/isp_device/isp_console.h",
@@ -329,6 +340,6 @@
     "firmware/common/uart0_reset_console.inc"
   ],
   "reviewed_content_sha256": {
-    "docs/i18n/firmware_readme_zh_tw.json": "f56861c77938eeb3e29502a3cf150cc683b147a1055ac5990c9ed9771a9aed62"
+    "docs/i18n/firmware_readme_zh_tw.json": "07263202e9da96edc47378bd7c4808c170b86178be5cb85303d82c045318ae46"
   }
 }

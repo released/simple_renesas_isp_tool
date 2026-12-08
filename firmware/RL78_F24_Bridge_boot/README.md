@@ -9,9 +9,10 @@ Do not regenerate Smart Configurator into this project's projection folder.
 Use [Host App engineering](../../docs/SHARED_CONSOLE_BRIDGE_GUIDE_zh-TW.md#host-app-engineering)
 for metadata, IRQ, startup/build and installation requirements.
 
-Run scripts/prepare_f24_bridge_projects.ps1 -Kind boot for intentional boot SC changes;
-then scripts/build_f24_bridge.ps1 -Kind boot. The MTPJ owns its build settings;
-prepare updates shared-source registrations and startup/IRQ projections only.
+Open this Boot project's `.mtpj` in CS+ with CC-RL, select `DefaultBuild`,
+then **Build / Rebuild**. Existing pre/post-build hooks run automatically.
+The MTPJ owns its build settings. After intentional SC changes, reconcile the
+shared-source registrations and startup/IRQ projections before rebuilding.
 Projections are reproducible, not hand-edit targets. Layout is centralized in
 ../f24_bridge_common/image_metadata_config.h; RAM recovery/IRQ handoff is in
 boot_app_handoff.h. Portable decoding/validation is separately compiled from
@@ -20,11 +21,9 @@ local descriptor contract. Commands/staging/CRC/Flash remain in the engine.
 RFD vendor source is copied unchanged
 with its Renesas license/disclaimers from the supplied Type02 reference.
 
-For app-only work do not regenerate/rebuild boot: each app owns its C-header
-IRQ map and identity, with scripts/build_f24_bridge.ps1 -Kind app -AppProject
-<folder>. The fixed normal-vector interface does not depend on app ISR names.
-Use prepare_f24_bridge_projects.ps1 -Kind boot only for intentional boot
-configuration changes; omitting Kind still regenerates both reference projects.
+For App-only work, open the selected App's `.mtpj` in CS+ and rebuild that
+project. Each App owns its C-header IRQ map and identity. The fixed normal-vector
+interface does not depend on App ISR names. Routine App work preserves Boot.
 
 Initial Boot installation requires a debugger/programmer. Either install Boot
 MOT plus matching App *_flash.mot, or install Boot only, then use tool Misc at

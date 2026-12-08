@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "description": "Public MCU build workflows use the project IDE; internal hooks and file-owner tables remain valid.",
+  "patterns": [
+    "(?:powershell(?:\\.exe)?|pwsh|python(?:3|\\.exe)?|cmd(?:\\.exe)?)\\s+[^\\n]*(?:build[^\\s`]*\\.(?:ps1|bat|cmd|py)|--build)",
+    "^\\s*(?:\\.[\\\\/]|(?:scripts|tools)[\\\\/])[^\\n]*build[^\\s`]*\\.(?:ps1|bat|cmd|py)",
+    "^\\s*(?:make|ninja|cmake\\s+--build)\\s",
+    "\\]\\([^\\n)]*build[^\\s)]*\\.(?:ps1|bat|cmd|py)(?:[?#][^)]*)?\\)",
+    "(?:command[ -]line\\s+(?:build|compil)|CLI\\s+(?:build|compil)|builds and optional command line|(?:命令列|命令行).{0,12}(?:建置|編譯)|選用命令列)",
+    "(?:run|execute|optional|or|執行|替代入口)[^\\n]*\\bbuild\\.ps1\\b"
+  ]
+}

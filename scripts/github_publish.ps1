@@ -30,7 +30,8 @@ try {
     if (!$config.allowed_paths.Count) { throw 'Reviewed Tool publication scope is required.' }
     . (Join-Path $PSScriptRoot 'github_publish_catalog.ps1')
     foreach ($relative in $config.allowed_paths) {
-        if (($relative -match '^firmware/' -and $relative -cnotin $target.ReviewedFirmwarePaths) -or
+        if (($relative -match '^firmware/' -and $relative -cnotin $target.ReviewedFirmwarePaths -and
+             !(Test-HostBridgeDocumentationPath $relative)) -or
             !(Test-ToolPublicationPath $relative)) { throw ('Tool scope contains a withheld publication path: '+$relative) }
     }
     foreach ($relative in $target.ReviewedFirmwarePaths) {

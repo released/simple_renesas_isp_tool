@@ -199,7 +199,7 @@ Tool 保留原始錯誤，另顯示 `attempts`、`last_tx_result` 與失敗的 `
 - 只建置 FD Transfer，不重建 Boot 或 App。
 - MTPJ 的 pre/post-build hooks 自動執行本工程的準備與檢查。
 - SC 重新產生後，核對工程設定並執行 Rebuild。
-- 選用命令列入口見 [CS+ 建置與選用命令列](https://released.github.io/slide_boot_loader_for_RL78/app-development.html#device-app-build)。
+- IDE 建置流程見 [CS+ 建置與產物核對](https://released.github.io/slide_boot_loader_for_RL78/app-development.html#device-app-build)。
 - 正式產物為 `DefaultBuild/RL78_F24_CAN_FD_Transfer.hex`，供燒錄器安裝，不能載入CAN Upgrade。
 - 安裝獨立Transfer會取代板端原有程式。
 - 燒錄前核對實際MCU、映像與erase範圍。
@@ -449,7 +449,7 @@ SC 重新產生後，核對工程設定並在 CS+ 執行 Rebuild。
 
 - 以 CS+ 開啟所選 FD Boot 或 App 的 `.mtpj`，執行 **Build／Rebuild**。
 - 工程既有的 pre/post-build hooks 自動執行檢查與封裝。
-- 選用命令列入口見 [CS+ 建置與選用命令列](https://released.github.io/slide_boot_loader_for_RL78/app-development.html#device-app-build)。
+- IDE 建置流程見 [CS+ 建置與產物核對](https://released.github.io/slide_boot_loader_for_RL78/app-development.html#device-app-build)。
 - 封裝維持至少512-byte Boot餘裕、完整IRQ表、RAM-only RFD與分區界線。
 - App-only建置不改Boot。
 - 操作見 [CAN FD更新](https://released.github.io/slide_simple_renesas_isp_tool/#can-fd-update)。
