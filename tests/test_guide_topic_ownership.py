@@ -107,11 +107,14 @@ class GuideTopicOwnershipTests(unittest.TestCase):
         self.assertIn('experiments.html#rh850-can-fd-update-measurements', fd)
 
     def test_shared_wire_has_one_owner_across_platforms(self):
-        rl = self.read('slide_boot_loader_for_RL78', 'serial-device')
-        rh = self.read('slide_boot_loader_for_RH850', 'serial-device')
+        rl = self.read('slide_boot_loader_for_RL78', 'serial-protocol')
+        rh = self.read('slide_boot_loader_for_RH850', 'serial-protocol')
         self.assertIn('| Frame byte |', rl)
         self.assertNotIn('| Frame byte |', rh)
-        self.assertIn('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5', rh)
+        self.assertIn('/slide_boot_loader_for_RL78/serial-protocol.html#guide-serial-device-5', rh)
+        for platform in ('RL78', 'RH850', 'RA6'):
+            self.assertNotIn('| Frame byte |', self.read('slide_boot_loader_for_'+platform, 'serial-device'))
+            self.assertIn('serial-protocol.html#guide-serial-device-5', self.read('slide_boot_loader_for_'+platform, 'serial-device'))
 
     def test_measured_interfaces_share_columns_and_each_row_has_two_evidence_links(self):
         header = '| App BIN | Bytes | CRC32 | 寫入（ms） | App 確認（ms） | 總耗時（ms） | 量測摘要 | 來源報告 |'

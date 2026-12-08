@@ -53,6 +53,7 @@ export async function bootloaderNavigation(tool,web,output,rhBodies,rlBodies={})
     const rhProjection=`<!-- RH850_DEVICE_BEGIN -->\n<a id="${rh.anchor}"></a>\n\n## ${rh.title}\n\n[${rh.title}](https://released.github.io/${rh.owner}/${rh.entry})\n<!-- RH850_DEVICE_END -->`;
     await output(join(web,site,'index.md'),bootOverview(platform,config,rhProjection));
     const selected={...(index?rhBodies:rlBodies),...readerPages(platform,upgrades)};
+    if(!index)selected['serial-device']='<!-- SERIAL_DEVICE_GUIDE_BEGIN -->\n'+marked(await read(join(tool,'docs/ISP_UART_DEVICE_DESIGN_zh-TW.md')),'SERIAL_DEVICE_GUIDE')+'\n<!-- SERIAL_DEVICE_GUIDE_END -->';
     if (referenceOnly) {
       // Keep public protocol references and bookmark targets, not withheld projects.
       const rows = ['<!-- RH850_SERIAL_CHAPTER_BEGIN -->',

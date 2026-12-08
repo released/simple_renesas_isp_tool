@@ -273,7 +273,7 @@
     ]
   },
   "serial-device": {
-    "title": "串列 ISP 共用工程與協定契約",
+    "title": "串列 ISP 工程設定",
     "topics": [
       [
         "配置與資料來源",

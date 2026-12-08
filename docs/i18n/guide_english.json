@@ -27781,6 +27781,62 @@
     "9ae9bf27a96aac46": {
       "source": "接線、更新、通訊測試與診斷依閱讀任務提供獨立入口。",
       "en": "Wiring, updates, communication tests and diagnostics have separate task entries."
+    },
+    "44a4c18707ceb969": {
+      "source": "**封包查表：** [@@0@@、命令、@@1@@ 與 @@2@@@@3@@",
+      "en": "**Packet reference:** [@@0@@, commands, @@1@@ and @@2@@@@3@@"
+    },
+    "da74897b68fee7bd": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [串列工程、@@4@@ 與接線@@5@@",
+      "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@ · [Serial projects, @@4@@ and wiring@@5@@"
+    },
+    "603251ad3b3cbcfc": {
+      "source": "串列 @@0@@、命令與 @@1@@ 查表",
+      "en": "Serial @@0@@, commands and @@1@@ reference"
+    },
+    "e3d8ade49f6a5980": {
+      "source": "查閱 @@0@@／@@1@@／@@2@@ 的共用控制封包、命令、欄位與 @@3@@。",
+      "en": "Look up shared control frames, commands, fields and @@3@@ for @@0@@/@@1@@/@@2@@."
+    },
+    "9f5c57862fb05b2b": {
+      "source": "[共用 @@0@@、命令、@@1@@ 與 @@2@@@@3@@",
+      "en": "[Shared @@0@@, commands, @@1@@ and @@2@@@@3@@"
+    },
+    "a79e5f760852544e": {
+      "source": "[@@0@@ 工程與接線@@1@@",
+      "en": "[@@0@@ projects and wiring@@1@@"
+    },
+    "884d94a011b7e84f": {
+      "source": "[@@0@@ @@1@@ 與 @@2@@@@3@@",
+      "en": "[@@0@@ @@1@@ and @@2@@@@3@@"
+    },
+    "1b09ed1f207751ed": {
+      "source": "[上一主題：@@0@@ @@1@@ 與協定格式@@2@@ · [指南入口@@3@@ · [下一主題：串列 @@4@@ 工程設定@@5@@",
+      "en": "[Previous: @@0@@ @@1@@ and protocol format@@2@@ · [Guide home@@3@@ · [Next: Serial @@4@@ project settings@@5@@"
+    },
+    "76616666124fd5cf": {
+      "source": "串列 @@0@@ 工程設定",
+      "en": "Serial @@0@@ project settings"
+    },
+    "34a7e286199a2471": {
+      "source": "查閱平台配置、@@0@@ @@1@@、建置、@@2@@ 與 @@3@@ 設定。",
+      "en": "Look up platform configuration, @@0@@ @@1@@, builds, @@2@@ and @@3@@ settings."
+    },
+    "c4618d9e665c3d96": {
+      "source": "[知識庫首頁@@0@@ · [@@1@@ @@2@@@@3@@ · [串列 @@4@@ 工程設定@@5@@",
+      "en": "[Knowledge base@@0@@ · [@@1@@ @@2@@@@3@@ · [Serial @@4@@ project settings@@5@@"
+    },
+    "db30ae2e0722e8d5": {
+      "source": "@@0@@／@@1@@／@@2@@／@@3@@ 保存有上限的封包快照@@4@@@@5@@ 保留原 @@6@@，借用既有 @@7@@／@@8@@，最多@@9@@後釋放並記錄文字丟棄。",
+      "en": "@@0@@/@@1@@/@@2@@/@@3@@ retain bounded packet snapshots@@4@@@@5@@ keeps the existing @@6@@ and borrows the existing @@7@@/@@8@@ buffers for at most @@9@@ before releasing them and recording dropped log text."
+    },
+    "fb5262994273066a": {
+      "source": "[共用 @@0@@、命令、@@1@@ 與 @@2@@@@3@@由 @@4@@ 共用契約章節維護。",
+      "en": "[Shared @@0@@, commands, @@1@@ and @@2@@@@3@@ is maintained by the @@4@@ common contract chapter."
+    },
+    "b837a9f1195b9289": {
+      "source": "@@0@@ 的 @@1@@／@@2@@、@@3@@、位址與計數上限以[平台設定@@4@@及各介面工程為準。",
+      "en": "@@0@@ @@1@@/@@2@@, @@3@@, addresses and counter limits follow the [platform settings@@4@@ and the selected interface projects."
     }
   }
 }

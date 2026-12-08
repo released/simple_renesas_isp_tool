@@ -29,7 +29,7 @@ async function snapshot(folder){
 }
 const control=run();assert.equal(control.status,0,control.stdout+control.stderr);
 const stable=await snapshot(webCopy),second=run();assert.equal(second.status,0,second.stdout+second.stderr);assert.deepEqual(await snapshot(webCopy),stable,'Normal sync is idempotent');
-for(const [file,marker,duplicate] of [['ISP_UART_TOOL_GUIDE_zh-TW.md','<!-- SERIAL_TASK_WIRING_BEGIN -->',false],['UPDATE_VALIDATION_zh-TW.md','<!-- GUIDE_TASK_FIELDS -->',true]]){
+for(const [file,marker,duplicate] of [['ISP_UART_TOOL_GUIDE_zh-TW.md','<!-- SERIAL_TASK_WIRING_BEGIN -->',false],['UPDATE_VALIDATION_zh-TW.md','<!-- GUIDE_TASK_FIELDS -->',true],['ISP_UART_DEVICE_DESIGN_zh-TW.md','<!-- SERIAL_WIRE_REFERENCE_BEGIN -->',false],['ISP_UART_DEVICE_DESIGN_zh-TW.md','<!-- SERIAL_WIRE_REFERENCE_BEGIN -->',true]]){
  const path=join(toolCopy,'docs',file),original=await readFile(path,'utf8');
  await writeFile(path,original.replace(marker,duplicate?marker+'\n'+marker:''));
  const beforeMarker=await snapshot(webCopy),invalid=run();
@@ -55,5 +55,5 @@ const finderBefore=await snapshot(webCopy),badFinder=run();assert.notEqual(badFi
 await writeFile(finderPath,finderText);
 const recovered=run();assert.equal(recovered.status,0,recovered.stdout+recovered.stderr);
 const final=await snapshot(webCopy);assert.deepEqual(Object.keys(final).filter(path=>final[path]!==stable[path]),[],'Corrected inputs recover the normal exact projection');
-const records={control:'PASS',idempotence:'PASS',missingTaskMarker:'REJECTED_UNCHANGED',duplicateTaskMarker:'REJECTED_UNCHANGED',missingTranslation:'REJECTED_UNCHANGED',invalidRoute:'REJECTED_UNCHANGED',invalidEntry:'REJECTED_UNCHANGED',invalidFinder:'REJECTED_UNCHANGED',recovery:'PASS'};
-await writeFile(join(work,'projection-results.json'),JSON.stringify(records,null,2)+'\n');console.log('PASS planned projection: normal, idempotent, six unchanged rejection paths and recovery');
+const records={control:'PASS',idempotence:'PASS',missingTaskMarker:'REJECTED_UNCHANGED',duplicateTaskMarker:'REJECTED_UNCHANGED',missingMcuWireMarker:'REJECTED_UNCHANGED',duplicateMcuWireMarker:'REJECTED_UNCHANGED',missingTranslation:'REJECTED_UNCHANGED',invalidRoute:'REJECTED_UNCHANGED',invalidEntry:'REJECTED_UNCHANGED',invalidFinder:'REJECTED_UNCHANGED',recovery:'PASS'};
+await writeFile(join(work,'projection-results.json'),JSON.stringify(records,null,2)+'\n');console.log('PASS planned projection: normal, idempotent, eight unchanged rejection paths and recovery');

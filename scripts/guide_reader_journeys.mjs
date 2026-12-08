@@ -11,7 +11,7 @@ export function readerJourneys(profiles) {
   const packets = [
     ['CAN','reference.html#guide-reference-10',['control','raw','Response']],
     ['I2C','i2c-device.html#i2c-protocol',['7-bit','CRC32']],
-    ['UART','serial-device.html#guide-serial-device-5',['CRC32','payload']],
+    ['UART','serial-protocol.html#guide-serial-device-5',['CRC32','payload']],
     ['Xmodem','xmodem-device.html#xmodem-protocol',['CRC16','EOT']],
     ['CAN FD','can-fd-device.html#can-fd-wire-format',['BEGIN','DATA','COMMIT','DLC']]
   ];

@@ -9,6 +9,7 @@ import {formatGuideCopy} from './guide_copy_format.mjs';
 import {chapterPlatformLinks} from './guide_entry_content.mjs';
 import {boundary,cutTask,markedTask,serialNavigation,serialTaskParts,reportTaskParts} from './tool_reading_tasks.mjs';
 import {publicSerialText} from './rl78_porting_content.mjs';
+import {serialEngineeringParts} from './mcu_reading_tasks.mjs';
 const top='<a id="article_top"></a>';
 const start='<!-- TASK_BODY_BEGIN -->',end='<!-- TASK_BODY_END -->';
 const strip=text=>text.replace(/<!-- GUIDE_ENTRY_HINTS_BEGIN -->[^]*?<!-- GUIDE_ENTRY_HINTS_END -->\s*/g,'').replace(/<!-- BOOTLOADER_TOPICS_BEGIN -->[^]*?<!-- BOOTLOADER_TOPICS_END -->\s*/g,'');
@@ -101,6 +102,10 @@ export async function splitGuideTasks(web,io){
   const hub='<a id="porting-start"></a>\n\n'+(wrapper?'<!-- '+wrapper+'_BEGIN -->\n':'')+chooser+'\n\n'+intro.trim()+(wrapper?'\n<!-- '+wrapper+'_END -->':'');
   const modelIndex='\n\n<!-- TASK_AID_BEGIN -->\n### 依型號進入實作\n\n'+models.map(m=>'- ['+m.label+'](flash-library-'+m.id+'.html#flash-only-'+m.id+')').join('\n')+'\n<!-- TASK_AID_END -->';
   await group(site,'porting',[{key:'porting',body:hub},{key:'project-integration',body:integration},{key:'flash-partition',body:partition},{key:'boot-app-contract',body:contract},{key:'flash-library',body:common+modelIndex},...modelParts]);
+ }
+ for(const family of entries.platforms){
+  const site='slide_boot_loader_for_'+family.id;
+  await group(site,'serial-device',serialEngineeringParts(family.id,strip(await get(join(web,site,'serial-device.md')))));
  }
  const site='slide_simple_renesas_isp_tool';
  const serialPath=fileURLToPath(new URL('../docs/ISP_UART_TOOL_GUIDE_zh-TW.md',import.meta.url));

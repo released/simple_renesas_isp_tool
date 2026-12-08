@@ -30,7 +30,7 @@ export function repositoryProfiles(profiles=legacy,entries=navigationEntries){
   return {...profile,model_id:model.id,label:model.label};
  });
 }
-const packetTargets={CAN:'reference.html#guide-reference-10','CAN FD':'can-fd-device.html#can-fd-wire-format',I2C:'i2c-device.html#i2c-protocol',UART:'serial-device.html#guide-serial-device-5',Xmodem:'xmodem-device.html#xmodem-protocol'};
+const packetTargets={CAN:'reference.html#guide-reference-10','CAN FD':'can-fd-device.html#can-fd-wire-format',I2C:'i2c-device.html#i2c-protocol',UART:'serial-protocol.html#guide-serial-device-5',Xmodem:'xmodem-device.html#xmodem-protocol'};
 export function profileRoutes(profile){
  const root=platformPath(profile.platform),id=busId(profile.bus),can=id.startsWith('can');
  const wiring=profile.platform==='RA6'?root+'serial-device.html#ra6m3-evm-wiring':profile.platform==='RH850'?root+(can?'can-device.html#rh850-evm-can-ports':'serial-device.html#rh850-'+(id==='i2c'?'i2c':'uart')+'-wiring'):can?root+profile.page+'.html#upgrade-'+profile.key:'/slide_simple_renesas_isp_tool/serial-wiring.html#serial-rl78-wiring';
@@ -38,7 +38,7 @@ export function profileRoutes(profile){
  return {
   flow:root+'architecture.html#boot-flow-'+profile.key,
   enter:root+(profile.platform==='RA6'?'app-development':'architecture')+'.html#enter-profile-'+profile.key,
-  metadata:root+'app-development.html',
+  metadata:root+(!can&&profile.platform!=='RA6'?'serial-device.html#guide-serial-device-3':'app-development.html'),
   packets:platformPath('RL78')+packetTargets[profile.bus],
   operation:'/slide_simple_renesas_isp_tool/'+(id==='can'?'can-update':id)+'.html',
   porting:root+'project-integration.html#porting-profile-'+profile.key,

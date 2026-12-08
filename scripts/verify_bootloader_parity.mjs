@@ -46,7 +46,8 @@ export async function verifyBootloaderParity(web){
     assert.ok(!home.includes('| 原始 App'),'one full measured-table owner');
     for(const [page,config] of Object.entries(contract)){
       const actual=await read(join(web,site,page+'.md'));
-      const md=page==='porting'?actual.split('<!-- TASK_BODY_BEGIN -->')[0]+await readGuideTask(web,site,page):actual;
+      const taskParent=page==='porting'||page==='serial-device';
+      const md=taskParent?actual.split('<!-- TASK_BODY_BEGIN -->')[0]+await readGuideTask(web,site,page):actual;
       const body=md.replace(/<!-- BOOTLOADER_TOPICS_BEGIN -->[^]*?<!-- BOOTLOADER_TOPICS_END -->/,'');
       const prose=body.replace(/^(`{3,}|~{3,})[^\n]*\n[^]*?^\1\s*$/gm,'');
       assert.equal(layout[site].pages[page].title,config.title);
@@ -56,7 +57,13 @@ export async function verifyBootloaderParity(web){
         assert.ok(new RegExp('^#{2,5} '+escape(heading)+'\\s*$','m').test(prose),'real topic body '+site+'/'+page+'/'+label);
         assert.ok(body.includes('id="'+id+'"'),'real topic anchor '+id);
         const peer=sites[1-index],peerId=index?rl:rh;
-        if(page!=='porting')assert.ok(md.includes(`../${peer}/${page}.html#${peerId}`),'counterpart topic link');
+        if(page==='serial-device'){
+          const target=JSON.parse(await read(join(web,peer,'guide-map.json'))).aliases[peerId];
+          const owner=target?.page.replace(/\.html$/,'');
+          assert.ok(owner===page||layout[peer].pages[owner]?.parent===page,'Declared serial counterpart task owner');
+          assert.ok((await read(join(web,peer,owner+'.md'))).includes('id="'+peerId+'"'),'Real serial counterpart anchor');
+          assert.ok(md.includes(`../${peer}/${page}.html`),'Counterpart engineering entry');
+        }else if(page!=='porting')assert.ok(md.includes(`../${peer}/${page}.html#${peerId}`),'counterpart topic link');
         else assert.ok(layout[peer].pages['boot-app-contract'].parent==='porting','Declared counterpart task owner');
         topics++;
       }
@@ -70,7 +77,7 @@ export async function verifyBootloaderParity(web){
   for(const value of ['0x8501','0x10174','0x1045C','512','EIRET','app_image_config.h','app_irq_handlers.h','test_bins/auto','app_build_report.html','image_metadata_profile.c'])assert.ok(rhApp.includes(value),'RH850 spec '+value);
   const rhPort=await readGuideTask(web,sites[1],'porting');
   for(const value of ['0xFEDF4800','0xFEDF8000','R_FCL_CopySections','R_FCL_CMD_PREPARE_ENV','960','Device_Crc32Update'])assert.ok(rhPort.includes(value),'RH850 Flash/RAM spec '+value);
-  const rhSerial=(await Promise.all(['serial','uart','i2c','xmodem'].map(page=>read(join(web,sites[1],page+'-device.md'))))).join('\n');
+  const rhSerial=await readGuideTask(web,sites[1],'serial-device')+'\n'+(await Promise.all(['uart','i2c','xmodem'].map(page=>read(join(web,sites[1],page+'-device.md'))))).join('\n');
   const profiles=JSON.parse(await read(join(tool,'docs/data/device_upgrade_paths.json')));
   const rhSerialBuses=profiles.filter(profile=>profile.platform==='RH850'&&['UART','I2C','Xmodem'].includes(profile.bus));
   if(rhSerialBuses.length===3){
@@ -91,7 +98,7 @@ export async function verifyBootloaderParity(web){
     assert.equal(rhSerial.includes('RIIC1'),i2cPublished);
     if(i2cPublished)for(const pin of ['P8_1','P8_0','P0_2','P0_3','J14']) assert.ok(rhSerial.includes(pin),'RH850 I2C wiring '+pin);
   }
-  assert.ok(rhSerial.includes('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5'),'shared wire owner');
+  assert.ok(rhSerial.includes('/slide_boot_loader_for_RL78/serial-protocol.html#guide-serial-device-5'),'shared wire owner');
   await verifyGuideEntries(web);
   console.log(`PASS Bootloader parity:${Object.keys(contract).length} equal chapters /${topics/2} paired topics /${topics} real body anchors /same theme /direct timing and protocol shortcuts and platform specs`);
 }

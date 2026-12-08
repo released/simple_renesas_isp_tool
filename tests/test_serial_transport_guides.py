@@ -83,16 +83,16 @@ class SerialTransportGuideTests(unittest.TestCase):
     def test_authoritative_tables_have_one_owner_per_platform(self):
         for platform in ('RL78', 'RH850'):
             site = WEB/('slide_boot_loader_for_'+platform)
-            common = (site/'serial-device.md').read_text(encoding='utf-8')
+            common = (site/'serial-protocol.md').read_text(encoding='utf-8')
             if platform == 'RL78':
                 self.assertIn('| Frame byte |', common)
             else:
                 self.assertNotIn('| Frame byte |', common)
-                self.assertIn('../slide_boot_loader_for_RL78/serial-device.html#guide-serial-device-5', common)
+                self.assertIn('/slide_boot_loader_for_RL78/serial-protocol.html#guide-serial-device-5', common)
             for bus in ('uart', 'i2c', 'xmodem'):
                 page = (site/(bus+'-device.md')).read_text(encoding='utf-8')
                 self.assertNotIn('| Frame byte |', page)
-                self.assertIn('serial-device.html#guide-serial-device-5' if platform == 'RL78'
+                self.assertIn('serial-protocol.html#guide-serial-device-5' if platform == 'RL78'
                               else f'../slide_boot_loader_for_RL78/{bus}-device.html', page)
                 self.assertNotRegex(page, r'(?<![A-Za-z])[A-Za-z]:[\\/]|_Avery|SourceCode')
             self.assertNotIn('#### UART診斷格式', common)

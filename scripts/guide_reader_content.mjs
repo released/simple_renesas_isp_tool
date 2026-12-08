@@ -24,7 +24,7 @@ export function readerPages(platform, upgrades) {
     ['CAN', 'reference.html#guide-reference-10', 'control／raw image／response、ID、長度、CRC 與序號', 'can-device'],
     ['CAN FD', common+'can-fd-device.html#can-fd-wire-format', 'BEGIN8／DATA64／COMMIT8、FD+BRS、padding 與 ACK', 'can-fd-device'],
     ['I2C', common+'i2c-device.html#i2c-protocol', '7-bit 位址、write／read 交易、framed control 與 CRC32', 'i2c-device'],
-    ['UART', common+'serial-device.html#guide-serial-device-5', 'framed header、command、sequence、payload 與 CRC32', 'uart-device'],
+    ['UART', common+'serial-protocol.html#guide-serial-device-5', 'framed header、command、sequence、payload 與 CRC32', 'uart-device'],
     ['Xmodem', common+'xmodem-device.html#xmodem-protocol', 'framed control、CRC128 block、ACK／NAK 與 EOT', 'xmodem-device']
   ];
   const protocols = ['<a id="packet-layers"></a>', '', '## 先區分通訊層與映像格式', '',

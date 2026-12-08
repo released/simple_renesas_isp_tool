@@ -256,8 +256,8 @@
         "description": "映像設定、Metadata 產生、IRQ mapping 與建置驗證。"
       },
       "serial-device": {
-        "title": "串列 ISP 共用工程與協定契約",
-        "description": "平台配置、C header、建置、Metadata、SC 與共用 Frame／命令／INFO／Status。"
+        "title": "串列 ISP 工程設定",
+        "description": "查閱平台配置、C header、建置、Metadata 與 SC 設定。"
       },
       "porting": {
         "title": "Boot／App 移植與 Flash",
@@ -322,6 +322,12 @@
         "description": "依型號建立 Boot／App，設定 Flash、RAM、IRQ 與交接。",
         "parent": "porting",
         "taskOrder": 8
+      },
+      "serial-protocol": {
+        "title": "串列 Frame、命令與 INFO 查表",
+        "description": "查閱 UART／I2C／Xmodem 的共用控制封包、命令、欄位與 Status。",
+        "parent": "serial-device",
+        "taskOrder": 1
       }
     },
     "sections": {
@@ -399,8 +405,8 @@
         "description": "映像設定、Metadata 產生、IRQ mapping 與建置驗證。"
       },
       "serial-device": {
-        "title": "串列 ISP 共用工程與協定契約",
-        "description": "平台配置、C header、建置、Metadata、SC 與共用 Frame／命令／INFO／Status。"
+        "title": "串列 ISP 工程設定",
+        "description": "查閱平台配置、C header、建置、Metadata 與 SC 設定。"
       },
       "porting": {
         "title": "Boot／App 移植與 Flash",
@@ -447,6 +453,12 @@
         "description": "依型號建立 Boot／App，設定 Flash、RAM、IRQ 與交接。",
         "parent": "porting",
         "taskOrder": 5
+      },
+      "serial-protocol": {
+        "title": "串列 Frame、命令與 INFO 查表",
+        "description": "查閱 UART／I2C／Xmodem 的共用控制封包、命令、欄位與 Status。",
+        "parent": "serial-device",
+        "taskOrder": 1
       }
     },
     "sections": {
@@ -467,7 +479,7 @@
       },
       "serial-status-codes": {
         "guide": "slide_boot_loader_for_RL78",
-        "page": "serial-device.html",
+        "page": "serial-protocol.html",
         "anchor": "serial-status-codes"
       },
       "upgrade-rh850-uart": {
@@ -584,6 +596,12 @@
         "description": "依型號建立 Boot／App，設定 Flash、RAM、IRQ 與交接。",
         "parent": "porting",
         "taskOrder": 5
+      },
+      "serial-protocol": {
+        "title": "串列 Frame、命令與 INFO 查表",
+        "description": "查閱 UART／I2C／Xmodem 的共用控制封包、命令、欄位與 Status。",
+        "parent": "serial-device",
+        "taskOrder": 1
       }
     },
     "anchorScope": "page",

@@ -1,6 +1,11 @@
 {
   "schema": 1,
   "boot": {
+    "serial-protocol": {
+      "title": "串列 Frame、命令與 INFO 查表",
+      "description": "查閱 UART／I2C／Xmodem 的共用控制封包、命令、欄位與 Status。",
+      "parent": "serial-device"
+    },
     "project-integration": {
       "title": "沿用範例導入自己的應用",
       "description": "選擇配對工程、保留更新服務、建立映像並完成首次更新。",

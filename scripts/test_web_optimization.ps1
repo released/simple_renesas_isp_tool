@@ -36,12 +36,20 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
    $projectionScript=if($TaskPages -and $env:WEB_TASK_MODE -eq 'readability'){'test_guide_readability.mjs'}elseif($TaskPages -and $env:WEB_TASK_MODE -eq 'model-labels'){'test_guide_model_tasks.mjs'}elseif($TaskPages){'test_guide_task_pages.mjs'}elseif($FlashWorkshop){'test_flash_workshop.mjs'}elseif($Findability){'test_guide_findability.mjs'}elseif($Reports){'test_report_languages.mjs'}elseif($Maintenance){'test_guide_maintenance.mjs'}else{'test_guide_projection_plan.mjs'}
    & $node (Join-Path $PSScriptRoot $projectionScript) $WebRoot $run.Work
    if($LASTEXITCODE){throw 'Planned projection regression failed.'}
+   if($Findability){
+    & $node (Join-Path $PSScriptRoot 'test_guide_navigation_followup.mjs') $WebRoot $run.Work
+    if($LASTEXITCODE){throw 'Guide navigation semantics failed.'}
+    & $node (Join-Path $PSScriptRoot 'test_guide_projection_plan.mjs') $WebRoot $run.Work
+    if($LASTEXITCODE){throw 'Guide projection rejection/recovery failed.'}
+   }
   }
   $mode=if($TaskPages){'--guide-task-pages'}elseif($FlashWorkshop){'--flash-workshop'}elseif($Findability){$(if($Baseline){'--guide-findability-baseline'}else{'--guide-findability'})}elseif($Reports){'--guide-reports'}elseif($Maintenance){'--guide-maintenance'}elseif($Baseline){'--guide-optimization-baseline'}else{'--guide-optimization'}
   $worker=Start-Process -FilePath $node -WindowStyle Hidden -PassThru -ArgumentList @(('"{0}"' -f (Join-Path $WebRoot 'scripts\test_web_runtime.mjs')),$mode) -RedirectStandardOutput (Join-Path $run.Work 'stdout.txt') -RedirectStandardError (Join-Path $run.Work 'stderr.txt')
   [void]$worker.Handle
   Register-HubTestProcess -Run $run -ProcessId $worker.Id
-  if(!$worker.WaitForExit(480000)){throw 'Focused guide browser check timed out.'}
+  # Findability includes the added 46 sidebar/locale and legacy journeys.
+  $browserLimit=if($Findability){900000}else{480000}
+  if(!$worker.WaitForExit($browserLimit)){throw 'Focused guide browser check timed out.'}
   Get-Content (Join-Path $run.Work 'stdout.txt') -Encoding UTF8
   Get-Content (Join-Path $run.Work 'stderr.txt') -Encoding UTF8
   if($worker.ExitCode){throw ('Focused browser exit '+$worker.ExitCode)}
@@ -60,6 +68,7 @@ $result=Invoke-HubOwnedTest -ProjectRoot $project -Purpose 'Accepted guide R1-R4
   if(Test-Path -LiteralPath $path){Copy-Item -LiteralPath $path -Destination (Join-Path $guideEvidenceDirectory (Split-Path -Leaf $name))}
  }
  if($TaskPages){foreach($name in @('readability-results.json','browser/readability-browser.json','browser/readability-serial-isp-1366.png','browser/readability-serial-wiring-390.png','browser/readability-reports-and-recovery-1366.png','model-task-results.json','browser/task-model-results.json','browser/model-task-1366.png','browser/model-task-390.png','browser/task-results.json','browser/task-tool-bookmarks.json','browser/task-1366.png','browser/task-390.png')){if(Test-Path -LiteralPath (Join-Path $run.Work $name)){Copy-Item -LiteralPath (Join-Path $run.Work $name) -Destination $guideEvidenceDirectory}}}
+ if($Findability){foreach($name in @('navigation-results.json','browser/navigation-followup.json','browser/serial-protocol-en-1366.png','browser/serial-protocol-zh-390.png','browser/wiring-all-models-390.png')){if(Test-Path -LiteralPath (Join-Path $run.Work $name)){Copy-Item -LiteralPath (Join-Path $run.Work $name) -Destination $guideEvidenceDirectory}}}
  if($FlashWorkshop -or $TaskPages){foreach($file in Get-ChildItem -LiteralPath (Join-Path $run.Work 'browser') -File | Where-Object {$_.Name -like 'FLASH_LIBRARY_*' -or $_.Name -like 'workshop-*'}){Copy-Item -LiteralPath $file.FullName -Destination $guideEvidenceDirectory}}
 }
 $result.Output | ForEach-Object {Write-Host $_}
