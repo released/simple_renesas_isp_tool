@@ -5,6 +5,17 @@ $root=Split-Path -Parent $PSScriptRoot
 $config=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'github_repository.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $target=@{HostOnly=$true;ReviewedFirmwarePaths=@($config.shared_firmware_paths)}
 $checks=0
+foreach($path in @('res/app_icon.ico','res/app_icon.svg','scripts/generate_app_icon.ps1')) {
+    if($path -cnotin $config.allowed_paths -or !(Test-ToolPublicationPath $path)) {
+        throw ('Approved application icon source is absent from publication scope: '+$path)
+    }
+    $checks++
+}
+foreach($path in @('res/unreviewed.ico','docs/internal/icon_candidates_20261219/comparison.png',
+                   'docs/internal/icon_release_20261219/resource-verification.json','MANUAL_CLEANUP.md')) {
+    if($path -cin $config.allowed_paths) {throw ('Unreviewed icon or local record entered pinned scope: '+$path)}
+    $checks++
+}
 foreach($path in @('firmware/RL78_F24_Bridge_boot/README.md','firmware/RL78_F24_Bridge_app/README.md')) {
     if(!(Test-HostBridgeDocumentationPath $path) -or (Test-PublishHostWithheld $target $path)) { throw 'Host README documentation was withheld.' }
     $checks++
