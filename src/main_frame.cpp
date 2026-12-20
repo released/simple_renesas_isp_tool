@@ -140,6 +140,9 @@ CMainFrame::CMainFrame() = default;
 CMainFrame::~CMainFrame() {
     worker_session_.StopAndJoin();
     StopLogRecording(false);
+    if (small_icon_ != nullptr) {
+        ::DestroyIcon(small_icon_);
+    }
 }
 
 BOOL CMainFrame::PreTranslateMessage(MSG* message) {
@@ -176,7 +179,10 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create_struct) {
 
     HICON icon = AfxGetApp()->LoadIcon(IDI_APP_ICON);
     SetIcon(icon, TRUE);
-    SetIcon(icon, FALSE);
+    small_icon_ = static_cast<HICON>(::LoadImageW(
+        AfxGetInstanceHandle(), MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        ::GetSystemMetrics(SM_CXSMICON), ::GetSystemMetrics(SM_CYSMICON), 0));
+    SetIcon(small_icon_ != nullptr ? small_icon_ : icon, FALSE);
     ui_font_.CreatePointFont(90, L"Segoe UI");
     LOGFONT section_spec={}; ui_font_.GetLogFont(&section_spec);
     section_spec.lfWeight=FW_BOLD; section_font_.CreateFontIndirect(&section_spec);

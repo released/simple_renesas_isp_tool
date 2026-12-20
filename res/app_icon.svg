@@ -1,39 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <rect x="12" y="12" width="232" height="232" rx="44" fill="#17344b" />
-  <polyline points="65,34 191,34" fill="none" stroke="#214257" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-min-size="32" />
-  <polyline points="48,87 66,87" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="190,87 208,87" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="87,48 87,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="87,190 87,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="48,114 66,114" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="190,114 208,114" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="114,48 114,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="114,190 114,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="48,142 66,142" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="190,142 208,142" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="142,48 142,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="142,190 142,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="48,169 66,169" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="190,169 208,169" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="169,48 169,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <polyline points="169,190 169,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <g data-max-size="23" display="none">
-    <polyline points="48,90 66,90" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="190,90 208,90" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="90,48 90,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="90,190 90,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="48,128 66,128" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="190,128 208,128" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="128,48 128,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="128,190 128,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="48,166 66,166" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="190,166 208,166" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="166,48 166,66" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-    <polyline points="166,190 166,208" fill="none" stroke="#7898ab" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-min-size="17">
+    <rect x="6" y="78" width="39" height="24" rx="3" fill="#817888" />
+    <rect x="211" y="78" width="39" height="24" rx="3" fill="#817888" />
+    <rect x="78" y="6" width="24" height="39" rx="3" fill="#817888" />
+    <rect x="78" y="211" width="24" height="39" rx="3" fill="#817888" />
+    <rect x="6" y="154" width="39" height="24" rx="3" fill="#817888" />
+    <rect x="211" y="154" width="39" height="24" rx="3" fill="#817888" />
+    <rect x="154" y="6" width="24" height="39" rx="3" fill="#817888" />
+    <rect x="154" y="211" width="24" height="39" rx="3" fill="#817888" />
+    <rect x="35" y="35" width="186" height="186" rx="23" fill="#817888" />
+    <rect x="47" y="47" width="162" height="162" rx="13" fill="#FFF6EB" />
+    <rect x="106" y="65" width="44" height="65" rx="3" fill="#DF2840" />
+    <polygon points="70,122 186,122 128,193" fill="#DF2840" />
   </g>
-  <rect x="66" y="66" width="124" height="124" rx="17" fill="#0a1c2b" stroke="#7898ab" stroke-width="6" />
-  <rect x="117" y="87" width="22" height="42" rx="3" fill="#6ee7b7" />
-  <polygon points="98,124 158,124 128,156" fill="#6ee7b7" />
-  <polyline points="99,168 157,168" fill="none" stroke="#c4dbe6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-min-size="24" />
-  <circle cx="81" cy="81" r="3" fill="#45677d" data-min-size="48" />
+  <g data-max-size="16" display="none">
+    <rect x="16.000000000" y="82.098360656" width="35.803278689" height="22.032786885" rx="2.754098361" fill="#817888" />
+    <rect x="204.196721311" y="82.098360656" width="35.803278689" height="22.032786885" rx="2.754098361" fill="#817888" />
+    <rect x="82.098360656" y="16.000000000" width="22.032786885" height="35.803278689" rx="2.754098361" fill="#817888" />
+    <rect x="82.098360656" y="204.196721311" width="22.032786885" height="35.803278689" rx="2.754098361" fill="#817888" />
+    <rect x="16.000000000" y="151.868852459" width="35.803278689" height="22.032786885" rx="2.754098361" fill="#817888" />
+    <rect x="204.196721311" y="151.868852459" width="35.803278689" height="22.032786885" rx="2.754098361" fill="#817888" />
+    <rect x="151.868852459" y="16.000000000" width="22.032786885" height="35.803278689" rx="2.754098361" fill="#817888" />
+    <rect x="151.868852459" y="204.196721311" width="22.032786885" height="35.803278689" rx="2.754098361" fill="#817888" />
+    <rect x="42.622950820" y="42.622950820" width="170.754098361" height="170.754098361" rx="21.114754098" fill="#817888" />
+    <rect x="53.639344262" y="53.639344262" width="148.721311475" height="148.721311475" rx="11.934426230" fill="#FFF6EB" />
+    <rect x="107.803278689" y="70.163934426" width="40.393442623" height="59.672131148" rx="2.754098361" fill="#DF2840" />
+    <polygon points="74.754098361,122.491803279 181.245901639,122.491803279 128.000000000,187.672131148" fill="#DF2840" />
+  </g>
 </svg>

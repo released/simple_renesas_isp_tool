@@ -22,6 +22,7 @@
 
 class CMainFrame : public CFrameWnd {
     native_tool_ui::BuildIdentityLabel build_identity_;
+    HICON small_icon_ = nullptr;
     friend struct CanPrerequisiteUiFixture;
     friend struct WorkerResponsivenessFixture;
 public:
