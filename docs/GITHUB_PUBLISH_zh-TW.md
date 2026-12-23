@@ -45,9 +45,9 @@
 Tool 內的共用／模板原始碼、韌體映像、專用指南、建置／同步腳本及測試／mock 也適用；
 編譯、host/model/smoke 測試通過不能代替對應版本、實板與介面設定的驗證。
 
-`github_push.bat` 預設同步十五個 CAN device repository，加上 `simple_renesas_isp_tool`，共十六個 repository。
+`github_push.bat` 預設同步十五個 CAN device repository、F13／F24 I2C 的六個專案與 `simple_renesas_isp_tool`，共二十二個 repository。
 Tool 包含 PC 來源、`build/FirmwareUpgradeTool.exe`、適用文件與選定的 F24 host Boot／App 來源及交付檔。
-網站使用 `/web` 的 `push-all.cmd`；UART／I2C／Xmodem 等未納入發布範圍的 MCU 工程及其專用資料保留在本機。
+網站由獨立入口維護。未列入整批清單的 MCU 工程及其專用資料保留在本機。
 選定的來源、EXE、文件、交付映像與 repository 路徑會組成 SHA256 快照；確認後若內容改變，流程停止。
 
 互動執行時，先核對畫面的選取／保留清單及 `tmp/internal/github_publish_review.json` 逐檔清單。
@@ -56,7 +56,7 @@ Tool 包含 PC 來源、`build/FirmwareUpgradeTool.exe`、適用文件與選定�
 該紀錄不會將本版標記為已實板驗證，也不能套用到其他專案或後續修改。
 `-Yes` 只略過一般提交確認，不能代替驗證依據或例外核准。
 發布紀錄與本機路徑保存在已忽略的 `tmp`，不加入公開操作頁面。
-完整同步成功後會保留 `tmp/internal/github_publish/last_isp16_acceptance.json`。
+預設整批同步成功後會保留 `tmp/internal/github_publish/last_isp_f13_i2c_acceptance.json`。
 下次互動執行若快照相同，可沿用紀錄並輸入 `PUSH`；內容變動則需重新確認。
 
 ## 範圍與保留檔
@@ -140,30 +140,31 @@ Tool firmware 只選取 F24 Bridge Boot／App、`f24_board`、`f24_bridge_common
 1. 完成受影響的 Tool／MCU 建置、封裝與驗證。
 2. 完成 MD、web 章節及 PDF 的來源同步與連結檢查。
 3. 執行 Tool 根目錄的 `github_push.bat`，核對本次清單後發布二十二個 repository。
-4. 執行 `/web/push-all.cmd` 發布網站，再確認 GitHub Pages 已部署。
+4. 透過獨立網站發布入口同步，再確認 GitHub Pages 已部署。
 
 Batch 負責提交與推送，不會代替編譯、產生 PDF、修改內文或修正原始碼網址。
 
-僅預覽，不連線、不整理、不提交：
+僅預覽，不整理、不提交：
 
 ```powershell
-.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c
+.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c -IncludeF13I2c
 ```
 
 互動執行，或直接點擊 `github_push.bat`：
 
 ```powershell
-.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c -Execute -Message 'Sync Tool and validated CAN examples'
+.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c -IncludeF13I2c -Execute -Message 'Sync Tool and validated device examples'
 ```
 
 非互動執行需提供已核對的本機紀錄：
 
 ```powershell
-.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c -Execute -Yes -AcceptanceFile '.\tmp\internal\release_acceptance.json'
+.\scripts\push_github.ps1 -IncludeRh850 -IncludeF24I2c -IncludeF13I2c -Execute -Yes -AcceptanceFile '.\tmp\internal\release_acceptance.json'
 ```
 
 紀錄包含 `Schema`、`Scope`、`SnapshotId`、逐檔雜湊、`BoardValidated`、`ValidationBasis` 與 `Evidence`。
-十六個 repository 使用 `Schema=3`、`Scope=renesas-isp-tool-host-can-16`；CAN-only 範圍為 `renesas-can-golden-15`，紀錄各自核對。
+預設二十二個 repository 使用 `Schema=5`，並以本次實際選取的 `Scope` 核對。
+CAN-only 的十五個 repository 使用獨立範圍，舊版或不同組合的紀錄不能混用。
 一般實板驗證使用 `ValidationBasis=current-board`、`BoardValidated=true`。
 明確核准的前版實板／本版離線回歸例外使用 `prior-board-offline-regression`，
 保留 `BoardValidated=false`，並須有 `ExceptionAuthorized=true` 與此次核准依據。
@@ -171,13 +172,13 @@ Batch 負責提交與推送，不會代替編譯、產生 PDF、修改內文或�
 
 ## 首次建立 repository
 
-六個 RH850 CAN 專案若尚未建立 Git，使用：
+整批清單內尚未建立 Git 的專案，使用：
 
 ```bat
 github_push.bat new
 ```
 
-先核對十五個 device 與 Tool 的路徑、交付檔，再以 `CREATE` 明確同意初始化缺少的 repository 及建立對應公開遠端。
+先核對二十一個 device 與 Tool 的路徑、交付檔，再以 `CREATE` 明確同意初始化缺少的 repository 及建立對應公開遠端。
 已存在的 repository 不重新初始化；首次遠端需為空白，已有歷史時停止並保留現場。
 初始化只建立 main、origin 與空白初始 commit，不先 stage MCU 來源；之後仍須通過完整清單、快照及發布確認。
 初始化／建立遠端若已完成，後續取消發布不會自動回復；一般重試不需再加 `new`。
@@ -289,15 +290,36 @@ SC 重新生成後依 README 執行準備／建置入口；`-CheckOnly` 會檢�
 
 ## Tool 建置相依檢查
 
-發佈前會從 `FirmwareUpgradeTool.vcxproj` 的編譯項目與專案內 quoted include
-核對必要來源。缺少檔案、專案外路徑或絕對路徑會停止檢查。
+### 指定 Tool 檔案的獨立入口
 
-部分已存在於 Git 基準的共用協定檔仍可能屬於排除範圍。
-這些檔案必須與基準 blob 相同，且實際 SHA256 會列入本次核對清單；不會因為 Tool 需要它就自動加入發佈。
-若它們有變更，先釐清驗證與發佈範圍，再更新相依來源。
-執行階段也會檢查待推送歷史，避免以本機新增 commit 繞過排除規則。
+- `github_push.bat tool` 僅處理 Tool，不執行二十二個 repository 的整批流程。
+- `-ScopeFile` 指定已審核的專案相對路徑 JSON 陣列。
+- 發布候選內容由 Git `HEAD` 加上實際選取的修改及刪除組成。
+- 未選取的來源沿用 `HEAD`，其他本機開發內容保留原狀。
 
-這項檢查不取代乾淨建置、目前映像的實板驗證或發佈確認。
+以下以本機範圍檔 `docs/internal/tool-scope.json` 示意：
+
+```bat
+github_push.bat tool -DryRun -ScopeFile docs/internal/tool-scope.json
+github_push.bat tool -ScopeFile docs/internal/tool-scope.json
+```
+
+第一步核對遠端與候選清單，第二步經既有 `PUSH` 確認後提交及推送。
+
+- 檢查涵蓋候選專案的編譯項目、quoted include、明列的圖示資源與更新器的固定 helper 引用。
+- 既有建置身分標頭須能追溯至原有 pre-build 及產生器。
+- 缺少或刪除相依檔案、路徑越界、來源異動及未解析的 macro include 都會停止流程。
+- 選取需要新標頭的來源時，該標頭也須屬於可發布範圍並明確選取。
+- Tool 需要某份韌體標頭，不代表該標頭自動取得公開資格。
+
+### 整批韌體入口
+
+- 原有整批入口仍檢查本機實際 Tool 來源及其相依檔案。
+- 排除範圍內、已存在於 Git 基準的共用檔案必須與基準 blob 相同。
+- 新增或變更的未核准韌體相依內容會停止整批流程。
+- 待推送歷史仍依原範圍檢查，保留逐版本實板依據與發布確認。
+
+相依性檢查不執行編譯器，也不取代受影響的建置、實板驗證或發布確認。
 
 ## F13 / F24 I2C publication scope
 

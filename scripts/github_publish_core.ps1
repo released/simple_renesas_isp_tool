@@ -240,6 +240,10 @@ function Assert-PublishRemote($Target, $Remote) {
 
 function New-PublishPlan($Target, [switch]$LocalOnly, [scriptblock]$Probe = {param($t) Get-LivePublishRemote $t}) {
     $snapshot = Get-PublishSnapshot $Target
+    $dependencies=@()
+    if($Target.ContainsKey('ValidateToolCandidate') -and $Target.ValidateToolCandidate) {
+        $dependencies=@(Get-PublishCandidateDependencies $Target $snapshot)
+    }
     $hook = Join-Path $Target.Root 'scripts/verify_publish.ps1'
     if (Test-Path -LiteralPath $hook) {
         [void](Assert-PublishPath $Target.Root 'scripts/verify_publish.ps1')
@@ -248,13 +252,17 @@ function New-PublishPlan($Target, [switch]$LocalOnly, [scriptblock]$Probe = {par
     }
     $remote = $null
     if (!$LocalOnly) { $remote = & $Probe $Target; Assert-PublishRemote $Target $remote }
-    return @{Target=$Target;Snapshot=$snapshot;Remote=$remote;LocalOnly=[bool]$LocalOnly}
+    return @{Target=$Target;Snapshot=$snapshot;Remote=$remote;LocalOnly=[bool]$LocalOnly;Dependencies=$dependencies}
 }
 
 function Show-PublishPlan($Plan) {
     Write-Host "Repository: $($Plan.Target.Repository), pinned $(Get-PublishExpectedVisibility $Plan.Target), branch $($Plan.Target.Branch)"
     if ($Plan.LocalOnly) { Write-Host 'LOCAL ONLY: remote identity/visibility/ancestry NOT VERIFIED. No Git writes.' }
     else { Write-Host "Remote: $(if($Plan.Remote.Sha){$Plan.Remote.Sha}else{'verified empty repository'})" }
+    if($Plan.ContainsKey('Dependencies') -and $Plan.Dependencies.Count) {
+        Write-Host ('Tool candidate compile dependencies resolved: '+$Plan.Dependencies.Count+' (HEAD plus selected changes; not a compiler run).')
+        Write-Host 'Unselected working-tree changes remain local. Firmware publication gates are unchanged.'
+    }
     foreach ($path in $Plan.Snapshot.Entries.Keys | Sort-Object) { Write-Host "UPDATE $path" }
     foreach ($path in $Plan.Snapshot.Removals | Sort-Object) { Write-Host "UNTRACK (keep local file) $path" }
     foreach ($item in $Plan.Snapshot.Withheld | Where-Object {$_.Path -notin $Plan.Snapshot.Removals}) { Write-Host "EXCLUDE $($item.Path): $($item.Reason)" }
@@ -313,6 +321,9 @@ function Invoke-PublishPlan($Plan, [string]$Message, [scriptblock]$Probe = {para
     $head = (Invoke-PublishGit $root @('rev-parse','HEAD')).Text
     $after = Get-PublishSnapshot $target
     if ($after.Entries.Count -or $after.Removals.Count -or $after.Head -cne $head) { throw 'Repository changed during commit; no push attempted.' }
+    if($target.ContainsKey('ValidateToolCandidate') -and $target.ValidateToolCandidate) {
+        [void](Get-PublishCandidateDependencies $target $after)
+    }
     $remote = & $Probe $target
     Assert-PublishRemote $target $remote
     if ($remote.Sha -cne $Plan.Remote.Sha) { throw 'Remote changed before push; local commit retained.' }

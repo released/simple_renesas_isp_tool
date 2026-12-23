@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 try {
     if (($DryRun -and $CheckLocal) -or ($Yes -and ($DryRun -or $CheckLocal))) { throw 'Select preview, local check or publication separately.' }
     . (Join-Path $PSScriptRoot 'github_publish_core.ps1')
+    . (Join-Path $PSScriptRoot 'github_publish_candidate.ps1')
     $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')).TrimEnd('\')
     $config=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'github_repository.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     if (!$config.publication_enabled -or !$config.repository -or !$config.visibility) {
@@ -17,7 +18,7 @@ try {
     }
     $target=@{Root=$root;Repository=$config.repository;Remote=('https://github.com/'+$config.repository+'.git');Branch=$config.branch;
         Title=$config.readme_title;IdentityFiles=@($config.identity_files);DeliveryFiles=@($config.delivery_files);Visibility=$config.visibility;HostOnly=$true;
-        ReviewedFirmwarePaths=@($config.shared_firmware_paths)}
+        ReviewedFirmwarePaths=@($config.shared_firmware_paths);ValidateToolCandidate=$true}
     if ($ScopeFile) {
         $path=Assert-PublishPath $root $ScopeFile
         $scope=Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json

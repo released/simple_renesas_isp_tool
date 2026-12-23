@@ -155,6 +155,8 @@
     "scripts/generate_f13_guide_pdf.py",
     "scripts/github_publish.ps1",
     "scripts/github_publish_catalog.ps1",
+    "scripts/github_publish_candidate.ps1",
+    "scripts/test_tool_candidate_publication.ps1",
     "scripts/github_publish_core.ps1",
     "scripts/github_publish_dependencies.ps1",
     "scripts/github_publish_git.ps1",
